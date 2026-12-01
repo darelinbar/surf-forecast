@@ -91,7 +91,7 @@ async function main() {
   }
   const station = await withRetry('Hadera station', async () => {
     await page.goto(URLS.station, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    await page.waitForFunction(() => /knots\s+max:/.test(document.body.innerText), null, { timeout: 30000 });
+    await page.waitForFunction(() => /\d°\s+[\d.]+\s*knots\s+max:\s*\d/.test(document.body.innerText), null, { timeout: 40000 });
     const s = await page.evaluate(windguruStation);
     if (!s) throw new Error('no reading on the station page: ' + JSON.stringify((await page.evaluate(() => document.body.innerText)).match(/.{0,60}knots\s+max.{0,20}/s)?.[0]));
     return s;
