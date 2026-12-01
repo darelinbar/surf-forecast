@@ -29,7 +29,7 @@ for (const d of scoreDays(data.days, DEFAULT_PREFS)) {
   const best = Math.max(0, ...upcoming.map(s => s.score));
   if (best < minScore || (state[d.date] ?? -1) >= best) continue;
   const day = { ...d, score: best, bestHours: upcoming.filter(s => s.score === best).map(s => s.h) };
-  const title = `${best >= 5 ? '🔥' : '🏄'} ${rel(d.date)}: ${LABELS[best]} בבית ינאי`;
+  const title = `${rel(d.date)}: ${LABELS[best]} בבית ינאי`;
   const body = alertText(day, DEFAULT_PREFS);
   const r = await fetch('https://ntfy.sh/', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },

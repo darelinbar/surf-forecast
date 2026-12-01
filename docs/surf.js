@@ -118,7 +118,7 @@ export function reason(s, P = DEFAULT_PREFS) {
   if (q === 'glassy') return 'ים זכוכית, בלי רוח.';
   if (q === 'clean') return side === 'offshoreSouth' ? 'אופשור דרום־מזרחי מחליק את הגל.' : 'אופשור מחליק את הגל.';
   if (f < P.minFt) return 'קטן, אבל אפשר לתפוס משהו.';
-  return 'גודל טוב לרמה שלך.';
+  return 'גודל טוב בשבילך.';
 }
 
 export function periodText(p) {
@@ -169,7 +169,7 @@ export function daySummary(day, P) {
 
   if (b.windKn != null) {
     const later = light.find((s) => s.h > focus[focus.length - 1].h && (s.windQuality === 'choppy' || s.windQuality === 'blown'));
-    let w = `${SIDE_LABEL[windSide(b.windDeg)]} ${b.windKn} קשר: ${windText(b.windKn, b.windDeg, P)}`;
+    let w = `רוח ${dirName(b.windDeg)} ${b.windKn} קשר: ${windText(b.windKn, b.windDeg, P)}`;
     if (later) w += `, ומ־${hh(later.h)} הרוח מתחזקת`;
     out.push(w + '.');
   }
@@ -186,5 +186,5 @@ export function daySummary(day, P) {
 export function alertText(day, P) {
   const b = day.slots.find((s) => s.daylight && day.bestHours.includes(s.h));
   if (!b) return '';
-  return `${windowText(day)} · ${height(b.waveCm[0], b.waveCm[1], P.unit)} · ${b.period} שנ׳${b.windKn != null ? ` · ${SIDE_LABEL[windSide(b.windDeg)]} ${b.windKn} קשר` : ''}. ${reason(b, P)}`.replace(/[⁦⁩]/g, '');
+  return `${windowText(day)} · ${height(b.waveCm[0], b.waveCm[1], P.unit)} · ${b.period} שנ׳${b.windKn != null ? ` · ${dirName(b.windDeg)} ${b.windKn} קשר` : ''}. ${reason(b, P)}`.replace(/[⁦⁩]/g, '');
 }
