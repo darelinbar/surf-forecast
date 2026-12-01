@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>בית ינאי · תחזית גלישה</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b4f6c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4f6c'/%3E%3Cpath d='M8 40c8-14 20-20 30-16-6 1-9 6-7 11 3 6 12 6 17 1-2 9-11 16-22 16S8 48 8 40z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: חבר מהמים שמספר לך מה הולך להיות, בעברית פשוטה
+   IDEA: ים, שמיים ושקיעה. כל יום הוא כרטיס עם משפט אחד שאומר אם שווה ללכת
+   COLOUR: כחול עמוק לים, צבע ציון לכל יום (אפור → כחול → צהוב → ירוק → זהב לפריים)
+   LAYOUT: עמודה אחת לטלפון: כותרת, הסשן הבא, פס שבוע, כרטיסי ימים, הסברים */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f7fa,#0a1218);--ink:light-dark(#0f2230,#eaf2f7);--muted:light-dark(#5d7180,#93a8b6);
+--card:light-dark(#fff,#111d26);--soft:light-dark(#eef4f8,#16252f);--line:light-dark(#e1eaf0,#1f303c);
+--sea:#0b4f6c;--sea2:#1282a2;--sand:#ffd58a;
+--s0:#9aa8b3;--s1:#6aaed6;--s2:#f2b630;--s3:#3cc47c;--s4:#13a05a;--s5:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header{color:#fff;background:linear-gradient(170deg,#073b52 0%,#0b4f6c 45%,#1282a2 100%);position:relative;overflow:hidden;padding:calc(18px + env(safe-area-inset-top)) 0 64px}
+header svg.waves{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.01em}
+.brand small{display:block;font-size:13px;font-weight:500;opacity:.75}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;font-size:14px;backdrop-filter:blur(4px)}
+.chip b{font-weight:800}
+
+/* Hero: the next best session */
+.hero{margin-top:-46px;position:relative;z-index:2;background:var(--card);border-radius:22px;padding:18px 18px 16px;box-shadow:0 10px 30px rgba(7,59,82,.18)}
+.hero .k{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.hero .t{font-size:26px;font-weight:900;line-height:1.2;margin:4px 0 6px}
+.hero p{margin:0;font-size:16px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px 3px 10px;font-weight:800;font-size:14px;color:#fff;white-space:nowrap}
+.badge i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.85}
+
+/* Week strip */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0 6px}
+.wd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 2px 6px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.wd .n{font-size:12px;color:var(--muted);font-weight:700}
+.wd .bar{width:10px;height:44px;border-radius:6px;background:var(--soft);position:relative;overflow:hidden}
+.wd .bar span{position:absolute;bottom:0;left:0;right:0;border-radius:6px}
+.wd .f{font-size:12px;font-weight:800;white-space:nowrap}
+
+/* Day cards */
+.day{background:var(--card);border-radius:22px;margin:16px 0;overflow:hidden;border:1px solid var(--line);scroll-margin-top:12px}
+.dh{padding:16px 18px 12px;border-top:6px solid var(--c)}
+.dh .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dh h2{margin:0;font-size:22px;font-weight:900;line-height:1.15}
+.dh h2 small{font-size:14px;color:var(--muted);font-weight:500;margin-inline-start:6px}
+.dh p.head{margin:10px 0 0;font-size:17px;line-height:1.5}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:700}
+
+.slots{display:flex;flex-direction:column;gap:8px;padding:0 12px 12px}
+.slot{background:var(--soft);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:52px 1fr auto;gap:4px 10px;align-items:center;cursor:pointer;border:2px solid transparent;transition:border-color .15s}
+.slot.best{border-color:var(--c)}
+.slot.past{opacity:.45}
+.slot .hr{font-size:18px;font-weight:900;text-align:center;line-height:1.1}
+.slot .hr small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.slot .wv{font-size:20px;font-weight:900;line-height:1.15}
+.slot .wv small{font-size:13px;font-weight:600;color:var(--muted)}
+.slot .sub{font-size:13px;color:var(--muted);line-height:1.35}
+.slot .wind{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;margin-top:2px}
+.slot .wind svg{width:18px;height:18px;flex:none}
+.slot .lbl{grid-row:1/3;grid-column:3;align-self:center}
+.wq-glassy,.wq-clean{color:var(--s4)}.wq-ok{color:light-dark(#3d7ea6,#7fb9dd)}.wq-choppy{color:#d98a00}.wq-blown{color:#d9443f}
+.more{grid-column:1/-1;display:none;border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-size:14px}
+.slot.open .more{display:block}
+.more div{margin:3px 0}
+.more b{font-weight:700}
+.night{padding:0 18px 14px;font-size:14px;color:var(--muted)}
+.night summary{cursor:pointer;font-weight:700;color:var(--ink);padding:4px 0}
+.night .slots{padding:8px 0 0}
+.tides{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 14px}
+.tide{font-size:13px;background:var(--soft);border-radius:999px;padding:3px 10px}
+.gs{margin:0 18px 16px;font-size:13px;color:var(--muted);border-inline-start:3px solid var(--line);padding-inline-start:10px}
+
+/* Explanations */
+section.learn{background:var(--card);border-radius:22px;padding:18px;margin:22px 0;border:1px solid var(--line)}
+section.learn h3{margin:0 0 10px;font-size:20px;font-weight:900}
+section.learn h4{margin:14px 0 4px;font-size:16px}
+section.learn p,section.learn li{font-size:15px;margin:4px 0}
+.scale{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:14px}
+.warn{background:#fff4d6;color:#5a4300;border-radius:14px;padding:10px 14px;margin:14px 0;font-size:14px}
+.units{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px}
+.units button{all:unset;cursor:pointer;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;color:#fff}
+.units button[aria-pressed=true]{background:#fff;color:var(--sea)}
+.sum{margin:4px 12px 14px;background:linear-gradient(160deg,light-dark(#eaf6fb,#10303d),light-dark(#f7fbfd,#0f2430));border-radius:18px;padding:14px 16px}
+.sum h3{margin:0 0 6px;font-size:17px;font-weight:900}
+.sum p{margin:6px 0;font-size:15px;line-height:1.55}
+.sum p:last-child{font-weight:700}
+footer{font-size:13px;color:var(--muted);text-align:center;padding:10px 16px 40px}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div><h1>בית ינאי · גלישה</h1><small id="updated">טוען תחזית…</small></div>
+      <div class="units" role="group" aria-label="יחידות גובה"><button data-u="ft">פיט</button><button data-u="m">מטר</button></div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="var(--bg)" d="M0,64 C240,120 480,0 720,48 C960,96 1200,24 1440,64 L1440,120 L0,120 Z"/></svg>
+</header>
+
+<main class="wrap">
+  <div class="hero" id="hero"><div class="k">רגע…</div></div>
+  <div id="warn"></div>
+  <nav class="week" id="week" aria-label="השבוע"></nav>
+  <div id="days"><div class="empty">טוען…</div></div>
+
+  <section class="learn" id="learn">
+    <h3>איך לקרוא את התחזית</h3>
+    <h4>גובה הגל (פיט)</h4>
+    <p>הגובה מגיע מ־GoSurf בסנטימטרים. אפשר לראות אותו בפיט או במטרים (המתג למעלה). 30 ס״מ ≈ 1 פיט. מתחת לפיט אחד זה כמעט פלאט, 2.5 פיט ומעלה זה כבר ים שאפשר לעבוד איתו, 3 פיט ומעלה זה ים אמיתי.</p>
+    <h4>פריוד (שניות)</h4>
+    <p>הזמן בין גל לגל. ככל שהוא ארוך יותר, הגל הגיע מרחוק ויש בו יותר כוח וסדר. מתחת ל־6 שניות אלה גלי רוח מבולגנים. מעל 7 שניות זה פריוד מעולה לבית ינאי, ו־8 ומעלה זה סוואל איכותי.</p>
+    <h4>כיוון הסוואל</h4>
+    <p>מאיפה הגלים מגיעים. החוף שלנו פונה למערב, ולכן סוואל מערבי פוגע בו ישר ונשבר הכי טוב. צפון־מערבי עובד טוב, דרום־מערבי קצת פחות מסודר.</p>
+    <h4>סוואל משני</h4>
+    <p>מערכת גלים נוספת שמגיעה במקביל, מכיוון או בפריוד אחר. הוא יכול להוסיף פיקים, אבל גם לבלגן את הים. הנתון מגיע מטבלת הגלים של Windguru (GFS‑Wave).</p>
+    <h4>רוח</h4>
+    <p>הרוח מגיעה מ־Windguru, ספוט Beit Yannai, מודל WG, בקשרים. רוח מזרחית (אופשור) נושבת מהחוף לים ומחליקה את פני הגל. עם רכיב דרומי היא הכי טובה. עד 10 קשר היא מושלמת, יותר מזה היא מחזיקה את הגל וסוגרת אותו. רוח מערבית (מהים) או רוח צד מבלגנות את הים, ועד 12 קשר זה עוד גליש. בכל שעה מופיעה גם השוואה ל־GFS: אם שני המודלים מסכימים, התחזית אמינה יותר.</p>
+    <h4>גאות ושפל</h4>
+    <p>בים התיכון ההפרש קטן (בערך 20 ס״מ), אז ההשפעה קטנה. בשפל הגלים בבית ינאי נוטים להישבר מהר וחזק יותר, ובגאות הם רכים יותר.</p>
+    <h4>הציון</h4>
+    <div class="scale" id="scale"></div>
+    <h4>התראות לטלפון</h4>
+    <p id="alerts">כשמגיע יום טוב או פריים, נשלחת התראה לטלפון.</p>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<script type="module">
+import { LABELS, height, shortHeight, rng, periodText, swellDirText, windText, wetsuit, headline, daySummary, height1 } from './surf.js';
+
+const COLORS = ['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
+const SCALE_TEXT = ['פחות מפיט, אין גלים','גלים קטנים, ללונג או לסופט','יש גלים, אבל קטנים, קצרים או עם רוח','2.5 פיט ומעלה, פריוד 7 ומעלה, רוח סבירה','גלים טובים עם רוח נקייה, או ים פריים עם קצת רוח','3 פיט ומעלה, פריוד 8 ומעלה ורוח אופשור נקייה'];
+const SHORT_DAYS = { 'ראשון':'א׳','שני':'ב׳','שלישי':'ג׳','רביעי':'ד׳','חמישי':'ה׳','שישי':'ו׳','שבת':'ש׳' };
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hh = (h) => String(h).padStart(2,'0') + ':00';
+const badge = (s) => `<span class="badge" style="background:${COLORS[s]}"><i></i>${LABELS[s]}</span>`;
+// Wind arrow points the way the wind blows (from deg toward deg+180).
+const arrow = (deg) => `<svg viewBox="0 0 24 24" style="transform:rotate(${deg + 180}deg)"><path d="M12 2l6 9h-4.5v11h-3V11H6z" fill="currentColor"/></svg>`;
+const fmtDate = (ymd) => { const [, m, d] = ymd.split('-'); return `${+d}.${+m}`; };
+let unit = localStorage.getItem('unit') === 'm' ? 'm' : 'ft';
+let DATA = null;
+
+function israelNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return { ymd: `${p.year}-${p.month}-${p.day}`, h: +p.hour };
+}
+
+function slotHtml(s, day, now, best) {
+  const past = day.date < now.ymd || (day.date === now.ymd && s.h + 3 <= now.h);
+  const wind = s.windKn != null
+    ? `<div class="wind wq-${s.windQuality}">${arrow(s.windDeg)}<span>${s.windKn} קשר <small style="font-weight:500">(משבים ${s.gustKn ?? '–'})</small> · ${esc(s.windDir)}</span></div>`
+    : `<div class="wind" style="color:var(--muted)">אין נתוני רוח מ־Windguru לשעה הזו</div>`;
+  const more = [
+    `<div><b>פריוד ${s.period} שניות:</b> ${esc(periodText(s.period))}</div>`,
+    s.swellDir ? `<div><b>סוואל ${esc(s.swellDir)}:</b> ${esc(swellDirText(s.swellDir))}</div>` : '',
+    s.windKn != null ? `<div><b>רוח:</b> ${esc(windText(s.windKn, s.windDeg))}</div>` : '',
+    s.swell2 ? `<div><b>סוואל משני:</b> ${height1(s.swell2.cm, unit)}, ${s.swell2.period} שניות, ${esc(s.swell2.dir)}</div>` : '<div><b>סוואל משני:</b> אין</div>',
+    s.gfs ? `<div><b>GFS:</b> ${s.gfs.kn} קשר (משבים ${s.gfs.gust}) · ${s.modelsAgree ? 'מסכים עם WG 👍' : 'לא מסכים עם WG, יש אי־ודאות'}</div>` : '',
+    `<div><b>ב־GoSurf:</b> ${rng(s.waveCm[0], s.waveCm[1])} ס״מ (${esc(s.seaState)}), סוואל ${s.swellCm} ס״מ</div>`,
+  ].join('');
+  return `<div class="slot${best ? ' best' : ''}${past ? ' past' : ''}" onclick="this.classList.toggle('open')">
+    <div class="hr">${hh(s.h)}<small>${s.airC ?? ''}°</small></div>
+    <div><div class="wv">${height(s.waveCm[0], s.waveCm[1], unit)}</div><div class="sub">פריוד ${s.period} שנ׳ · סוואל ${esc(s.swellDir)}</div>${wind}</div>
+    <div class="lbl">${badge(s.score)}</div>
+    <div class="more">${more}</div>
+  </div>`;
+}
+
+function dayHtml(d, now) {
+  const day = d.slots.filter(s => s.daylight), night = d.slots.filter(s => !s.daylight);
+  const per = day.map(s => s.period);
+  const lo = Math.min(...day.map(s => s.waveCm[0])), hi = Math.max(...day.map(s => s.waveCm[1]));
+  const tides = d.tides.map(t => `<span class="tide">${t.type === 'high' ? '🌊 גאות' : '🏖️ שפל'} ${t.time}</span>`).join('');
+  const summary = daySummary(d, unit, DATA.waterC);
+  return `<article class="day" id="d-${d.date}" style="--c:${COLORS[d.score]}">
+    <div class="dh">
+      <div class="row"><h2>${esc(d.dayName)}<small>${d.dayName.startsWith('יום') ? '' : esc(d.weekday) + ' · '}${fmtDate(d.date)}</small></h2>${badge(d.score)}</div>
+      <p class="head">${esc(headline(d, unit))}</p>
+      <div class="facts">
+        ${day.length ? `<span>גלים <b>${height(lo, hi, unit)}</b></span><span>פריוד <b>${rng(Math.min(...per), Math.max(...per))} שנ׳</b></span>` : ''}
+        <span>אור <b>${rng(d.sunrise, d.sunset)}</b></span>
+      </div>
+    </div>
+    <div class="slots">${day.map(s => slotHtml(s, d, now, d.score >= 2 && d.bestHours.includes(s.h))).join('')}</div>
+    ${night.length ? `<details class="night"><summary>שעות החושך (${night.map(s => hh(s.h)).join(', ')})</summary><div class="slots">${night.map(s => slotHtml(s, d, now, false)).join('')}</div></details>` : ''}
+    ${tides ? `<div class="tides">${tides}</div>` : ''}
+    ${summary.length ? `<div class="sum"><h3>מה הים צופן ${d.dayName === 'היום' ? 'היום' : d.dayName === 'מחר' ? 'מחר' : 'ב' + esc(d.dayName)}</h3>${summary.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
+    ${d.gosurfSummary ? `<div class="gs">GoSurf אומרים: ${esc(d.gosurfSummary)}</div>` : ''}
+  </article>`;
+}
+
+function render() {
+  const data = DATA, now = israelNow();
+  document.querySelectorAll('.units button').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === unit));
+  const upd = new Date(data.generatedAt);
+  document.getElementById('updated').textContent = 'עודכן ' + upd.toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',weekday:'long',hour:'2-digit',minute:'2-digit'});
+  const chips = [];
+  if (data.waterC != null) chips.push(`<span class="chip">🌡️ מים <b>${data.waterC}°</b> · ${esc(wetsuit(data.waterC))}</span>`);
+  chips.push(`<span class="chip">🌊 GoSurf + 💨 Windguru</span>`);
+  document.getElementById('chips').innerHTML = chips.join('');
+
+  const days = data.days.filter(d => d.date >= now.ymd);
+  // "Today"/"tomorrow" depend on when the page is opened, not when the data was fetched.
+  for (const d of days) {
+    const diff = Math.round((Date.parse(d.date) - Date.parse(now.ymd)) / 864e5);
+    d.dayName = diff === 0 ? 'היום' : diff === 1 ? 'מחר' : `יום ${d.weekday}`;
+  }
+  let best = null;
+  for (const d of days) for (const s of d.slots) {
+    if (!s.daylight || (d.date === now.ymd && s.h + 3 <= now.h)) continue;
+    if (!best || s.score > best.s.score) best = { d, s };
+  }
+  const hero = document.getElementById('hero');
+  if (best && best.s.score >= 2) {
+    const s = best.s;
+    hero.innerHTML = `<div class="k">הסשן הבא הכי טוב השבוע</div>
+      <div class="t">${esc(best.d.dayName)}, ${hh(s.h)}</div>
+      <p>${badge(s.score)} ${height(s.waveCm[0], s.waveCm[1], unit)} · פריוד ${s.period} שנ׳${s.windKn != null ? ` · רוח ${esc(s.windDir)} ${s.windKn} קשר` : ''}</p>
+      <p style="margin-top:8px;color:var(--muted);font-size:15px">${esc(s.windKn != null ? windText(s.windKn, s.windDeg) : periodText(s.period))}</p>
+      <p style="margin-top:6px"><a href="#d-${best.d.date}" style="font-weight:700;color:var(--sea2)">לסיכום של היום הזה ←</a></p>`;
+  } else {
+    hero.innerHTML = `<div class="k">השבוע</div><div class="t">אין חלון גלישה טוב באופק</div><p>הים קטן או שהרוח לא משתפת פעולה. כדאי לבדוק שוב מחר.</p>`;
+  }
+
+  const miss = [];
+  if (!data.sources.windguru) miss.push(data.sources.openMeteoWind ? 'Windguru לא ענה, הרוח מגיעה כרגע מ־Open‑Meteo (גיבוי)' : 'Windguru לא ענה, אין נתוני רוח');
+  if (!data.sources.gosurf) miss.push('GoSurf לא ענה, מוצגת התחזית האחרונה שנשמרה');
+  if (data.stale) miss.push('התחזית לא התעדכנה כבר הרבה זמן');
+  document.getElementById('warn').innerHTML = miss.length ? `<div class="warn">⚠️ ${miss.join('. ')}.</div>` : '';
+
+  document.getElementById('week').innerHTML = days.map(d => {
+    const maxCm = Math.max(0, ...d.slots.filter(s => s.daylight).map(s => (s.waveCm[0] + s.waveCm[1]) / 2));
+    return `<a class="wd" href="#d-${d.date}"><span class="n">${d.dayName === 'היום' ? 'היום' : SHORT_DAYS[d.weekday]}</span>
+      <span class="bar"><span style="height:${Math.max(12, d.score * 20)}%;background:${COLORS[d.score]}"></span></span>
+      <span class="f">${shortHeight(maxCm, unit)}</span></a>`;
+  }).join('');
+  document.getElementById('days').innerHTML = days.map(d => dayHtml(d, now)).join('') || '<div class="empty">אין תחזית כרגע</div>';
+  document.getElementById('scale').innerHTML = LABELS.map((l, i) => `${badge(i)}<span>${SCALE_TEXT[i]}</span>`).join('');
+  if (data.alerts?.topic) document.getElementById('alerts').innerHTML = `כשמגיע יום ${esc(LABELS[data.alerts.minScore])} ומעלה בשעות האור, נשלחת התראה לטלפון. כדי לקבל אותה: מתקינים את האפליקציה <a href="https://ntfy.sh">ntfy</a> (חינם, בלי הרשמה), לוחצים +, ונרשמים לערוץ <b dir="ltr">${esc(data.alerts.topic)}</b>. כל חבר יכול להירשם לאותו ערוץ.`;
+  document.getElementById('foot').innerHTML = 'גלים, גאות ושפל וטמפ׳ מים: <a href="https://gosurf.co.il/forecast/beit-yanai">GoSurf</a> · רוח וסוואל משני: <a href="https://www.windguru.cz/771">Windguru</a> · הציון והסיכום מחושבים כאן';
+}
+
+document.querySelectorAll('.units button').forEach(b => b.addEventListener('click', () => { unit = b.dataset.u; localStorage.setItem('unit', unit); render(); }));
+fetch('data.json?' + Date.now()).then(r => r.json()).then(d => { DATA = d; render(); }).catch(e => {
+  document.getElementById('days').innerHTML = '<div class="empty">לא הצלחתי לטעון את התחזית</div>';
+  console.error(e);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "surf-forecast",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "notify": "node scripts/notify.mjs",
+    "test": "node test/run-build.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.48.2"
+  }
+}
