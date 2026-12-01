@@ -37,13 +37,13 @@ export const dirName = (deg) => DIRS[Math.round((((deg % 360) + 360) % 360) / 45
 // when the wave sources disagree (height or period),
 // and the further ahead the day is.
 export function confidence(slot, leadDays) {
-  let c = 98 - Math.max(0, leadDays) * 4;
+  let c = 98 - Math.max(0, leadDays) * 3;
   // Speed gap between the models, relative to the wind itself: 7 vs 12 kn is a different day, 15 vs 17 is not.
-  if (slot.windSpread != null) c -= Math.min(50, (slot.windSpread / Math.max(8, slot.windKn || 0)) * 70);
-  if (slot.windDirSpread != null) c -= Math.min(25, slot.windDirSpread / 4);
+  if (slot.windSpread != null) c -= Math.min(45, (slot.windSpread / Math.max(8, slot.windKn || 0)) * 60);
+  if (slot.windDirSpread != null) c -= Math.min(20, slot.windDirSpread / 5);
   // Waves: gap between GoSurf and the wave models, as a share of the wave, and in seconds of period.
-  if (slot.waveSpread != null) c -= Math.min(35, slot.waveSpread * 45);
-  if (slot.periodSpread != null) c -= Math.min(15, slot.periodSpread * 4);
+  if (slot.waveSpread != null) c -= Math.min(30, slot.waveSpread * 40);
+  if (slot.periodSpread != null) c -= Math.min(10, slot.periodSpread * 2);
   if (!slot.models || Object.keys(slot.models).length < 2) c -= 10; // only one model, nothing to compare
   return Math.max(20, Math.min(98, Math.round(c)));
 }
