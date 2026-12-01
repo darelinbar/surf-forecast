@@ -66,6 +66,14 @@ main.wrap{padding-top:16px;display:flex;flex-direction:column;gap:14px}
 .dir{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 9px 1px 7px;font-size:12px;font-weight:800}
 .dir svg{width:13px;height:13px}
 .q-glassy,.q-clean{background:#c7f1d6;color:#0d5a2f}.q-ok{background:#d4e8f7;color:#174e78}.q-choppy{background:#ffe7b3;color:#6b4b00}.q-blown{background:#ffd5cc;color:#8a2a10}
+.models{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:12px;color:rgba(255,255,255,.7)}
+.models span{background:rgba(255,255,255,.08);border-radius:999px;padding:2px 9px}
+.models span.on{background:rgba(255,255,255,.2);color:#fff}
+.models .lbl{background:none;padding:0;font-weight:700}
+.models b{color:#fff}
+.conf{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap;background:rgba(255,255,255,.12);color:#fff}
+.conf.c-hi{color:#9ff0c0}.conf.c-mid{color:#ffd77a}.conf.c-lo{color:#ffab95}
+.cpct{font-size:11px;font-weight:700;color:var(--muted);margin-inline-start:6px}
 .why{margin:12px 0 0;font-size:15px;font-weight:500;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
 .hfoot{background:rgba(255,255,255,.06);padding:10px 16px 12px}
 .hfoot .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(255,255,255,.75)}
@@ -211,7 +219,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
   <details class="card">
     <summary class="ch"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><h2>איך זה מחושב</h2></summary>
     <div class="body how">
-      <p>גלים, פריוד, כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט Beit Yannai, מודל WG) בקשרים.</p>
+      <p>גלים, פריוד, כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט Beit Yannai) בקשרים: ממוצע משוקלל של WG (נספר כפול), GFS ו־IFS. <b>אמינות</b> (באחוזים) יורדת כשהמודלים רחוקים זה מזה במהירות או בכיוון הרוח, וככל שהיום רחוק יותר. מעל 80% זה אמין, מתחת ל־60% כדאי לבדוק שוב. בהגדרות אפשר לבחור מודל אחד במקום ממוצע.</p>
       <p>הציון מחושב לפי ההגדרות שלך (כפתור ההגדרות למעלה): הגובה והפריוד שאתה אוהב, וכמה רוח אתה מוכן לקבל.</p>
       <p>רוח מזרחית (מהחוף לים) מחליקה את הגל. רוח מערבית (מהים) מבלגנת אותו. פריוד מעל 7 שניות טוב לבית ינאי, 8 ומעלה זה סוואל איכותי.</p>
     </div>
@@ -222,7 +230,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
 <div class="ob" id="ob" role="dialog" aria-modal="true" aria-label="הגדרות"><div class="wrap" id="obIn"></div></div>
 
 <script type="module">
-import { DEFAULT_PREFS, prefsFor, LABELS, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js';
+import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js';
 
 const COLORS = ['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
 const DAYS_SHORT = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
@@ -234,6 +242,7 @@ const $ = (id) => document.getElementById(id);
 const icon = (n) => `<svg class="i"><use href="#i-${n}"/></svg>`;
 // Arrow points the way the wind blows (from deg toward deg+180).
 const arrow = (deg) => `<svg viewBox="0 0 24 24" style="transform:rotate(${deg + 180}deg)"><path d="M12 2l6 9h-4.5v11h-3V11H6z" fill="currentColor"/></svg>`;
+const pct = (c) => `\u2066${c}%\u2069`;
 const mins = (t) => +t.slice(0,2) * 60 + +t.slice(3,5);
 
 let P = loadPrefs();
@@ -257,7 +266,7 @@ const isPast = (d, s, now) => d.date < now.ymd || (d.date === now.ymd && s.h + 3
 function render() {
   if (!RAW || !P) return;
   const now = israelNow();
-  DAYS_ = scoreDays(RAW.days.filter(d => d.date >= now.ymd), P);
+  DAYS_ = scoreDays(RAW.days.filter(d => d.date >= now.ymd), P, now.ymd);
   if (!DAYS_.length) { $('hero').innerHTML = '<div class="in">אין תחזית כרגע</div>'; return; }
   if (!DAYS_.find(d => d.date === sel.date)) {
     const today = DAYS_[0];
@@ -284,13 +293,14 @@ function render() {
     return `<span style="right:${((a - sr) / span) * 100}%;width:${Math.max(4, ((b - a) / span) * 100)}%;background:${COLORS[d.score]}"></span>`;
   })() : '';
   $('hero').innerHTML = `<div class="in">
-      <div class="hrow"><span class="when">${relName(d.date, now)} · ${hh(pick.h)}</span>${sc(pick.score)}</div>
+      <div class="hrow"><span class="when">${relName(d.date, now)} · ${hh(pick.h)}</span><span style="display:flex;gap:6px;align-items:center"><span class="conf c-${confLabel(pick.conf) === 'גבוהה' ? 'hi' : confLabel(pick.conf) === 'בינונית' ? 'mid' : 'lo'}" title="אמינות התחזית">אמינות ${pct(pick.conf)}</span>${sc(pick.score)}</span></div>
       <div class="nums">
         <div class="num"><div class="k">${icon('wave')}גלים</div><div class="v">${bn}<small>${bu}</small></div>
           <div class="s">${height(pick.waveCm[0], pick.waveCm[1], P.unit)} · ${pick.period} שנ׳ · ${esc(pick.swellDir)}</div></div>
         <div class="num"><div class="k">${icon('wind')}רוח</div>${pick.windKn != null ? `<div class="v">${pick.windKn}<small>קשר</small></div>
           <div class="s"><span class="dir q-${pick.windQuality}">${arrow(pick.windDeg)}${dirName(pick.windDeg)}</span>משבים ${pick.gustKn}</div>` : '<div class="v">–</div><div class="s">אין נתון</div>'}</div>
       </div>
+      ${pick.models ? `<div class="models"><span class="lbl">${P.windModel === 'blend' ? 'ממוצע מודלים' : 'מודל ' + MODEL_NAMES[P.windModel]}</span>${Object.entries(pick.models).map(([k, m]) => `<span class="${k === P.windModel ? 'on' : ''}">${MODEL_NAMES[k]} <b>${m.kn}</b></span>`).join('')}</div>` : ''}
       <p class="why">${esc(reason(pick, P))}</p>
     </div>
     <div class="hfoot">
@@ -319,14 +329,14 @@ function render() {
   $('hours').innerHTML = rows.map(s => `<button class="hr${s.h === pick.h ? ' sel' : ''}${isPast(d, s, now) ? ' past' : ''}" data-h="${s.h}">
       <span class="t">${hh(s.h)}</span><span class="c" style="background:${COLORS[s.score]}"></span>
       <span class="w">${height(s.waveCm[0], s.waveCm[1], P.unit)}<small>${s.period} שנ׳ · ${esc(s.swellDir)}</small></span>
-      ${s.windKn != null ? `<span class="wd k-${s.windQuality}"><span>${arrow(s.windDeg)}${s.windKn} קשר</span><small>${dirName(s.windDeg)}</small></span>` : '<span class="wd" style="color:var(--muted)">–</span>'}
+      ${s.windKn != null ? `<span class="wd k-${s.windQuality}"><span>${arrow(s.windDeg)}${s.windKn} קשר</span><small>${dirName(s.windDeg)} · ${pct(s.conf)}</small></span>` : '<span class="wd" style="color:var(--muted)">–</span>'}
     </button>`).join('') + `<button class="more" id="night">${showNight ? 'הסתר שעות חושך' : 'הצג גם שעות חושך'}</button>`;
 
   $('week').innerHTML = DAYS_.map(x => {
     const b = x.slots.find(s => s.daylight && x.bestHours.includes(s.h));
     const nm = x.date === now.ymd ? 'היום' : relName(x.date, now) === 'מחר' ? 'מחר' : DAYS[new Date(x.date + 'T12:00:00Z').getUTCDay()];
     return `<button class="wk${x.date === d.date ? ' on' : ''}" data-d="${x.date}"><span class="n">${nm}</span>
-      <span class="x">${b ? `<b>${height(b.waveCm[0], b.waveCm[1], P.unit)}</b> · ${x.score >= 2 ? windowText(x) : esc(reason(b, P))}` : ''}</span>${sc(x.score)}</button>`;
+      <span class="x">${b ? `<b>${height(b.waveCm[0], b.waveCm[1], P.unit)}</b> · ${x.score >= 2 ? windowText(x) : esc(reason(b, P))}` : ''}${x.conf != null ? `<span class="cpct">${pct(x.conf)}</span>` : ''}</span>${sc(x.score)}</button>`;
   }).join('');
   $('upd').textContent = 'עודכן ' + new Date(RAW.generatedAt).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'2-digit',minute:'2-digit'});
 }
@@ -368,6 +378,8 @@ function drawOb() {
   if (step === 1) body = `<h2>מה טוב בשבילך</h2><p class="p">ככה נדע איזה יום לסמן כטוב. אפשר לשנות בכל רגע.</p>
     <div class="seg" role="group" aria-label="יחידות גובה"><button data-un="ft" aria-pressed="${draft.unit === 'ft'}">פיט</button><button data-un="m" aria-pressed="${draft.unit === 'm'}">מטר / ס״מ</button></div>` +
     TUNE.map(([g, items]) => `<div class="group">${g}</div>` + items.map(([k, l, kind, mn, mx, st, hint]) => `<div class="field"><label for="r-${k}">${l} <output id="o-${k}">${fmt(kind, draft[k])}</output></label>${hint ? `<small>${hint}</small>` : ''}<input type="range" id="r-${k}" data-k="${k}" data-kind="${kind}" min="${mn}" max="${mx}" step="${st}" value="${draft[k]}"></div>`).join('')).join('') +
+    `<div class="group">מקור הרוח</div><div class="seg" role="group" aria-label="מקור הרוח">${[['blend','ממוצע מודלים'],['wg','WG'],['gfs','GFS']].map(([k, l]) => `<button data-wm="${k}" aria-pressed="${(draft.windModel || 'blend') === k}">${l}</button>`).join('')}</div>
+    <p class="note" style="margin:-6px 2px 12px">ממוצע: WG נספר כפול, ועוד GFS ו־IFS. ככה מודל אחד לא קובע לבד.</p>` +
     `<button class="ghost" id="reset">חזרה לברירת המחדל</button>`;
   if (step === 2) body = `<h2>העיצוב שלך</h2><p class="p">צבע ומצב תצוגה.</p>
     <div class="sw">${Object.entries(ACCENTS).map(([k, c]) => `<button data-ac="${k}" aria-pressed="${draft.accent === k}" style="background:${c}" aria-label="צבע ${k}"></button>`).join('')}</div>
@@ -384,6 +396,7 @@ $('ob').addEventListener('input', (e) => {
 $('ob').addEventListener('click', (e) => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.un) { draft.unit = t.dataset.un; drawOb(); }
+  else if (t.dataset.wm) { draft.windModel = t.dataset.wm; drawOb(); }
   else if (t.dataset.ac) { draft.accent = t.dataset.ac; applyLook(draft); drawOb(); }
   else if (t.dataset.th) { draft.theme = t.dataset.th; applyLook(draft); drawOb(); }
   else if (t.id === 'reset') { const { name, unit, accent, theme } = draft; draft = { ...DEFAULT_PREFS, name, unit, accent, theme }; drawOb(); }

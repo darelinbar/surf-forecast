@@ -26,11 +26,48 @@ export const LEVELS = {
 };
 // Only the numbers of a level go into a user's settings.
 export const levelNumbers = ({ title, desc, ...n }) => n;
-export const DEFAULT_PREFS = { level: 'advanced', unit: 'ft', accent: 'ocean', theme: 'auto', name: '', ...levelNumbers(LEVELS.advanced) };
+export const DEFAULT_PREFS = { level: 'advanced', windModel: 'blend', unit: 'ft', accent: 'ocean', theme: 'auto', name: '', ...levelNumbers(LEVELS.advanced) };
 export const prefsFor = (p) => { const { title, desc, ...rest } = p || {}; return { ...DEFAULT_PREFS, ...rest }; };
 
 const DIRS = ['צפונית', 'צפון־מזרחית', 'מזרחית', 'דרום־מזרחית', 'דרומית', 'דרום־מערבית', 'מערבית', 'צפון־מערבית'];
 export const dirName = (deg) => DIRS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
+
+// ---------- Forecast reliability ----------
+// A percentage, like other forecast apps show: it drops when the wind models disagree (speed or direction)
+// and the further ahead the day is.
+export function confidence(slot, leadDays) {
+  let c = 98 - Math.max(0, leadDays) * 4;
+  if (slot.windSpread != null) c -= Math.min(40, slot.windSpread * 4);
+  if (slot.windDirSpread != null) c -= Math.min(25, slot.windDirSpread / 4);
+  if (!slot.models || Object.keys(slot.models).length < 2) c -= 10; // only one model, nothing to compare
+  return Math.max(20, Math.min(98, Math.round(c)));
+}
+export const confLabel = (c) => (c >= 80 ? 'גבוהה' : c >= 60 ? 'בינונית' : 'נמוכה');
+
+// ---------- Wind models ----------
+// Weighted blend of the Windguru models. WG is Windguru's own blend and darel's main model, so it counts double.
+export const MODEL_WEIGHTS = { wg: 2, gfs: 1, ifs: 1 };
+export const MODEL_NAMES = { wg: 'WG', gfs: 'GFS', ifs: 'IFS' };
+const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+export function blendWind(models, weights = MODEL_WEIGHTS) {
+  const list = Object.entries(models || {}).filter(([k, m]) => m && m.kn != null && weights[k]);
+  if (!list.length) return null;
+  let W = 0, kn = 0, gust = 0, gw = 0, u = 0, v = 0;
+  for (const [k, m] of list) {
+    const w = weights[k];
+    W += w; kn += w * m.kn;
+    if (m.gust != null) { gust += w * m.gust; gw += w; }
+    // Direction: average the wind vectors, so 350° and 10° give 0°, not 180°.
+    const r = (m.deg * Math.PI) / 180;
+    u += w * Math.max(m.kn, 1) * Math.sin(r); v += w * Math.max(m.kn, 1) * Math.cos(r);
+  }
+  const deg = Math.round(((Math.atan2(u, v) * 180) / Math.PI + 360) % 360);
+  const kns = list.map(([, m]) => m.kn);
+  const spread = Math.max(...kns) - Math.min(...kns);
+  const strong = list.filter(([, m]) => m.kn >= 6);
+  const dirSpread = strong.length > 1 ? Math.max(...strong.flatMap(([, a]) => strong.map(([, b]) => angDiff(a.deg, b.deg)))) : 0;
+  return { kn: Math.round(kn / W), gust: gw ? Math.round(gust / gw) : null, deg, spread, dirSpread, agree: spread < 5 && dirSpread < 60, n: list.length };
+}
 
 export function windSide(deg) {
   const d = ((deg % 360) + 360) % 360;
@@ -80,12 +117,23 @@ export function scoreSlot(slot, P = DEFAULT_PREFS) {
 }
 
 // The same forecast scored for one user.
-export function scoreDays(days, P) {
+export function scoreDays(days, P, todayYMD) {
   return days.map((d) => {
-    const slots = d.slots.map((s) => ({ ...s, windQuality: windQuality(s.windKn, s.windDeg, P), score: scoreSlot(s, P) }));
+    const lead = todayYMD ? Math.round((Date.parse(d.date) - Date.parse(todayYMD)) / 864e5) : 0;
+    const slots = d.slots.map((s0) => {
+      let s = s0;
+      if (P.windModel && P.windModel !== 'blend' && s0.models?.[P.windModel]) {
+        const m = s0.models[P.windModel];
+        s = { ...s0, windKn: m.kn, gustKn: m.gust, windDeg: m.deg };
+      }
+      return { ...s, windQuality: windQuality(s.windKn, s.windDeg, P), score: scoreSlot(s, P), conf: confidence(s0, lead) };
+    });
     const light = slots.filter((s) => s.daylight);
     const score = Math.max(0, ...light.map((s) => s.score));
-    return { ...d, slots, score, bestHours: light.filter((s) => s.score === score).map((s) => s.h) };
+    const bestHours = light.filter((s) => s.score === score).map((s) => s.h);
+    const bs = light.filter((s) => bestHours.includes(s.h));
+    const conf = bs.length ? Math.round(bs.reduce((a, s) => a + s.conf, 0) / bs.length) : null;
+    return { ...d, slots, score, bestHours, conf };
   });
 }
 
@@ -172,6 +220,7 @@ export function daySummary(day, P) {
     let w = `רוח ${dirName(b.windDeg)} ${b.windKn} קשר: ${windText(b.windKn, b.windDeg, P)}`;
     if (later) w += `, ומ־${hh(later.h)} הרוח מתחזקת`;
     out.push(w + '.');
+    if (day.conf != null && day.conf < 60) out.push(`אמינות נמוכה (\u2066${day.conf}%\u2069): המודלים רחוקים זה מזה ברוח, כדאי לבדוק שוב קרוב יותר.`);
   }
 
   const sr = mins(day.sunrise) - 60, ss = mins(day.sunset);
