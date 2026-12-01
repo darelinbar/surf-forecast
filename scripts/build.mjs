@@ -88,7 +88,7 @@ function blendWaves(days, marine) {
   }
 }
 
-export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, todayYMD, generatedAt }) {
+export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, windWeights, todayYMD, generatedAt }) {
   const wg = windguruPoints(windguru?.['WG'], todayYMD);
   const gfs = windguruPoints(windguru?.['GFS 13 km'], todayYMD);
   const ifs = windguruPoints(windguru?.[Object.keys(windguru || {}).find((k) => /^IFS/.test(k))], todayYMD);
@@ -114,7 +114,9 @@ export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, toda
       const pt = (p) => (p ? { kn: p.kn, gust: p.gust, deg: p.deg } : undefined);
       const models = { wg: pt(nearest(wg, d.date, h)), gfs: pt(nearest(gfs, d.date, h)), ifs: pt(nearest(ifs, d.date, h)), icon: pt(nearest(icon, d.date, h)) };
       for (const k of Object.keys(models)) if (!models[k]) delete models[k];
-      let w = blendWind(models), src = 'blend';
+      // Weights measured against the Hadera station, once there is enough history (see verify.mjs).
+      const ww = windWeights?.[h < 12 ? 'morning' : 'day'];
+      let w = blendWind(models, ww || undefined), src = 'blend';
       if (!w) { const o = nearest(omWind, d.date, h, 1); w = o && { kn: o.kn, gust: o.gust, deg: o.deg, spread: 0, agree: true }; src = w ? 'Open-Meteo' : null; }
       if (w) Object.assign(slot, { windKn: w.kn, gustKn: w.gust, windDeg: w.deg, windDir: dirName(w.deg), windSrc: src, windSpread: w.spread, windDirSpread: w.dirSpread, modelsAgree: w.agree });
       if (Object.keys(models).length) slot.models = models;

@@ -2,8 +2,10 @@
 // for Beit Yanai, then writes docs/data.json. Open-Meteo is a labelled backup for wind if Windguru fails.
 import { chromium } from 'playwright';
 import { readFile, writeFile } from 'node:fs/promises';
-import { gosurfForecast, gosurfTides, gosurfWaterTemp, windguruTables } from './extract.mjs';
-import { build } from './build.mjs';
+import { gosurfForecast, gosurfTides, gosurfWaterTemp, windguruTables, windguruStation } from './extract.mjs';
+import { build, windguruPoints } from './build.mjs';
+import { emptyHistory, addIssue, addObs, skill, weightsFrom } from './verify.mjs';
+import { MODEL_WEIGHTS } from '../docs/surf.js';
 
 const TZ = 'Asia/Jerusalem';
 const LAT = 32.39, LON = 34.86;
@@ -12,9 +14,11 @@ const URLS = {
   tides: 'https://www.gosurf.co.il/tides',
   temp: 'https://www.gosurf.co.il/temperature',
   windguruWaves: 'https://www.windguru.cz/771', // Beit Yannai, for the GFS-Wave table
+  station: 'https://www.windguru.cz/station/3377', // Hadera Port (IMS), the nearest live wind station
   windguru: 'https://www.windguru.cz/895899', // Beit Yanai, Asa Bro club (WG, GFS, IFS and ICON-WG 1 km)
 };
 const OUT = new URL('../docs/data.json', import.meta.url);
+const VERIFY = new URL('../docs/verify.json', import.meta.url);
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 const todayYMD = new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date());
 
@@ -85,6 +89,13 @@ async function main() {
     });
     if (wave) Object.assign(windguru, wave);
   }
+  const station = await withRetry('Hadera station', async () => {
+    await page.goto(URLS.station, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.waitForFunction(() => /knots\s+max:/.test(document.body.innerText), null, { timeout: 30000 });
+    const s = await page.evaluate(windguruStation);
+    if (!s) throw new Error('no reading on the station page');
+    return s;
+  }, 2);
   await browser.close();
   const omWind = windguru ? null : await withRetry('Open-Meteo', openMeteoWind);
   const marine = await withRetry('Open-Meteo Marine', openMeteoMarine);
@@ -93,13 +104,29 @@ async function main() {
   try { previous = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
   if (!gosurf && !previous) throw new Error('GoSurf failed and there is no earlier data');
 
+  // Forecast-vs-station history, and the model weights it earns.
+  let hist = emptyHistory();
+  try { hist = JSON.parse(await readFile(VERIFY, 'utf8')); } catch {}
+  const nowLocal = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date()).replace(' ', 'T');
+  if (station && Math.abs(Date.parse(station.t + ':00Z') - Date.parse(nowLocal + ':00Z')) < 2 * 3600e3) log('station', JSON.stringify(addObs(hist, station)));
+  if (windguru) {
+    const key = (re) => Object.keys(windguru).find((k) => re.test(k));
+    const pts = {};
+    for (const [k, re] of [['wg', /^WG/], ['gfs', /^GFS \d/], ['ifs', /^IFS/], ['icon', /^ICON/]]) if (key(re)) pts[k] = windguruPoints(windguru[key(re)], todayYMD);
+    addIssue(hist, nowLocal, pts);
+  }
+  const sk = skill(hist);
+  const windWeights = weightsFrom(sk, MODEL_WEIGHTS);
+  await writeFile(VERIFY, JSON.stringify(hist));
+
   let data;
   if (gosurf) {
-    data = build({ gosurf, tides, waterC, windguru, openMeteo: omWind ? { wind: omWind } : null, marine, todayYMD, generatedAt: new Date().toISOString() });
+    data = build({ gosurf, tides, waterC, windguru, openMeteo: omWind ? { wind: omWind } : null, marine, windWeights, todayYMD, generatedAt: new Date().toISOString() });
   } else {
     // Keep the last good forecast, but say so on the page.
     data = { ...previous, sources: { ...previous.sources, gosurf: false } };
   }
+  data.verify = { station: hist.station, obs: hist.obs.length, skill: sk, weights: windWeights };
   data.alerts = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8')).alerts;
   await writeFile(OUT, JSON.stringify(data, null, 1));
   log('wrote data.json', JSON.stringify(data.sources));

@@ -220,6 +220,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
     <summary class="ch"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><h2>איך זה מחושב</h2></summary>
     <div class="body how">
       <p>גובה גלים ופריוד: ממוצע של GoSurf (נספר כפול) ושני מודלי גלים פתוחים, ECMWF האירופאי ו־NOAA האמריקאי (הבסיס שעליו גם Surfline בנוי). המודלים מכוילים קודם לסולם של GoSurf. כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט אסא ברו, בית ינאי) בקשרים: ממוצע משוקלל של WG (נספר כפול), GFS, IFS ו־ICON ברזולוציה של 1 ק״מ. <b>אמינות</b> (באחוזים) יורדת כשהמקורות רחוקים זה מזה בגובה הגלים, בפריוד, במהירות או בכיוון הרוח, וככל שהיום רחוק יותר. מעל 80% זה אמין, מתחת ל־60% כדאי לבדוק שוב. בהגדרות אפשר לבחור מודל אחד במקום ממוצע.</p>
+      <p id="verify"></p>
       <p>הציון מחושב לפי ההגדרות שלך (כפתור ההגדרות למעלה): הגובה והפריוד שאתה אוהב, וכמה רוח אתה מוכן לקבל.</p>
       <p>רוח מזרחית (מהחוף לים) מחליקה את הגל. רוח מערבית (מהים) מבלגנת אותו. פריוד מעל 7 שניות טוב לבית ינאי, 8 ומעלה זה סוואל איכותי.</p>
     </div>
@@ -340,6 +341,16 @@ function render() {
     return `<button class="wk${x.date === d.date ? ' on' : ''}" data-d="${x.date}"><span class="n">${nm}</span>
       <span class="x">${b ? `<b>${height(b.waveCm[0], b.waveCm[1], P.unit)}</b> · ${x.score >= 2 ? windowText(x) : esc(reason(b, P))}` : ''}${x.conf != null ? `<span class="cpct">${pct(x.conf)}</span>` : ''}</span>${sc(x.score)}</button>`;
   }).join('');
+  {
+    const v = RAW.verify, el = $('verify');
+    if (!v) el.remove();
+    else {
+      const parts = ['morning', 'day'].map((p) => [p, v.skill?.[p]]).filter(([, s]) => s && s.n);
+      const rows = parts.map(([p, s]) => `${p === 'morning' ? 'בבוקר' : 'בצהריים'}: ${Object.entries(s.models).sort((x, y) => x[1].mae - y[1].mae).map(([k, m]) => `${MODEL_NAMES[k]} \u2066±${m.mae}\u2069`).join(', ')} קשר`).join('. ');
+      const active = v.weights && Object.values(v.weights).some(Boolean);
+      el.innerHTML = `<b>בדיקה מול המציאות:</b> כל עדכון משווה את מה שכל מודל חזה יום קודם למה שנמדד בפועל בתחנה בנמל חדרה (${v.obs} מדידות עד עכשיו). ${rows ? rows + '. ' : ''}${active ? 'המשקל של כל מודל בממוצע נקבע לפי הקליעה שלו.' : 'אחרי כ־40 מדידות לכל חלק של היום, המודל שקולע יותר יקבל משקל גבוה יותר.'}`;
+    }
+  }
   $('upd').textContent = 'עודכן ' + new Date(RAW.generatedAt).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'2-digit',minute:'2-digit'});
 }
 

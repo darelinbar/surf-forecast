@@ -69,3 +69,12 @@ export function windguruTables() {
   });
   return res;
 }
+
+// The Windguru station page shows the latest reading as text: "ESE 102°", "9.3 knots", "max: 11.9", plus the time.
+export function windguruStation() {
+  const t = document.body.innerText;
+  const m = t.match(/\b([NSEW]{1,3})\s+(\d{1,3})°\s+([\d.]+)\s*knots\s+max:\s*([\d.]+)/);
+  const ts = t.match(/(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}):\d{2}/);
+  if (!m || !ts) return null;
+  return { t: `${ts[1]}T${ts[2]}`, kn: +m[3], gust: +m[4], deg: +m[2] };
+}
