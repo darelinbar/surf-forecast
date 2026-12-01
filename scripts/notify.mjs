@@ -2,7 +2,7 @@
 // One alert per day and level: a day is announced once, and again only if its score goes up.
 // State lives in docs/alerts-state.json so it survives between runs.
 import { readFile, writeFile } from 'node:fs/promises';
-import { LABELS, headline } from '../docs/surf.js';
+import { LABELS, DEFAULT_PREFS, scoreDays, alertText } from '../docs/surf.js';
 
 const TZ = 'Asia/Jerusalem';
 const SITE = process.env.SITE_URL || '';
@@ -22,7 +22,7 @@ const rel = (ymd) => {
 };
 
 const sent = [];
-for (const d of data.days) {
+for (const d of scoreDays(data.days, DEFAULT_PREFS)) {
   if (d.date < today) continue;
   // Only slots still ahead of us count.
   const upcoming = d.slots.filter(s => s.daylight && (d.date > today || s.h + 2 > hourNow));
@@ -30,7 +30,7 @@ for (const d of data.days) {
   if (best < minScore || (state[d.date] ?? -1) >= best) continue;
   const day = { ...d, score: best, bestHours: upcoming.filter(s => s.score === best).map(s => s.h) };
   const title = `${best >= 5 ? '🔥' : '🏄'} ${rel(d.date)}: ${LABELS[best]} בבית ינאי`;
-  const body = headline(day, 'ft').replace(/[⁦⁩]/g, '');
+  const body = alertText(day, DEFAULT_PREFS);
   const r = await fetch('https://ntfy.sh/', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ topic, title, message: body, priority: best >= 5 ? 5 : best >= 4 ? 4 : 3, tags: ['ocean'], ...(SITE ? { click: `${SITE}#d-${d.date}` } : {}) }),

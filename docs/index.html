@@ -3,266 +3,339 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>בית ינאי · תחזית גלישה</title>
+<title>בית ינאי · גלישה</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b4f6c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4f6c'/%3E%3Cpath d='M8 40c8-14 20-20 30-16-6 1-9 6-7 11 3 6 12 6 17 1-2 9-11 16-22 16S8 48 8 40z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#2b7fd6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="בית ינאי">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b7fd6'/%3E%3Cpath d='M8 40c8-14 20-20 30-16-6 1-9 6-7 11 3 6 12 6 17 1-2 9-11 16-22 16S8 48 8 40z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: חבר מהמים שמספר לך מה הולך להיות, בעברית פשוטה
-   IDEA: ים, שמיים ושקיעה. כל יום הוא כרטיס עם משפט אחד שאומר אם שווה ללכת
-   COLOUR: כחול עמוק לים, צבע ציון לכל יום (אפור → כחול → צהוב → ירוק → זהב לפריים)
-   LAYOUT: עמודה אחת לטלפון: כותרת, הסשן הבא, פס שבוע, כרטיסי ימים, הסברים */
-:root{color-scheme:light dark;
---bg:light-dark(#f3f7fa,#0a1218);--ink:light-dark(#0f2230,#eaf2f7);--muted:light-dark(#5d7180,#93a8b6);
---card:light-dark(#fff,#111d26);--soft:light-dark(#eef4f8,#16252f);--line:light-dark(#e1eaf0,#1f303c);
---sea:#0b4f6c;--sea2:#1282a2;--sand:#ffd58a;
---s0:#9aa8b3;--s1:#6aaed6;--s2:#f2b630;--s3:#3cc47c;--s4:#13a05a;--s5:#ff7a59}
+/* VOICE: חבר מהמים, משפט אחד במקום פסקה
+   IDEA: כמו אפליקציית גלישה: פס ימים, כרטיס כחול אחד שאומר הכל, שעות בשורות קצרות
+   COLOUR: רקע בגרדיאנט של צבע שהמשתמש בוחר, כרטיס כהה מאותו צבע, צבע ציון לכל שעה
+   LAYOUT: עמודה אחת לטלפון, הכל במסך וחצי */
+:root{color-scheme:light;--a1:#62b2f0;--a2:#2b7fd6;--a3:#174f96;
+--bg:#eef5fb;--ink:#0f2230;--muted:#5f7383;--card:#fff;--soft:#f1f6fa;--line:#e3ecf2;
+--s0:#a3afb9;--s1:#7fb6dc;--s2:#f2b630;--s3:#3cc47c;--s4:#13a05a;--s5:#ff7a59}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a1218;--ink:#eaf2f7;--muted:#93a8b6;--card:#121e27;--soft:#18262f;--line:#22343f}
+@media (prefers-color-scheme:dark){:root[data-theme=auto]{color-scheme:dark;--bg:#0a1218;--ink:#eaf2f7;--muted:#93a8b6;--card:#121e27;--soft:#18262f;--line:#22343f}}
+:root[data-accent=sunset]{--a1:#ffb36b;--a2:#f2704a;--a3:#a63a1f}
+:root[data-accent=teal]{--a1:#5ad6c4;--a2:#14a597;--a3:#0b6a62}
+:root[data-accent=night]{--a1:#8b8ff5;--a2:#5458d9;--a3:#2d2f86}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Heebo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.top{background:linear-gradient(180deg,var(--a1),var(--a2) 70%,var(--a2));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 70px}
+.wrap{max-width:480px;margin:0 auto;padding:0 14px}
+.bar{display:flex;justify-content:space-between;align-items:center}
+.bar small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.8}
+.bar h1{margin:0;font-size:24px;font-weight:900;line-height:1.15}
+.icon{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.icon svg{width:20px;height:20px}
+.lead{margin:6px 0 0;font-size:14px;opacity:.92}
 
-/* Header */
-header{color:#fff;background:linear-gradient(170deg,#073b52 0%,#0b4f6c 45%,#1282a2 100%);position:relative;overflow:hidden;padding:calc(18px + env(safe-area-inset-top)) 0 64px}
-header svg.waves{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px}
-.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand h1{margin:0;font-size:24px;font-weight:900;letter-spacing:-.01em}
-.brand small{display:block;font-size:13px;font-weight:500;opacity:.75}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;font-size:14px;backdrop-filter:blur(4px)}
-.chip b{font-weight:800}
+/* Day strip */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
+.dbtn{all:unset;cursor:pointer;text-align:center;border-radius:14px;padding:6px 0 7px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.dbtn .n{font-size:11px;font-weight:700;opacity:.85}
+.dbtn .d{font-size:19px;font-weight:900;line-height:1.1}
+.dbtn .dot{width:7px;height:7px;border-radius:50%;margin-top:3px;box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
+.dbtn[aria-pressed=true]{background:#fff;color:var(--a3)}
+.dbtn[aria-pressed=true] .dot{box-shadow:none}
 
-/* Hero: the next best session */
-.hero{margin-top:-46px;position:relative;z-index:2;background:var(--card);border-radius:22px;padding:18px 18px 16px;box-shadow:0 10px 30px rgba(7,59,82,.18)}
-.hero .k{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.02em}
-.hero .t{font-size:26px;font-weight:900;line-height:1.2;margin:4px 0 6px}
-.hero p{margin:0;font-size:16px}
-.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px 3px 10px;font-weight:800;font-size:14px;color:#fff;white-space:nowrap}
-.badge i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.85}
+main.wrap{margin-top:-58px}
+/* Hero card */
+.hero{background:linear-gradient(165deg,var(--a2),var(--a3));color:#fff;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(10,40,80,.25)}
+.hero .in{padding:14px 16px 12px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{display:inline-flex;align-items:center;border-radius:999px;overflow:hidden;font-size:13px;font-weight:800;background:rgba(255,255,255,.16);white-space:nowrap}
+.tag span{padding:3px 10px}
+.tag b{padding:3px 10px;color:#fff}
+.water{font-size:13px;opacity:.9;white-space:nowrap}
+.nums{display:flex;align-items:flex-end;gap:22px;margin-top:10px}
+.big{font-size:52px;font-weight:900;line-height:.9;letter-spacing:-.02em}
+.big small{font-size:16px;font-weight:700;margin-inline-start:3px;letter-spacing:0}
+.mid{font-size:30px;font-weight:900;line-height:1}
+.mid small{font-size:14px;font-weight:700;margin-inline-start:3px}
+.subs{display:flex;gap:22px;margin-top:6px;font-size:13px;opacity:.95;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;background:#bff0cf;color:#0d5a2f}
+.pill.on{background:#ffe1d6;color:#8a2a10}.pill.side{background:#fff0c2;color:#6b4b00}
+.arr{display:inline-block;width:14px;height:14px;vertical-align:-2px}
+.why{margin:10px 0 0;font-size:15px;font-weight:500}
+.foot{background:var(--card);color:var(--ink);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.foot .k{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.05em}
+.foot .v{font-size:17px;font-weight:900;display:flex;align-items:center;gap:6px}
+.foot .v i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.sc{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 11px;font-weight:800;font-size:13px;color:#fff;white-space:nowrap}
 
-/* Week strip */
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0 6px}
-.wd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 2px 6px;text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px}
-.wd .n{font-size:12px;color:var(--muted);font-weight:700}
-.wd .bar{width:10px;height:44px;border-radius:6px;background:var(--soft);position:relative;overflow:hidden}
-.wd .bar span{position:absolute;bottom:0;left:0;right:0;border-radius:6px}
-.wd .f{font-size:12px;font-weight:800;white-space:nowrap}
+/* Sun bar */
+.sun{margin:12px 2px 0;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.track{flex:1;height:8px;border-radius:99px;background:var(--line);position:relative}
+.track span{position:absolute;top:0;bottom:0;border-radius:99px}
+.tides{margin:8px 2px 0;font-size:13px;color:var(--muted)}
 
-/* Day cards */
-.day{background:var(--card);border-radius:22px;margin:16px 0;overflow:hidden;border:1px solid var(--line);scroll-margin-top:12px}
-.dh{padding:16px 18px 12px;border-top:6px solid var(--c)}
-.dh .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.dh h2{margin:0;font-size:22px;font-weight:900;line-height:1.15}
-.dh h2 small{font-size:14px;color:var(--muted);font-weight:500;margin-inline-start:6px}
-.dh p.head{margin:10px 0 0;font-size:17px;line-height:1.5}
-.facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--muted)}
-.facts b{color:var(--ink);font-weight:700}
+/* Hours */
+.sect{margin:18px 2px 8px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.list{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.hr{all:unset;cursor:pointer;display:grid;grid-template-columns:44px 6px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid var(--line);width:100%;box-sizing:border-box}
+.hr:first-child{border-top:0}
+.hr .t{font-weight:900;font-size:15px}
+.hr .c{width:6px;height:28px;border-radius:4px}
+.hr .w{font-weight:800}
+.hr .w small{font-weight:500;color:var(--muted);font-size:13px}
+.hr .wd{font-size:13px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.hr.sel{background:var(--soft)}
+.hr.past{opacity:.4}
+.wq-glassy,.wq-clean{color:var(--s4)}.wq-ok{color:#3d84b5}.wq-choppy{color:#d98a00}.wq-blown{color:#d9443f}
+.more{all:unset;cursor:pointer;display:block;text-align:center;font-size:13px;font-weight:700;color:var(--muted);padding:8px}
 
-.slots{display:flex;flex-direction:column;gap:8px;padding:0 12px 12px}
-.slot{background:var(--soft);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:52px 1fr auto;gap:4px 10px;align-items:center;cursor:pointer;border:2px solid transparent;transition:border-color .15s}
-.slot.best{border-color:var(--c)}
-.slot.past{opacity:.45}
-.slot .hr{font-size:18px;font-weight:900;text-align:center;line-height:1.1}
-.slot .hr small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
-.slot .wv{font-size:20px;font-weight:900;line-height:1.15}
-.slot .wv small{font-size:13px;font-weight:600;color:var(--muted)}
-.slot .sub{font-size:13px;color:var(--muted);line-height:1.35}
-.slot .wind{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;margin-top:2px}
-.slot .wind svg{width:18px;height:18px;flex:none}
-.slot .lbl{grid-row:1/3;grid-column:3;align-self:center}
-.wq-glassy,.wq-clean{color:var(--s4)}.wq-ok{color:light-dark(#3d7ea6,#7fb9dd)}.wq-choppy{color:#d98a00}.wq-blown{color:#d9443f}
-.more{grid-column:1/-1;display:none;border-top:1px solid var(--line);margin-top:8px;padding-top:8px;font-size:14px}
-.slot.open .more{display:block}
-.more div{margin:3px 0}
-.more b{font-weight:700}
-.night{padding:0 18px 14px;font-size:14px;color:var(--muted)}
-.night summary{cursor:pointer;font-weight:700;color:var(--ink);padding:4px 0}
-.night .slots{padding:8px 0 0}
-.tides{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 14px}
-.tide{font-size:13px;background:var(--soft);border-radius:999px;padding:3px 10px}
-.gs{margin:0 18px 16px;font-size:13px;color:var(--muted);border-inline-start:3px solid var(--line);padding-inline-start:10px}
+/* Summary */
+.sum{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.sum p{margin:0 0 4px}
+.sum p:last-child{margin:0;font-weight:700}
 
-/* Explanations */
-section.learn{background:var(--card);border-radius:22px;padding:18px;margin:22px 0;border:1px solid var(--line)}
-section.learn h3{margin:0 0 10px;font-size:20px;font-weight:900}
-section.learn h4{margin:14px 0 4px;font-size:16px}
-section.learn p,section.learn li{font-size:15px;margin:4px 0}
-.scale{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:14px}
-.warn{background:#fff4d6;color:#5a4300;border-radius:14px;padding:10px 14px;margin:14px 0;font-size:14px}
-.units{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px}
-.units button{all:unset;cursor:pointer;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;color:#fff}
-.units button[aria-pressed=true]{background:#fff;color:var(--sea)}
-.sum{margin:4px 12px 14px;background:linear-gradient(160deg,light-dark(#eaf6fb,#10303d),light-dark(#f7fbfd,#0f2430));border-radius:18px;padding:14px 16px}
-.sum h3{margin:0 0 6px;font-size:17px;font-weight:900}
-.sum p{margin:6px 0;font-size:15px;line-height:1.55}
-.sum p:last-child{font-weight:700}
-footer{font-size:13px;color:var(--muted);text-align:center;padding:10px 16px 40px}
-.empty{padding:40px 0;text-align:center;color:var(--muted)}
+/* Week */
+.wk{all:unset;cursor:pointer;display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);width:100%;box-sizing:border-box}
+.wk:first-child{border-top:0}
+.wk .n{font-weight:900}
+.wk .x{font-size:13px;color:var(--muted)}
+.wk .x b{color:var(--ink);font-weight:800}
+
+details.how{margin:18px 2px;font-size:14px;color:var(--muted)}
+details.how summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details.how p{margin:6px 0}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:6px 16px 36px}
+footer a{color:inherit}
+.warn{background:#fff4d6;color:#5a4300;border-radius:14px;padding:8px 12px;margin:10px 0 0;font-size:13px}
+
+/* Onboarding / settings */
+.ob{position:fixed;inset:0;z-index:10;background:linear-gradient(180deg,var(--a1),var(--a2) 55%,var(--a3));color:#fff;overflow:auto;display:none}
+.ob.show{display:block}
+.ob .wrap{padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:30px;min-height:100%;display:flex;flex-direction:column}
+.steps{display:flex;gap:5px;justify-content:center;margin-bottom:22px}
+.steps i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.4)}
+.steps i.on{width:18px;background:#fff}
+.ob h2{margin:0 0 6px;font-size:26px;font-weight:900}
+.ob .p{margin:0 0 18px;opacity:.9}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.opt b{display:block;font-size:16px}
+.opt span{font-size:13px;opacity:.85}
+.opt[aria-pressed=true]{background:rgba(255,255,255,.28);border-color:#fff}
+.field{background:rgba(255,255,255,.12);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.field label{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+.field label output{font-weight:900}
+.field small{display:block;font-size:12px;opacity:.8}
+input[type=range]{width:100%;accent-color:#fff;margin:6px 0 0}
+input[type=text]{width:100%;font:inherit;font-size:18px;border:0;border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.95);color:#0f2230}
+.seg{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px;margin-bottom:12px}
+.seg button{all:unset;cursor:pointer;flex:1;text-align:center;padding:7px 0;border-radius:999px;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--a3)}
+.sw{display:flex;gap:12px;margin:4px 0 16px}
+.sw button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:3px solid transparent}
+.sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.go{all:unset;cursor:pointer;display:block;text-align:center;background:#fff;color:var(--a3);font-weight:900;font-size:17px;border-radius:999px;padding:13px;margin-top:auto}
+.ghost{all:unset;cursor:pointer;display:block;text-align:center;font-size:14px;opacity:.85;padding:12px}
+.note{font-size:13px;opacity:.85;margin-top:4px}
+code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-radius:6px;padding:1px 6px}
 </style>
 </head>
 <body>
-<header>
+<div class="top">
   <div class="wrap">
-    <div class="brand">
-      <div><h1>בית ינאי · גלישה</h1><small id="updated">טוען תחזית…</small></div>
-      <div class="units" role="group" aria-label="יחידות גובה"><button data-u="ft">פיט</button><button data-u="m">מטר</button></div>
+    <div class="bar">
+      <div><small>בית ינאי · תחזית גלישה</small><h1 id="hello">שלום</h1></div>
+      <button class="icon" id="gear" aria-label="הגדרות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
-    <div class="chips" id="chips"></div>
+    <p class="lead" id="lead"></p>
+    <nav class="days" id="days" aria-label="ימים"></nav>
   </div>
-  <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="var(--bg)" d="M0,64 C240,120 480,0 720,48 C960,96 1200,24 1440,64 L1440,120 L0,120 Z"/></svg>
-</header>
+</div>
 
 <main class="wrap">
-  <div class="hero" id="hero"><div class="k">רגע…</div></div>
+  <div class="hero" id="hero"><div class="in">טוען…</div></div>
   <div id="warn"></div>
-  <nav class="week" id="week" aria-label="השבוע"></nav>
-  <div id="days"><div class="empty">טוען…</div></div>
-
-  <section class="learn" id="learn">
-    <h3>איך לקרוא את התחזית</h3>
-    <h4>גובה הגל (פיט)</h4>
-    <p>הגובה מגיע מ־GoSurf בסנטימטרים. אפשר לראות אותו בפיט או במטרים (המתג למעלה). 30 ס״מ ≈ 1 פיט. מתחת לפיט אחד זה כמעט פלאט, 2.5 פיט ומעלה זה כבר ים שאפשר לעבוד איתו, 3 פיט ומעלה זה ים אמיתי.</p>
-    <h4>פריוד (שניות)</h4>
-    <p>הזמן בין גל לגל. ככל שהוא ארוך יותר, הגל הגיע מרחוק ויש בו יותר כוח וסדר. מתחת ל־6 שניות אלה גלי רוח מבולגנים. מעל 7 שניות זה פריוד מעולה לבית ינאי, ו־8 ומעלה זה סוואל איכותי.</p>
-    <h4>כיוון הסוואל</h4>
-    <p>מאיפה הגלים מגיעים. החוף שלנו פונה למערב, ולכן סוואל מערבי פוגע בו ישר ונשבר הכי טוב. צפון־מערבי עובד טוב, דרום־מערבי קצת פחות מסודר.</p>
-    <h4>סוואל משני</h4>
-    <p>מערכת גלים נוספת שמגיעה במקביל, מכיוון או בפריוד אחר. הוא יכול להוסיף פיקים, אבל גם לבלגן את הים. הנתון מגיע מטבלת הגלים של Windguru (GFS‑Wave).</p>
-    <h4>רוח</h4>
-    <p>הרוח מגיעה מ־Windguru, ספוט Beit Yannai, מודל WG, בקשרים. רוח מזרחית (אופשור) נושבת מהחוף לים ומחליקה את פני הגל. עם רכיב דרומי היא הכי טובה. עד 10 קשר היא מושלמת, יותר מזה היא מחזיקה את הגל וסוגרת אותו. רוח מערבית (מהים) או רוח צד מבלגנות את הים, ועד 12 קשר זה עוד גליש. בכל שעה מופיעה גם השוואה ל־GFS: אם שני המודלים מסכימים, התחזית אמינה יותר.</p>
-    <h4>גאות ושפל</h4>
-    <p>בים התיכון ההפרש קטן (בערך 20 ס״מ), אז ההשפעה קטנה. בשפל הגלים בבית ינאי נוטים להישבר מהר וחזק יותר, ובגאות הם רכים יותר.</p>
-    <h4>הציון</h4>
-    <div class="scale" id="scale"></div>
-    <h4>התראות לטלפון</h4>
-    <p id="alerts">כשמגיע יום טוב או פריים, נשלחת התראה לטלפון.</p>
-  </section>
+  <div class="sun" id="sun"></div>
+  <div class="tides" id="tides"></div>
+  <div class="sect">מה הים צופן</div>
+  <div class="sum" id="sum"></div>
+  <div class="sect">שעה אחרי שעה</div>
+  <div class="list" id="hours"></div>
+  <div class="sect">השבוע</div>
+  <div class="list" id="week"></div>
+  <details class="how">
+    <summary>איך זה מחושב</summary>
+    <p>גלים, פריוד, כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט Beit Yannai, מודל WG) בקשרים, עם השוואה ל־GFS.</p>
+    <p>הציון מחושב לפי ההגדרות שלך (⚙️): הגובה והפריוד שאתה אוהב, וכמה רוח אתה מוכן לקבל. רוח מזרחית (אופשור) מחליקה את הגל, רוח מערבית (מהים) מבלגנת אותו.</p>
+    <p>פריוד הוא הזמן בין גל לגל. מעל 7 שניות זה טוב לבית ינאי, 8 ומעלה זה סוואל איכותי.</p>
+  </details>
 </main>
-<footer id="foot"></footer>
+<footer>גלים: <a href="https://gosurf.co.il/forecast/beit-yanai">GoSurf</a> · רוח: <a href="https://www.windguru.cz/771">Windguru</a> · <span id="upd"></span></footer>
+
+<div class="ob" id="ob" role="dialog" aria-modal="true" aria-label="הגדרות"><div class="wrap" id="obIn"></div></div>
 
 <script type="module">
-import { LABELS, height, shortHeight, rng, periodText, swellDirText, windText, wetsuit, headline, daySummary, height1 } from './surf.js';
+import { LEVELS, levelNumbers, DEFAULT_PREFS, prefsFor, LABELS, SIDE_LABEL, windSide, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit, fromUnit, rng, periodText } from './surf.js';
 
 const COLORS = ['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
-const SCALE_TEXT = ['פחות מפיט, אין גלים','גלים קטנים, ללונג או לסופט','יש גלים, אבל קטנים, קצרים או עם רוח','2.5 פיט ומעלה, פריוד 7 ומעלה, רוח סבירה','גלים טובים עם רוח נקייה, או ים פריים עם קצת רוח','3 פיט ומעלה, פריוד 8 ומעלה ורוח אופשור נקייה'];
-const SHORT_DAYS = { 'ראשון':'א׳','שני':'ב׳','שלישי':'ג׳','רביעי':'ד׳','חמישי':'ה׳','שישי':'ו׳','שבת':'ש׳' };
+const DAYS_SHORT = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const ACCENTS = { ocean: '#2b7fd6', sunset: '#f2704a', teal: '#14a597', night: '#5458d9' };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hh = (h) => String(h).padStart(2,'0') + ':00';
-const badge = (s) => `<span class="badge" style="background:${COLORS[s]}"><i></i>${LABELS[s]}</span>`;
-// Wind arrow points the way the wind blows (from deg toward deg+180).
-const arrow = (deg) => `<svg viewBox="0 0 24 24" style="transform:rotate(${deg + 180}deg)"><path d="M12 2l6 9h-4.5v11h-3V11H6z" fill="currentColor"/></svg>`;
-const fmtDate = (ymd) => { const [, m, d] = ymd.split('-'); return `${+d}.${+m}`; };
-let unit = localStorage.getItem('unit') === 'm' ? 'm' : 'ft';
-let DATA = null;
+const $ = (id) => document.getElementById(id);
+const arrow = (deg) => `<svg class="arr" viewBox="0 0 24 24" style="transform:rotate(${deg + 180}deg)"><path d="M12 2l6 9h-4.5v11h-3V11H6z" fill="currentColor"/></svg>`;
+const mins = (t) => +t.slice(0,2) * 60 + +t.slice(3,5);
+
+let P = loadPrefs();
+let RAW = null, DAYS_ = [], sel = { date: null, h: null }, showNight = false;
+
+function loadPrefs() { try { const p = JSON.parse(localStorage.getItem('prefs')); return p ? prefsFor(p) : null; } catch { return null; } }
+function savePrefs() { localStorage.setItem('prefs', JSON.stringify(P)); }
+function applyLook() {
+  document.documentElement.dataset.accent = (P || DEFAULT_PREFS).accent;
+  document.documentElement.dataset.theme = (P || DEFAULT_PREFS).theme;
+  document.querySelector('meta[name=theme-color]').content = ACCENTS[(P || DEFAULT_PREFS).accent];
+}
 
 function israelNow() {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   return { ymd: `${p.year}-${p.month}-${p.day}`, h: +p.hour };
 }
-
-function slotHtml(s, day, now, best) {
-  const past = day.date < now.ymd || (day.date === now.ymd && s.h + 3 <= now.h);
-  const wind = s.windKn != null
-    ? `<div class="wind wq-${s.windQuality}">${arrow(s.windDeg)}<span>${s.windKn} קשר <small style="font-weight:500">(משבים ${s.gustKn ?? '–'})</small> · ${esc(s.windDir)}</span></div>`
-    : `<div class="wind" style="color:var(--muted)">אין נתוני רוח מ־Windguru לשעה הזו</div>`;
-  const more = [
-    `<div><b>פריוד ${s.period} שניות:</b> ${esc(periodText(s.period))}</div>`,
-    s.swellDir ? `<div><b>סוואל ${esc(s.swellDir)}:</b> ${esc(swellDirText(s.swellDir))}</div>` : '',
-    s.windKn != null ? `<div><b>רוח:</b> ${esc(windText(s.windKn, s.windDeg))}</div>` : '',
-    s.swell2 ? `<div><b>סוואל משני:</b> ${height1(s.swell2.cm, unit)}, ${s.swell2.period} שניות, ${esc(s.swell2.dir)}</div>` : '<div><b>סוואל משני:</b> אין</div>',
-    s.gfs ? `<div><b>GFS:</b> ${s.gfs.kn} קשר (משבים ${s.gfs.gust}) · ${s.modelsAgree ? 'מסכים עם WG 👍' : 'לא מסכים עם WG, יש אי־ודאות'}</div>` : '',
-    `<div><b>ב־GoSurf:</b> ${rng(s.waveCm[0], s.waveCm[1])} ס״מ (${esc(s.seaState)}), סוואל ${s.swellCm} ס״מ</div>`,
-  ].join('');
-  return `<div class="slot${best ? ' best' : ''}${past ? ' past' : ''}" onclick="this.classList.toggle('open')">
-    <div class="hr">${hh(s.h)}<small>${s.airC ?? ''}°</small></div>
-    <div><div class="wv">${height(s.waveCm[0], s.waveCm[1], unit)}</div><div class="sub">פריוד ${s.period} שנ׳ · סוואל ${esc(s.swellDir)}</div>${wind}</div>
-    <div class="lbl">${badge(s.score)}</div>
-    <div class="more">${more}</div>
-  </div>`;
-}
-
-function dayHtml(d, now) {
-  const day = d.slots.filter(s => s.daylight), night = d.slots.filter(s => !s.daylight);
-  const per = day.map(s => s.period);
-  const lo = Math.min(...day.map(s => s.waveCm[0])), hi = Math.max(...day.map(s => s.waveCm[1]));
-  const tides = d.tides.map(t => `<span class="tide">${t.type === 'high' ? '🌊 גאות' : '🏖️ שפל'} ${t.time}</span>`).join('');
-  const summary = daySummary(d, unit, DATA.waterC);
-  return `<article class="day" id="d-${d.date}" style="--c:${COLORS[d.score]}">
-    <div class="dh">
-      <div class="row"><h2>${esc(d.dayName)}<small>${d.dayName.startsWith('יום') ? '' : esc(d.weekday) + ' · '}${fmtDate(d.date)}</small></h2>${badge(d.score)}</div>
-      <p class="head">${esc(headline(d, unit))}</p>
-      <div class="facts">
-        ${day.length ? `<span>גלים <b>${height(lo, hi, unit)}</b></span><span>פריוד <b>${rng(Math.min(...per), Math.max(...per))} שנ׳</b></span>` : ''}
-        <span>אור <b>${rng(d.sunrise, d.sunset)}</b></span>
-      </div>
-    </div>
-    <div class="slots">${day.map(s => slotHtml(s, d, now, d.score >= 2 && d.bestHours.includes(s.h))).join('')}</div>
-    ${night.length ? `<details class="night"><summary>שעות החושך (${night.map(s => hh(s.h)).join(', ')})</summary><div class="slots">${night.map(s => slotHtml(s, d, now, false)).join('')}</div></details>` : ''}
-    ${tides ? `<div class="tides">${tides}</div>` : ''}
-    ${summary.length ? `<div class="sum"><h3>מה הים צופן ${d.dayName === 'היום' ? 'היום' : d.dayName === 'מחר' ? 'מחר' : 'ב' + esc(d.dayName)}</h3>${summary.map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
-    ${d.gosurfSummary ? `<div class="gs">GoSurf אומרים: ${esc(d.gosurfSummary)}</div>` : ''}
-  </article>`;
-}
+const relName = (ymd, now) => { const diff = Math.round((Date.parse(ymd) - Date.parse(now.ymd)) / 864e5); return diff === 0 ? 'היום' : diff === 1 ? 'מחר' : `יום ${DAYS[new Date(ymd + 'T12:00:00Z').getUTCDay()]}`; };
+const sc = (s) => `<span class="sc" style="background:${COLORS[s]}">${LABELS[s]}</span>`;
+const isPast = (d, s, now) => d.date < now.ymd || (d.date === now.ymd && s.h + 3 <= now.h);
 
 function render() {
-  const data = DATA, now = israelNow();
-  document.querySelectorAll('.units button').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === unit));
-  const upd = new Date(data.generatedAt);
-  document.getElementById('updated').textContent = 'עודכן ' + upd.toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',weekday:'long',hour:'2-digit',minute:'2-digit'});
-  const chips = [];
-  if (data.waterC != null) chips.push(`<span class="chip">🌡️ מים <b>${data.waterC}°</b> · ${esc(wetsuit(data.waterC))}</span>`);
-  chips.push(`<span class="chip">🌊 GoSurf + 💨 Windguru</span>`);
-  document.getElementById('chips').innerHTML = chips.join('');
+  if (!RAW || !P) return;
+  const now = israelNow();
+  DAYS_ = scoreDays(RAW.days.filter(d => d.date >= now.ymd), P);
+  if (!DAYS_.length) { $('hero').innerHTML = '<div class="in">אין תחזית כרגע</div>'; return; }
+  if (!DAYS_.find(d => d.date === sel.date)) {
+    // Start on today, or tomorrow once today's light is gone.
+    const today = DAYS_[0];
+    const left = today.slots.some(s => s.daylight && !isPast(today, s, now));
+    sel = { date: (left || !DAYS_[1]) ? today.date : DAYS_[1].date, h: null };
+  }
+  const d = DAYS_.find(x => x.date === sel.date);
+  const light = d.slots.filter(s => s.daylight);
+  const pick = d.slots.find(s => s.h === sel.h) || light.find(s => d.bestHours.includes(s.h) && !isPast(d, s, now)) || light.find(s => !isPast(d, s, now)) || light[0] || d.slots[0];
 
-  const days = data.days.filter(d => d.date >= now.ymd);
-  // "Today"/"tomorrow" depend on when the page is opened, not when the data was fetched.
-  for (const d of days) {
-    const diff = Math.round((Date.parse(d.date) - Date.parse(now.ymd)) / 864e5);
-    d.dayName = diff === 0 ? 'היום' : diff === 1 ? 'מחר' : `יום ${d.weekday}`;
-  }
-  let best = null;
-  for (const d of days) for (const s of d.slots) {
-    if (!s.daylight || (d.date === now.ymd && s.h + 3 <= now.h)) continue;
-    if (!best || s.score > best.s.score) best = { d, s };
-  }
-  const hero = document.getElementById('hero');
-  if (best && best.s.score >= 2) {
-    const s = best.s;
-    hero.innerHTML = `<div class="k">הסשן הבא הכי טוב השבוע</div>
-      <div class="t">${esc(best.d.dayName)}, ${hh(s.h)}</div>
-      <p>${badge(s.score)} ${height(s.waveCm[0], s.waveCm[1], unit)} · פריוד ${s.period} שנ׳${s.windKn != null ? ` · רוח ${esc(s.windDir)} ${s.windKn} קשר` : ''}</p>
-      <p style="margin-top:8px;color:var(--muted);font-size:15px">${esc(s.windKn != null ? windText(s.windKn, s.windDeg) : periodText(s.period))}</p>
-      <p style="margin-top:6px"><a href="#d-${best.d.date}" style="font-weight:700;color:var(--sea2)">לסיכום של היום הזה ←</a></p>`;
-  } else {
-    hero.innerHTML = `<div class="k">השבוע</div><div class="t">אין חלון גלישה טוב באופק</div><p>הים קטן או שהרוח לא משתפת פעולה. כדאי לבדוק שוב מחר.</p>`;
-  }
+  $('hello').textContent = P.name ? `היי ${P.name} 🤙` : 'בית ינאי';
+  const best = DAYS_.reduce((a, x) => (x.score > a.score ? x : a), DAYS_[0]);
+  $('lead').textContent = best.score >= 3 ? `${relName(best.date, now)} נראה הכי טוב השבוע, ${windowText(best)}.` : 'שבוע בלי חלון בולט. שווה לבדוק שוב מחר.';
+
+  $('days').innerHTML = DAYS_.map(x => {
+    const wd = new Date(x.date + 'T12:00:00Z').getUTCDay();
+    return `<button class="dbtn" data-d="${x.date}" aria-pressed="${x.date === d.date}"><span class="n">${x.date === now.ymd ? 'היום' : DAYS_SHORT[wd]}</span><span class="d">${+x.date.slice(8)}</span><span class="dot" style="background:${COLORS[x.score]}"></span></button>`;
+  }).join('');
+
+  // Hero
+  const [bn, bu] = bigHeight(pick, P.unit);
+  const side = pick.windKn != null ? windSide(pick.windDeg) : null;
+  const pillCls = side === 'onshore' ? 'on' : side && side.startsWith('side') ? 'side' : '';
+  $('hero').innerHTML = `<div class="in">
+      <div class="hrow"><span class="tag"><span>${relName(d.date, now)} · ${hh(pick.h)}</span><b style="background:${COLORS[pick.score]}">${LABELS[pick.score]}</b></span>
+      ${RAW.waterC != null ? `<span class="water">🌡️ ${RAW.waterC}° · ${esc(wetsuit(RAW.waterC))}</span>` : ''}</div>
+      <div class="nums"><div class="big">${bn}<small>${bu}</small></div>${pick.windKn != null ? `<div class="mid">${pick.windKn}<small>קשר</small></div>` : ''}</div>
+      <div class="subs"><span>${height(pick.waveCm[0], pick.waveCm[1], P.unit)} · ${pick.period} שנ׳ · ${esc(pick.swellDir)}</span>
+      ${side ? `<span class="pill ${pillCls}">${SIDE_LABEL[side]} ${arrow(pick.windDeg)}</span><span style="opacity:.8">משבים ${pick.gustKn}</span>` : ''}</div>
+      <p class="why">${esc(reason(pick, P))}</p>
+    </div>
+    <div class="foot">${d.score >= 2 ? `<div><div class="k">החלון הטוב</div><div class="v"><i style="background:${COLORS[d.score]}"></i>${windowText(d)}</div></div>${sc(d.score)}` : `<div><div class="k">היום</div><div class="v">${d.score === 0 ? 'פלאט' : 'אין חלון טוב'}</div></div>${sc(d.score)}`}</div>`;
 
   const miss = [];
-  if (!data.sources.windguru) miss.push(data.sources.openMeteoWind ? 'Windguru לא ענה, הרוח מגיעה כרגע מ־Open‑Meteo (גיבוי)' : 'Windguru לא ענה, אין נתוני רוח');
-  if (!data.sources.gosurf) miss.push('GoSurf לא ענה, מוצגת התחזית האחרונה שנשמרה');
-  if (data.stale) miss.push('התחזית לא התעדכנה כבר הרבה זמן');
-  document.getElementById('warn').innerHTML = miss.length ? `<div class="warn">⚠️ ${miss.join('. ')}.</div>` : '';
+  if (!RAW.sources.windguru) miss.push(RAW.sources.openMeteoWind ? 'Windguru לא ענה, הרוח מ־Open‑Meteo' : 'אין כרגע נתוני רוח מ־Windguru');
+  if (!RAW.sources.gosurf) miss.push('GoSurf לא ענה, מוצגת התחזית האחרונה');
+  $('warn').innerHTML = miss.length ? `<div class="warn">⚠️ ${miss.join('. ')}.</div>` : '';
 
-  document.getElementById('week').innerHTML = days.map(d => {
-    const maxCm = Math.max(0, ...d.slots.filter(s => s.daylight).map(s => (s.waveCm[0] + s.waveCm[1]) / 2));
-    return `<a class="wd" href="#d-${d.date}"><span class="n">${d.dayName === 'היום' ? 'היום' : SHORT_DAYS[d.weekday]}</span>
-      <span class="bar"><span style="height:${Math.max(12, d.score * 20)}%;background:${COLORS[d.score]}"></span></span>
-      <span class="f">${shortHeight(maxCm, unit)}</span></a>`;
+  // Daylight bar with the good window
+  const sr = mins(d.sunrise), ss = mins(d.sunset), span = ss - sr;
+  const seg = d.score >= 2 && d.bestHours.length ? (() => {
+    const a = Math.max(sr, d.bestHours[0] * 60), b = Math.min(ss, (d.bestHours[d.bestHours.length - 1] + 3) * 60);
+    return `<span style="right:${((a - sr) / span) * 100}%;width:${Math.max(4, ((b - a) / span) * 100)}%;background:${COLORS[d.score]}"></span>`;
+  })() : '';
+  $('sun').innerHTML = `<span>🌅 ${d.sunrise}</span><div class="track">${seg}</div><span>${d.sunset} 🌇</span>`;
+  $('tides').textContent = d.tides.length ? '🌊 ' + d.tides.map(t => `${t.type === 'high' ? 'גאות' : 'שפל'} ${t.time}`).join(' · ') : '';
+
+  $('sum').innerHTML = daySummary(d, P).map(p => `<p>${esc(p)}</p>`).join('');
+
+  const rows = d.slots.filter(s => s.daylight || showNight);
+  $('hours').innerHTML = rows.map(s => `<button class="hr${s.h === pick.h ? ' sel' : ''}${isPast(d, s, now) ? ' past' : ''}" data-h="${s.h}">
+      <span class="t">${hh(s.h)}</span><span class="c" style="background:${COLORS[s.score]}"></span>
+      <span class="w">${height(s.waveCm[0], s.waveCm[1], P.unit)} <small>· ${s.period} שנ׳</small></span>
+      ${s.windKn != null ? `<span class="wd wq-${s.windQuality}">${arrow(s.windDeg)}${s.windKn} <small style="opacity:.7">(${s.gustKn})</small></span>` : '<span class="wd" style="color:var(--muted)">–</span>'}
+    </button>`).join('') + `<button class="more" id="night">${showNight ? 'הסתר שעות חושך' : 'הצג גם שעות חושך'}</button>`;
+
+  $('week').innerHTML = DAYS_.map(x => {
+    const b = x.slots.find(s => s.daylight && x.bestHours.includes(s.h));
+    return `<button class="wk" data-d="${x.date}"><span class="n">${x.date === now.ymd ? 'היום' : x.date === DAYS_[1]?.date && DAYS_[0].date === now.ymd ? 'מחר' : DAYS[new Date(x.date + 'T12:00:00Z').getUTCDay()]}</span>
+      <span class="x">${b ? `<b>${height(b.waveCm[0], b.waveCm[1], P.unit)}</b> · ${x.score >= 2 ? windowText(x) : esc(reason(b, P))}` : ''}</span>${sc(x.score)}</button>`;
   }).join('');
-  document.getElementById('days').innerHTML = days.map(d => dayHtml(d, now)).join('') || '<div class="empty">אין תחזית כרגע</div>';
-  document.getElementById('scale').innerHTML = LABELS.map((l, i) => `${badge(i)}<span>${SCALE_TEXT[i]}</span>`).join('');
-  if (data.alerts?.topic) document.getElementById('alerts').innerHTML = `כשמגיע יום ${esc(LABELS[data.alerts.minScore])} ומעלה בשעות האור, נשלחת התראה לטלפון. כדי לקבל אותה: מתקינים את האפליקציה <a href="https://ntfy.sh">ntfy</a> (חינם, בלי הרשמה), לוחצים +, ונרשמים לערוץ <b dir="ltr">${esc(data.alerts.topic)}</b>. כל חבר יכול להירשם לאותו ערוץ.`;
-  document.getElementById('foot').innerHTML = 'גלים, גאות ושפל וטמפ׳ מים: <a href="https://gosurf.co.il/forecast/beit-yanai">GoSurf</a> · רוח וסוואל משני: <a href="https://www.windguru.cz/771">Windguru</a> · הציון והסיכום מחושבים כאן';
+  $('upd').textContent = 'עודכן ' + new Date(RAW.generatedAt).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'2-digit',minute:'2-digit'});
 }
 
-document.querySelectorAll('.units button').forEach(b => b.addEventListener('click', () => { unit = b.dataset.u; localStorage.setItem('unit', unit); render(); }));
-fetch('data.json?' + Date.now()).then(r => r.json()).then(d => { DATA = d; render(); }).catch(e => {
-  document.getElementById('days').innerHTML = '<div class="empty">לא הצלחתי לטעון את התחזית</div>';
-  console.error(e);
+document.addEventListener('click', (e) => {
+  const day = e.target.closest('[data-d]'), hr = e.target.closest('.hr');
+  if (day) { sel = { date: day.dataset.d, h: null }; render(); if (day.classList.contains('wk')) scrollTo({ top: 0, behavior: 'smooth' }); }
+  else if (hr) { sel.h = +hr.dataset.h; render(); $('hero').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  else if (e.target.id === 'night') { showNight = !showNight; render(); }
 });
+
+// ---------- Onboarding and settings ----------
+let step = 0, draft = null;
+const TUNE = [
+  ['goodFt', 'גל טוב מ־', 'h', 1, 5, 0.5, 'מאיזה גובה הים נחשב בשבילך טוב'],
+  ['primeFt', 'ים פריים מ־', 'h', 1.5, 6, 0.5, 'מאיזה גובה זה כבר ים מעולה'],
+  ['maxFt', 'הכי גדול שנוח לי', 'h', 2, 12, 0.5, 'מעל זה הים מסומן כגדול מדי'],
+  ['goodPeriod', 'פריוד טוב מ־', 's', 5, 10, 0.5, 'הזמן בין גל לגל. יותר ארוך = יותר כוח'],
+  ['primePeriod', 'פריוד לפריים מ־', 's', 6, 12, 0.5, ''],
+  ['offMax', 'אופשור (מזרחית) עד', 'k', 4, 20, 1, 'יותר מזה סוגר את הגל'],
+  ['onMax', 'רוח ים או צד עד', 'k', 4, 20, 1, 'יותר מזה הים מפורק'],
+];
+const fmt = (kind, v) => kind === 'h' ? (draft.unit === 'm' ? `${toUnit(v, 'm')} מ׳` : `${v} פיט`) : kind === 's' ? `${v} שנ׳` : `${v} קשר`;
+
+function openOb(at = 0) { draft = { ...(P || DEFAULT_PREFS) }; step = at; drawOb(); $('ob').classList.add('show'); }
+function closeOb() { $('ob').classList.remove('show'); }
+function drawOb() {
+  const dots = `<div class="steps">${[0,1,2,3].map(i => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>`;
+  let body = '';
+  if (step === 0) body = `<h2>ברוך הבא 🤙</h2><p class="p">תחזית גלישה לבית ינאי, מותאמת אליך. ההגדרות נשמרות רק בטלפון שלך.</p>
+    <div class="field"><label for="nm">איך קוראים לך?</label><input type="text" id="nm" value="${esc(draft.name)}" placeholder="שם (לא חובה)" autocomplete="given-name"></div>`;
+  if (step === 1) body = `<h2>מה הרמה שלך?</h2><p class="p">ככה נדע מה זה יום טוב בשבילך. אפשר לכוונן בשלב הבא.</p>` +
+    Object.entries(LEVELS).map(([k, l]) => `<button class="opt" data-lv="${k}" aria-pressed="${draft.level === k}"><div><b>${l.title}</b><span>${l.desc}</span></div></button>`).join('');
+  if (step === 2) body = `<h2>כוונון אישי</h2><p class="p">מה אתה אוהב. הרוח תמיד בקשרים.</p>
+    <div class="seg" role="group" aria-label="יחידות גובה"><button data-un="ft" aria-pressed="${draft.unit === 'ft'}">פיט</button><button data-un="m" aria-pressed="${draft.unit === 'm'}">מטר / ס״מ</button></div>` +
+    TUNE.map(([k, l, kind, mn, mx, st, hint]) => `<div class="field"><label for="r-${k}">${l} <output id="o-${k}">${fmt(kind, draft[k])}</output></label>${hint ? `<small>${hint}</small>` : ''}<input type="range" id="r-${k}" data-k="${k}" data-kind="${kind}" min="${mn}" max="${mx}" step="${st}" value="${draft[k]}"></div>`).join('');
+  if (step === 3) body = `<h2>העיצוב שלך</h2><p class="p">צבע ומצב תצוגה.</p>
+    <div class="sw">${Object.entries(ACCENTS).map(([k, c]) => `<button data-ac="${k}" aria-pressed="${draft.accent === k}" style="background:${c}" aria-label="${k}"></button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="מצב תצוגה">${[['auto','אוטומטי'],['light','בהיר'],['dark','כהה']].map(([k, l]) => `<button data-th="${k}" aria-pressed="${draft.theme === k}">${l}</button>`).join('')}</div>
+    ${RAW?.alerts?.topic ? `<div class="field"><b>התראות לטלפון</b><p class="note">כשמגיע יום טוב, נשלחת התראה. מתקינים את האפליקציה <b>ntfy</b> (חינם, בלי הרשמה), לוחצים + ונרשמים לערוץ <code>${esc(RAW.alerts.topic)}</code>.</p></div>` : ''}`;
+  $('obIn').innerHTML = dots + body + `<button class="go" id="next">${step < 3 ? 'המשך ←' : 'סיום'}</button>` +
+    (step > 0 ? '<button class="ghost" id="back">חזרה</button>' : P ? '<button class="ghost" id="cancel">ביטול</button>' : '');
+}
+$('ob').addEventListener('input', (e) => {
+  const r = e.target;
+  if (r.id === 'nm') draft.name = r.value.trim().slice(0, 20);
+  if (r.dataset.k) { draft[r.dataset.k] = +r.value; draft.level = 'custom'; $('o-' + r.dataset.k).textContent = fmt(r.dataset.kind, +r.value); }
+});
+$('ob').addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.lv) { draft = { ...draft, ...levelNumbers(LEVELS[t.dataset.lv]), level: t.dataset.lv }; drawOb(); }
+  else if (t.dataset.un) { draft.unit = t.dataset.un; drawOb(); }
+  else if (t.dataset.ac) { draft.accent = t.dataset.ac; document.documentElement.dataset.accent = draft.accent; drawOb(); }
+  else if (t.dataset.th) { draft.theme = t.dataset.th; document.documentElement.dataset.theme = draft.theme; drawOb(); }
+  else if (t.id === 'next') { if (step < 3) { step++; drawOb(); $('ob').scrollTo(0, 0); } else { P = prefsFor(draft); savePrefs(); applyLook(); closeOb(); render(); } }
+  else if (t.id === 'back') { step--; drawOb(); }
+  else if (t.id === 'cancel') { applyLook(); closeOb(); }
+});
+$('gear').addEventListener('click', () => openOb(0));
+
+applyLook();
+if (!P) openOb(0);
+fetch('data.json?' + Date.now()).then(r => r.json()).then(d => { RAW = d; render(); }).catch(e => { $('hero').innerHTML = '<div class="in">לא הצלחתי לטעון את התחזית</div>'; console.error(e); });
 </script>
 </body>
 </html>

@@ -1,15 +1,33 @@
-// Surf scoring, units and Hebrew texts for Beit Yanai. Used by the page and by the Node scripts.
+// Surf scoring, units and short Hebrew texts for Beit Yanai. Used by the page and by the Node scripts.
 // The beach faces west (about 280°): east wind blows from land to sea (offshore), west wind from sea to land (onshore).
-// Thresholds from darel:
-//   good:  waves 2.5 ft and up with period 7 s and up
-//   prime: waves 3 ft and up, period 8 s and up, clean offshore wind (east, best with a south component)
-//   offshore is fine up to about 10 knots (stronger holds the wave up and closes it out); west and side wind up to about 12 knots.
+// Every user picks a level and can tune the thresholds; settings live only on their phone (localStorage).
 
 export const CM_PER_FT = 30.48;
 export const ft = (cm) => cm / CM_PER_FT;
 export const round1 = (x) => Math.round(x * 10) / 10;
-const iso = (s) => `⁦${s}⁩`; // keep "low–high" in order inside Hebrew text
+const iso = (s) => `⁦${s}⁩`; // keeps "low–high" in order inside Hebrew text
 export const rng = (a, b) => (a === b ? `${a}` : iso(`${a}–${b}`));
+
+// ---------- Levels and personal settings ----------
+// Heights in feet, wind in knots, period in seconds.
+export const LEVELS = {
+  beginner: {
+    title: 'מתחיל', desc: 'גולש בגלים קטנים, קצף וגלים ראשונים לא שבורים',
+    minFt: 1, goodFt: 1.5, primeFt: 2, maxFt: 3.5, goodPeriod: 6, primePeriod: 7, offMax: 10, onMax: 8,
+  },
+  intermediate: {
+    title: 'בינוני', desc: 'יוצא לבד לליין־אפ, תופס גלים לא שבורים ורוכב על הקיר',
+    minFt: 1.5, goodFt: 2, primeFt: 3, maxFt: 5, goodPeriod: 6.5, primePeriod: 8, offMax: 10, onMax: 10,
+  },
+  advanced: {
+    title: 'מתקדם', desc: 'מרגיש בבית בגלים חזקים, מעל הראש ובתנאים תובעניים',
+    minFt: 1.5, goodFt: 2.5, primeFt: 3, maxFt: 8, goodPeriod: 7, primePeriod: 8, offMax: 10, onMax: 12,
+  },
+};
+// Only the numbers of a level go into a user's settings.
+export const levelNumbers = ({ title, desc, ...n }) => n;
+export const DEFAULT_PREFS = { level: 'advanced', unit: 'ft', accent: 'ocean', theme: 'auto', name: '', ...levelNumbers(LEVELS.advanced) };
+export const prefsFor = (p) => { const { title, desc, ...rest } = p || {}; return { ...DEFAULT_PREFS, ...rest }; };
 
 const DIRS = ['צפונית', 'צפון־מזרחית', 'מזרחית', 'דרום־מזרחית', 'דרומית', 'דרום־מערבית', 'מערבית', 'צפון־מערבית'];
 export const dirName = (deg) => DIRS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
@@ -22,190 +40,151 @@ export function windSide(deg) {
   if (d > 325 || d < 55) return 'sideNorth';        // N
   return 'onshore';                                 // SW..NW
 }
+export const SIDE_LABEL = { offshoreSouth: 'אופשור', offshore: 'אופשור', sideSouth: 'רוח צד', sideNorth: 'רוח צד', onshore: 'רוח ים' };
 
 // 'glassy' | 'clean' | 'ok' | 'choppy' | 'blown'
-export function windQuality(kn, deg) {
+export function windQuality(kn, deg, P = DEFAULT_PREFS) {
   if (kn == null) return null;
   const side = windSide(deg);
   if (kn <= 4) return 'glassy';
-  if (side === 'offshore' || side === 'offshoreSouth') return kn <= 10 ? 'clean' : kn <= 14 ? 'ok' : 'choppy';
-  return kn <= 7 ? 'ok' : kn <= 12 ? 'choppy' : 'blown';
+  if (side === 'offshore' || side === 'offshoreSouth') return kn <= P.offMax ? 'clean' : kn <= P.offMax + 4 ? 'ok' : 'choppy';
+  return kn <= Math.round(P.onMax * 0.6) ? 'ok' : kn <= P.onMax ? 'choppy' : 'blown';
 }
 
 const WIND_ADJ = { glassy: 1, clean: 1, ok: 0, choppy: -1, blown: -2 };
+export const LABELS = ['פלאט', 'חלש', 'בינוני', 'טוב', 'טוב מאוד', 'פריים'];
 
-export function waveBase(f, period) {
+const avgFt = (s) => ft((s.waveCm[0] + s.waveCm[1]) / 2);
+
+export function waveBase(f, period, P = DEFAULT_PREFS) {
   if (f < 1) return 0;
-  if (f >= 3 && period >= 8) return 4;
-  if (f >= 2.5 && period >= 7) return 3;
-  if (f >= 1.8) return 2;
+  if (f > P.maxFt) return 1;
+  if (f >= P.primeFt && period >= P.primePeriod) return 4;
+  if (f >= P.goodFt && period >= P.goodPeriod) return 3;
+  if (f >= P.minFt) return 2;
   return 1;
 }
 
-export const LABELS = ['פלאט', 'חלש', 'בינוני', 'טוב', 'טוב מאוד', 'פריים'];
-
 // slot: { waveCm: [lo, hi], period, windKn, windDeg }
-export function scoreSlot(slot) {
-  const f = ft((slot.waveCm[0] + slot.waveCm[1]) / 2), fMax = ft(slot.waveCm[1]);
-  const base = waveBase(f, slot.period);
+export function scoreSlot(slot, P = DEFAULT_PREFS) {
+  const f = avgFt(slot), fMax = ft(slot.waveCm[1]);
+  const base = waveBase(f, slot.period, P);
   if (base === 0) return 0;
-  const q = windQuality(slot.windKn, slot.windDeg);
+  const q = windQuality(slot.windKn, slot.windDeg, P);
   let s = base + (q ? WIND_ADJ[q] : 0);
   if (s >= 5 && !(base === 4 && (q === 'glassy' || q === 'clean'))) s = 4;
+  if (f > P.maxFt) s = 1;
   // A big stormy sea without clean wind is closeouts and current, not quality surf.
   if (fMax >= 6.5 && q !== 'glassy' && q !== 'clean') s = Math.min(s, 2);
   return Math.max(1, Math.min(5, s));
 }
 
+// The same forecast scored for one user.
+export function scoreDays(days, P) {
+  return days.map((d) => {
+    const slots = d.slots.map((s) => ({ ...s, windQuality: windQuality(s.windKn, s.windDeg, P), score: scoreSlot(s, P) }));
+    const light = slots.filter((s) => s.daylight);
+    const score = Math.max(0, ...light.map((s) => s.score));
+    return { ...d, slots, score, bestHours: light.filter((s) => s.score === score).map((s) => s.h) };
+  });
+}
+
 // ---------- Units ----------
-// unit: 'ft' or 'm'. Wind is always knots.
 export function height(lo, hi, unit) {
-  if (unit === 'm') {
-    if (hi < 100) return `${rng(lo, hi)} ס״מ`;
-    return `${rng(round1(lo / 100), round1(hi / 100))} מ׳`;
-  }
+  if (unit === 'm') return hi < 100 ? `${rng(lo, hi)} ס״מ` : `${rng(round1(lo / 100), round1(hi / 100))} מ׳`;
   const r = (x) => (x < 1 ? round1(x) : Math.round(x * 2) / 2);
   return `${rng(r(ft(lo)), r(ft(hi)))} פיט`;
 }
+// Big number + unit, like "3.5" + "ft".
+export function bigHeight(s, unit) {
+  const cm = (s.waveCm[0] + s.waveCm[1]) / 2;
+  if (unit === 'm') return cm < 100 ? [`${Math.round(cm / 10) * 10}`, 'ס״מ'] : [`${round1(cm / 100)}`, 'מ׳'];
+  return [`${Math.round(ft(cm) * 2) / 2}`, 'פיט'];
+}
 export const height1 = (cm, unit) => (unit === 'm' ? (cm < 100 ? `${Math.round(cm)} ס״מ` : `${round1(cm / 100)} מ׳`) : `${round1(ft(cm))} פיט`);
-export const shortHeight = (cm, unit) => (unit === 'm' ? `${round1(cm / 100)}מ׳` : `${round1(ft(cm))}′`);
+export const toUnit = (f, unit) => (unit === 'm' ? round1(f * CM_PER_FT / 100) : f);
+export const fromUnit = (x, unit) => (unit === 'm' ? round1((x * 100) / CM_PER_FT) : x);
 
-// ---------- Short explanations per slot ----------
+// ---------- Short texts ----------
+export function reason(s, P = DEFAULT_PREFS) {
+  const f = avgFt(s), q = s.windQuality ?? windQuality(s.windKn, s.windDeg, P), side = s.windKn != null ? windSide(s.windDeg) : null;
+  if (f < 1) return 'כמעט שטוח.';
+  if (f > P.maxFt) return 'גדול מדי בשביל ההגדרות שלך.';
+  if (q === 'blown') return 'יותר מדי רוח בשביל גל נקי.';
+  if ((side === 'offshore' || side === 'offshoreSouth') && q === 'choppy') return 'אופשור חזק סוגר את הגל.';
+  if (s.period < 6) return 'גלי רוח קצרים ומבולגנים.';
+  if (q === 'choppy') return side === 'onshore' ? 'רוח ים מבלגנת את הגל.' : 'רוח צד מוסיפה זרם ומרקם.';
+  if ((q === 'glassy' || q === 'clean') && s.period >= P.primePeriod) return 'הסוואל ארוך ונקי.';
+  if (q === 'glassy') return 'ים זכוכית, בלי רוח.';
+  if (q === 'clean') return side === 'offshoreSouth' ? 'אופשור דרום־מזרחי מחליק את הגל.' : 'אופשור מחליק את הגל.';
+  if (f < P.minFt) return 'קטן, אבל אפשר לתפוס משהו.';
+  return 'גודל טוב לרמה שלך.';
+}
+
 export function periodText(p) {
   if (p == null) return '';
-  if (p < 6) return 'גלי רוח קצרים וחלשים, הים מבולגן ובלי כוח';
-  if (p < 7) return 'פריוד בינוני, גלים רכים ופחות מסודרים';
-  if (p < 8) return 'פריוד טוב לחוף שלנו, גלים עם כוח שנשברים יפה';
-  if (p < 10) return 'סוואל איכותי: סטים מסודרים עם הרבה כוח';
-  return 'גראונד־סוואל ארוך: סטים חזקים עם הפסקות ארוכות ביניהם';
+  if (p < 6) return 'גלי רוח קצרים, חלשים ומבולגנים';
+  if (p < 7) return 'בינוני, גלים רכים';
+  if (p < 8) return 'טוב לבית ינאי, גלים עם כוח';
+  if (p < 10) return 'סוואל איכותי, סטים מסודרים';
+  return 'סוואל ארוך, סטים חזקים ומרווחים';
 }
-
-export function swellDirText(he) {
-  if (!he) return '';
-  if (/^מערבי/.test(he)) return 'מגיע ישר לחוף, הכיוון הכי טוב לבית ינאי';
-  if (/צפון מערבי/.test(he)) return 'מגיע בזווית מצפון, עובד טוב בבית ינאי';
-  if (/דרום מערבי/.test(he)) return 'מגיע בזווית מדרום, מעט פחות מסודר';
-  if (/צפוני|דרומי/.test(he)) return 'זווית חדה, הרבה מהאנרגיה עוברת לאורך החוף';
-  return '';
-}
-
-export function windText(kn, deg) {
+export function windText(kn, deg, P = DEFAULT_PREFS) {
   if (kn == null) return '';
-  const side = windSide(deg), q = windQuality(kn, deg);
+  const side = windSide(deg), q = windQuality(kn, deg, P);
   if (q === 'glassy') return 'כמעט בלי רוח, ים זכוכית';
-  if (side === 'offshoreSouth') return q === 'clean' ? 'אופשור דרום־מזרחי, הרוח הכי טובה: מחליקה את הגל ומחזיקה אותו' : 'אופשור חזק מדי, מחזיק את הגל וסוגר אותו';
-  if (side === 'offshore') return q === 'clean' ? 'אופשור (מהחוף לים): מחליק את פני הגל' : 'אופשור חזק מדי, הגלים נסגרים וקשה לתפוס';
-  if (side === 'onshore') return q === 'ok' ? 'רוח ים חלשה, קצת מרקם על המים' : q === 'choppy' ? 'רוח ים, הים צ׳ופי ומבולגן' : 'רוח ים חזקה, הים מפורק';
-  return q === 'ok' ? 'רוח צד חלשה, כמעט לא מפריעה' : q === 'choppy' ? 'רוח צד, מוסיפה זרם ומרקם' : 'רוח צד חזקה, זרם חזק וים מפורק';
+  if (side === 'offshore' || side === 'offshoreSouth') return q === 'clean' ? 'מחליקה את פני הגל' : 'חזקה מדי, סוגרת את הגל';
+  if (side === 'onshore') return q === 'ok' ? 'רוח ים חלשה, קצת מרקם' : q === 'choppy' ? 'הים צ׳ופי' : 'הים מפורק';
+  return q === 'ok' ? 'כמעט לא מפריעה' : q === 'choppy' ? 'זרם ומרקם' : 'זרם חזק וים מפורק';
 }
-
 export function wetsuit(c) {
   if (c == null) return '';
-  if (c >= 25) return 'בגד ים או לייקרה';
-  if (c >= 22) return 'לייקרה או טופ 2 מ״מ';
-  if (c >= 19) return 'חליפה 3/2';
-  if (c >= 16) return 'חליפה 4/3';
-  return 'חליפה 5/4 ונעלי ניאופרן';
+  if (c >= 25) return 'לייקרה';
+  if (c >= 22) return 'טופ 2 מ״מ';
+  if (c >= 19) return '3/2';
+  if (c >= 16) return '4/3';
+  return '5/4';
 }
 
-// ---------- Day texts ----------
 const hh = (h) => `${String(h).padStart(2, '0')}:00`;
-const part = (h) => (h < 11 ? 'בבוקר' : h < 14 ? 'בצהריים' : h < 18 ? 'אחר הצהריים' : 'בערב');
-const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
 const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+export const windowText = (day) => {
+  if (!day.bestHours.length) return '';
+  const endMin = Math.min((day.bestHours[day.bestHours.length - 1] + 3) * 60, mins(day.sunset));
+  const end = `${String(Math.floor(endMin / 60)).padStart(2, '0')}:${String(endMin % 60).padStart(2, '0')}`;
+  return rng(hh(day.bestHours[0]), end);
+};
 
-// One line under the day's title.
-export function headline(day, unit) {
-  const light = day.slots.filter((s) => s.daylight);
-  if (!light.length) return '';
-  const top = light.filter((s) => s.score === day.score);
-  const s = top[0];
-  const when = top.length === light.length ? 'כל היום' : part(s.h);
-  if (day.score === 0) return 'ים שטוח, יום למנוחה או לשחייה.';
-  let t = `${LABELS[day.score]} ${when}: ${height(s.waveCm[0], s.waveCm[1], unit)}, פריוד ${s.period} שניות`;
-  if (s.windKn != null) t += `, רוח ${s.windDir} ${s.windKn} קשר`;
-  t += '.';
-  const worse = light.find((x) => x.h > top[top.length - 1].h && x.score < day.score);
-  if (worse) t += worse.windQuality === 'choppy' || worse.windQuality === 'blown' ? ` מ־${hh(worse.h)} הרוח מתחזקת והים מתקלקל.` : ` מ־${hh(worse.h)} התנאים נחלשים.`;
-  return t;
-}
-
-// A few sentences that pull everything together: size, period, swell, wind over the day, tide, and how it will feel.
-export function daySummary(day, unit, waterC) {
+// Two or three short sentences: the sea, what the wind does to it, when to go.
+export function daySummary(day, P) {
   const light = day.slots.filter((s) => s.daylight);
   if (!light.length) return [];
+  if (day.score === 0) return ['ים שטוח. יום למנוחה או לשחייה.'];
+  const focus = light.filter((s) => day.bestHours.includes(s.h));
+  const b = focus[0];
   const out = [];
-  const focus = day.score > 0 ? light.filter((s) => day.bestHours.includes(s.h)) : light;
-  const lo = Math.min(...focus.map((s) => s.waveCm[0])), hi = Math.max(...focus.map((s) => s.waveCm[1]));
-  const per = focus.map((s) => s.period).filter((x) => x != null);
-  const pAvg = per.length ? avg(per) : null;
-  const fAvg = ft(avg(focus.map((s) => (s.waveCm[0] + s.waveCm[1]) / 2)));
-  const dayHi = Math.max(...light.map((s) => s.waveCm[1]));
-  const fMax = ft(dayHi);
-  const dirs = [...new Set(focus.map((s) => s.swellDir).filter(Boolean))];
-  const when = focus.length === light.length ? '' : `${part(focus[0].h)} `;
+  const pAvg = focus.reduce((a, s) => a + s.period, 0) / focus.length;
+  const feel = pAvg < 6 ? 'גלי רוח צפופים ורכים' : pAvg < 7 ? 'גלים רכים עם פיקים פה ושם' : pAvg < 8 ? 'גלים עם כוח שנשברים יפה' : 'סטים מסודרים עם הרבה כוח';
+  out.push(`${height(Math.min(...focus.map((s) => s.waveCm[0])), Math.max(...focus.map((s) => s.waveCm[1])), P.unit)} מכיוון ${b.swellDir}, ${feel}.`);
 
-  // 1. The swell itself.
-  if (fAvg < 1) {
-    out.push(`הים כמעט שטוח (${height(lo, hi, unit)}). אם יש משהו, זה גלי חוף קטנים שמתאימים ללונג או לסופטבורד בלבד.`);
-  } else {
-    let s = `${when ? when.trim() + ' ' : ''}הגלים יהיו בגובה ${height(lo, hi, unit)}, עם פריוד של ${per.length ? rng(Math.min(...per), Math.max(...per)) : '?'} שניות`;
-    s += dirs.length ? ` מכיוון ${dirs.join(' ו')}.` : '.';
-    if (pAvg < 6) s += ' זה ים של גלי רוח: גלים צפופים, רכים ומפוצלים, הרבה קצף. קל לצאת החוצה, אבל קשה לחבר רייד ארוך.';
-    else if (pAvg < 7) s += ' הגלים יגיעו עם קצת כוח, אבל עדיין לא מסודרים לגמרי. יהיו פיקים פה ושם, לא קירות ארוכים.';
-    else if (pAvg < 8) s += ' זה פריוד טוב לבית ינאי: הגלים יגיעו בסטים, יתרוממו יפה על הסנדבר ויישברו עם כוח.';
-    else s += ' זה סוואל איכותי עם הרבה אנרגיה: סטים מסודרים עם הפסקות ביניהם, גלים שמתרוממים מהר ונשברים חזק. בסטים הפדלינג החוצה יהיה עבודה.';
-    const later = light.filter((x) => x.h > focus[focus.length - 1].h);
-    const laterHi = later.length ? Math.max(...later.map((x) => x.waveCm[1])) : 0;
-    if (laterHi > hi * 1.3) s += ` בהמשך היום הים גדל עד ${height1(laterHi, unit)}.`;
-    else if (later.length && laterHi < hi * 0.7) s += ' בהמשך היום הים נחלש.';
-    if (fMax >= 6.5) s += ' בשיא זה ים כבד עם זרם צד חזק, מתאים למנוסים בלבד.';
-    out.push(s);
+  if (b.windKn != null) {
+    const later = light.find((s) => s.h > focus[focus.length - 1].h && (s.windQuality === 'choppy' || s.windQuality === 'blown'));
+    let w = `${SIDE_LABEL[windSide(b.windDeg)]} ${b.windKn} קשר: ${windText(b.windKn, b.windDeg, P)}`;
+    if (later) w += `, ומ־${hh(later.h)} הרוח מתחזקת`;
+    out.push(w + '.');
   }
 
-  // 2. Wind across the day and what it does to the wave.
-  const w = light.filter((s) => s.windKn != null);
-  if (w.length) {
-    const first = w.find((s) => focus.includes(s)) || w[0], last = w[w.length - 1];
-    let s = `${part(first.h)} הרוח ${first.windDir} ${first.windKn} קשר (משבים ${first.gustKn})`;
-    if (last !== first && (Math.abs(last.windKn - first.windKn) >= 4 || windSide(last.windDeg) !== windSide(first.windDeg))) {
-      s += `, ו${part(last.h)} היא ${last.windKn > first.windKn + 3 ? 'מתחזקת ל' : last.windKn < first.windKn - 3 ? 'נחלשת ל' : 'עוברת ל'}${last.windDir} ${last.windKn} קשר.`;
-    } else s += ', ונשארת דומה לאורך היום.';
-    out.push(s);
-    const q = first.windQuality, side = windSide(first.windDeg);
-    if (q === 'glassy') out.push('בלי רוח, פני המים יהיו חלקים כמו זכוכית: הגל ישמור על צורה נקייה ויהיה קל לקרוא אותו.');
-    else if ((side === 'offshore' || side === 'offshoreSouth') && q === 'clean') out.push('האופשור מחליק את פני הגל ומחזיק את השפה שלו: קירות נקיים, שבירה מאוחרת וחדה יותר, ותרסיס יפה מאחורי הגל.' + (side === 'offshoreSouth' ? ' הרכיב הדרומי הוא בדיוק מה שאוהבים בבית ינאי.' : ''));
-    else if (side === 'offshore' || side === 'offshoreSouth') out.push('האופשור חזק מדי: הוא מחזיק את הגל, שמתרומם מאוחר ונסגר בבת אחת. יהיה קשה להיכנס לגלים, והתרסיס יסנוור בטייק־אוף.');
-    else if (q === 'ok') out.push('הרוח חלשה מספיק כדי שהים יישאר גליש, עם קצת מרקם על המים.');
-    else out.push(side === 'onshore' ? 'רוח מהים מפרקת את הגל: הוא יישבר מוקדם ורך יותר, עם קצף וחתכים על הפנים, והליין־אפ יהיה מבולגן.' : 'רוח הצד תיצור זרם לאורך החוף ומרקם על פני הגל. תצטרכו לחתור כל הזמן כדי להישאר במקום.');
-  } else out.push('אין עדיין תחזית רוח מ־Windguru ליום הזה.');
-
-  // 3. Secondary swell.
-  const sw2 = light.map((s) => s.swell2).filter(Boolean);
-  if (sw2.length) {
-    const s2 = sw2[0];
-    out.push(`יש גם סוואל משני ${s2.dir} (${height1(s2.cm, unit)}, ${s2.period} שניות). ${s2.period > (pAvg || 0) ? 'הוא ארוך יותר מהסוואל הראשי ויכול להוסיף סטים חזקים מדי פעם.' : 'הוא מתערבב עם הסוואל הראשי ויכול ליצור פיקים מפוזרים וים קצת מבולבל.'}`);
-  }
-
-  // 4. Tide near the best hours.
   const sr = mins(day.sunrise) - 60, ss = mins(day.sunset);
-  const dayTides = (day.tides || []).filter((t) => mins(t.time) >= sr && mins(t.time) <= ss);
-  if (dayTides.length) {
-    const txt = dayTides.map((t) => `${t.type === 'low' ? 'שפל' : 'גאות'} ב־${t.time}`).join(', ');
-    const low = dayTides.find((t) => t.type === 'low');
-    out.push(`${txt}. ההפרש בים התיכון קטן (כ־20 ס״מ), אבל ${low ? `סביב השפל הגל נוטה להישבר מהר וחלול יותר, ובגאות הוא רך יותר` : 'בגאות הגל נוטה להיות קצת רך יותר'}.`);
-  }
-
-  // 5. Model agreement.
-  const bestSlots = light.filter((s) => day.bestHours.includes(s.h));
-  if (bestSlots.some((s) => s.modelsAgree === false)) out.push('שימו לב: WG ו־GFS לא מסכימים על הרוח בשעות הטובות, אז כדאי לבדוק שוב קרוב יותר ליום.');
-
-  // 6. Bottom line.
-  if (day.score >= 2) {
-    const b = bestSlots[0];
-    const board = fAvg < 2 ? 'לונג או פיש' : fAvg < 4 ? 'שורטבורד או פיש' : 'שורטבורד עם קצת יותר נפח';
-    out.push(`השורה התחתונה: ${LABELS[day.score]}. הזמן ללכת הוא ${rng(hh(b.h), hh(Math.min(bestSlots[bestSlots.length - 1].h + 3, 24)))}, עם ${board}${waterC != null ? ` ו${wetsuit(waterC)}` : ''}.`);
-  } else if (day.score === 1) out.push('השורה התחתונה: חלש. אם מתחשק לגלוש, לונג או סופטבורד, בלי ציפיות.');
-  else out.push('השורה התחתונה: לא יום גלישה.');
+  const low = (day.tides || []).find((t) => t.type === 'low' && mins(t.time) >= sr && mins(t.time) <= ss);
+  let go = day.score >= 2 ? `הכי טוב ${windowText(day)}` : 'יום חלש';
+  if (low && day.score >= 2) go += `, ובשפל (${low.time}) הגל מהיר יותר`;
+  out.push(go + '.');
   return out;
+}
+
+// One-liner for push alerts.
+export function alertText(day, P) {
+  const b = day.slots.find((s) => s.daylight && day.bestHours.includes(s.h));
+  if (!b) return '';
+  return `${windowText(day)} · ${height(b.waveCm[0], b.waveCm[1], P.unit)} · ${b.period} שנ׳${b.windKn != null ? ` · ${SIDE_LABEL[windSide(b.windDeg)]} ${b.windKn} קשר` : ''}. ${reason(b, P)}`.replace(/[⁦⁩]/g, '');
 }
