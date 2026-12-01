@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T17:44:29.053Z",
+ "generatedAt": "2026-12-01T17:45:28.569Z",
  "today": "2026-12-01",
  "waterC": 23.2,
  "sources": {
@@ -8,7 +8,7 @@
   "gfs": true,
   "ifs": true,
   "icon": true,
-  "swell2": false,
+  "swell2": true,
   "tides": true,
   "waveModels": [
    "ecmwf",
@@ -268,6 +268,11 @@
        "deg": 211
       }
      },
+     "swell2": {
+      "cm": 20,
+      "period": 5,
+      "dir": "צפוני"
+     },
      "windSide": "onshore",
      "windQuality": "choppy",
      "score": 1,
@@ -337,6 +342,11 @@
        "gust": 17,
        "deg": 234
       }
+     },
+     "swell2": {
+      "cm": 40,
+      "period": 11,
+      "dir": "מערבי"
      },
      "windSide": "onshore",
      "windQuality": "choppy",
@@ -408,6 +418,11 @@
        "deg": 211
       }
      },
+     "swell2": {
+      "cm": 60,
+      "period": 10,
+      "dir": "מערבי"
+     },
      "windSide": "sideSouth",
      "windQuality": "ok",
      "score": 4,
@@ -477,6 +492,11 @@
        "gust": 9,
        "deg": 128
       }
+     },
+     "swell2": {
+      "cm": 60,
+      "period": 10,
+      "dir": "מערבי"
      },
      "windSide": "offshoreSouth",
      "windQuality": "clean",
