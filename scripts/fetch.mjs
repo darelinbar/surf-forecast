@@ -93,7 +93,7 @@ async function main() {
     await page.goto(URLS.station, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForFunction(() => /knots\s+max:/.test(document.body.innerText), null, { timeout: 30000 });
     const s = await page.evaluate(windguruStation);
-    if (!s) throw new Error('no reading on the station page');
+    if (!s) throw new Error('no reading on the station page: ' + JSON.stringify((await page.evaluate(() => document.body.innerText)).match(/.{0,60}knots\s+max.{0,20}/s)?.[0]));
     return s;
   }, 2);
   await browser.close();
@@ -108,6 +108,7 @@ async function main() {
   let hist = emptyHistory();
   try { hist = JSON.parse(await readFile(VERIFY, 'utf8')); } catch {}
   const nowLocal = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date()).replace(' ', 'T');
+  if (station && !station.t) station.t = nowLocal;
   if (station && Math.abs(Date.parse(station.t + ':00Z') - Date.parse(nowLocal + ':00Z')) < 2 * 3600e3) log('station', JSON.stringify(addObs(hist, station)));
   if (windguru) {
     const key = (re) => Object.keys(windguru).find((k) => re.test(k));

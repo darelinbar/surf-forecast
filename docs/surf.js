@@ -36,16 +36,37 @@ export const dirName = (deg) => DIRS[Math.round((((deg % 360) + 360) % 360) / 45
 // A percentage, like other forecast apps show: it drops when the wind models disagree (speed or direction),
 // when the wave sources disagree (height or period),
 // and the further ahead the day is.
-export function confidence(slot, leadDays) {
-  let c = 98 - Math.max(0, leadDays) * 3;
+// confidenceParts also says how much each thing took off, so the page can explain the number.
+export function confidenceParts(slot, leadDays) {
+  const lead = Math.max(0, leadDays) * 3;
+  let wind = 0, waves = 0;
   // Speed gap between the models, relative to the wind itself: 7 vs 12 kn is a different day, 15 vs 17 is not.
-  if (slot.windSpread != null) c -= Math.min(45, (slot.windSpread / Math.max(8, slot.windKn || 0)) * 60);
-  if (slot.windDirSpread != null) c -= Math.min(20, slot.windDirSpread / 5);
+  if (slot.windSpread != null) wind += Math.min(45, (slot.windSpread / Math.max(8, slot.windKn || 0)) * 60);
+  if (slot.windDirSpread != null) wind += Math.min(20, slot.windDirSpread / 5);
+  if (!slot.models || Object.keys(slot.models).length < 2) wind += 10; // only one model, nothing to compare
   // Waves: gap between GoSurf and the wave models, as a share of the wave, and in seconds of period.
-  if (slot.waveSpread != null) c -= Math.min(30, slot.waveSpread * 40);
-  if (slot.periodSpread != null) c -= Math.min(10, slot.periodSpread * 2);
-  if (!slot.models || Object.keys(slot.models).length < 2) c -= 10; // only one model, nothing to compare
-  return Math.max(20, Math.min(98, Math.round(c)));
+  if (slot.waveSpread != null) waves += Math.min(30, slot.waveSpread * 40);
+  if (slot.periodSpread != null) waves += Math.min(10, slot.periodSpread * 2);
+  const c = Math.max(20, Math.min(98, Math.round(98 - lead - wind - waves)));
+  return { c, lead: Math.round(lead), wind: Math.round(wind), waves: Math.round(waves) };
+}
+export const confidence = (slot, leadDays) => confidenceParts(slot, leadDays).c;
+
+// One short line on what pulled the % down (only the parts that took off a real amount), biggest first.
+export function confWhy(slot, parts, unit = 'ft') {
+  const out = [];
+  const m = Object.values(slot.models || {}).map((x) => x.kn).filter((x) => x != null);
+  const w = Object.values(slot.waveModels || {}).map((x) => x.cm).filter((x) => x != null);
+  const items = [
+    ['wind', parts.wind, () => {
+      const speed = m.length > 1 && Math.max(...m) - Math.min(...m) >= 3;
+      return speed ? `הרוח: המודלים בין \u2066${Math.min(...m)}–${Math.max(...m)}\u2069 קשר` : 'הרוח: המודלים חלוקים על הכיוון';
+    }],
+    ['waves', parts.waves, () => (w.length > 1 ? `הגלים: המקורות בין ${height(Math.min(...w), Math.max(...w), unit)}` : 'הגלים: המקורות חלוקים על הפריוד')],
+    ['lead', parts.lead, () => 'התחזית רחוקה'],
+  ].filter(([, v]) => v >= 8).sort((a, b) => b[1] - a[1]);
+  for (const [, , f] of items) out.push(f());
+  return out.length ? out.join(' · ') : 'כל המקורות מסכימים';
 }
 export const confLabel = (c) => (c >= 80 ? 'גבוהה' : c >= 60 ? 'בינונית' : 'נמוכה');
 
@@ -131,7 +152,7 @@ export function scoreDays(days, P, todayYMD) {
         const m = s0.models[P.windModel];
         s = { ...s0, windKn: m.kn, gustKn: m.gust, windDeg: m.deg };
       }
-      return { ...s, windQuality: windQuality(s.windKn, s.windDeg, P), score: scoreSlot(s, P), conf: confidence(s0, lead) };
+      return { ...s, windQuality: windQuality(s.windKn, s.windDeg, P), score: scoreSlot(s, P), conf: confidence(s0, lead), confParts: confidenceParts(s0, lead) };
     });
     const light = slots.filter((s) => s.daylight);
     const score = Math.max(0, ...light.map((s) => s.score));
@@ -226,7 +247,7 @@ export function daySummary(day, P) {
     let w = `רוח ${dirName(b.windDeg)} ${b.windKn} קשר: ${windText(b.windKn, b.windDeg, P)}`;
     if (later) w += `, ומ־${hh(later.h)} הרוח מתחזקת`;
     out.push(w + '.');
-    if (day.conf != null && day.conf < 60) out.push(`אמינות נמוכה (\u2066${day.conf}%\u2069): המקורות לא מסכימים, כדאי לבדוק שוב קרוב יותר.`);
+    if (day.conf != null && day.conf < 60) { const lo = focus.filter((s) => s.confParts).sort((x, y) => x.conf - y.conf)[0]; out.push(`אמינות נמוכה (\u2066${day.conf}%\u2069). ${lo ? confWhy(lo, lo.confParts, P.unit) + '. ' : ''}כדאי לבדוק שוב קרוב יותר.`); }
   }
 
   const sr = mins(day.sunrise) - 60, ss = mins(day.sunset);
