@@ -92,6 +92,7 @@ export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, toda
   const wg = windguruPoints(windguru?.['WG'], todayYMD);
   const gfs = windguruPoints(windguru?.['GFS 13 km'], todayYMD);
   const ifs = windguruPoints(windguru?.[Object.keys(windguru || {}).find((k) => /^IFS/.test(k))], todayYMD);
+  const icon = windguruPoints(windguru?.[Object.keys(windguru || {}).find((k) => /^ICON/.test(k))], todayYMD);
   const wave = windguruPoints(windguru?.['GFS-Wave 16 km'], todayYMD);
   const omWind = openMeteo?.wind || [];
   const days = [];
@@ -111,7 +112,7 @@ export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, toda
       // Wind from three Windguru models at this hour. The page shows a weighted blend (WG counts double),
       // so one model that runs hot or cold does not decide the day on its own.
       const pt = (p) => (p ? { kn: p.kn, gust: p.gust, deg: p.deg } : undefined);
-      const models = { wg: pt(nearest(wg, d.date, h)), gfs: pt(nearest(gfs, d.date, h)), ifs: pt(nearest(ifs, d.date, h)) };
+      const models = { wg: pt(nearest(wg, d.date, h)), gfs: pt(nearest(gfs, d.date, h)), ifs: pt(nearest(ifs, d.date, h)), icon: pt(nearest(icon, d.date, h)) };
       for (const k of Object.keys(models)) if (!models[k]) delete models[k];
       let w = blendWind(models), src = 'blend';
       if (!w) { const o = nearest(omWind, d.date, h, 1); w = o && { kn: o.kn, gust: o.gust, deg: o.deg, spread: 0, agree: true }; src = w ? 'Open-Meteo' : null; }
@@ -153,7 +154,7 @@ export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, toda
   return {
     generatedAt, today: todayYMD, waterC,
     sources: {
-      gosurf: !!gosurf?.days?.length, windguru: wg.length > 0, gfs: gfs.length > 0, ifs: ifs.length > 0, swell2: wave.length > 0,
+      gosurf: !!gosurf?.days?.length, windguru: wg.length > 0, gfs: gfs.length > 0, ifs: ifs.length > 0, icon: icon.length > 0, swell2: wave.length > 0,
       tides: !!Object.keys(tides || {}).length, waveModels: Object.keys(marine || {}).filter((k) => marine[k]?.length), openMeteoWind: !wg.length && omWind.length > 0,
     },
     days,

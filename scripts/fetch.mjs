@@ -11,7 +11,7 @@ const URLS = {
   forecast: 'https://www.gosurf.co.il/forecast/beit-yanai',
   tides: 'https://www.gosurf.co.il/tides',
   temp: 'https://www.gosurf.co.il/temperature',
-  windguru: 'https://www.windguru.cz/771', // Beit Yannai
+  windguru: 'https://www.windguru.cz/895899', // Beit Yanai, Asa Bro club (WG, GFS, IFS and ICON-WG 1 km)
 };
 const OUT = new URL('../docs/data.json', import.meta.url);
 const log = (...a) => console.log(new Date().toISOString(), ...a);

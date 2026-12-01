@@ -219,13 +219,13 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
   <details class="card">
     <summary class="ch"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><h2>איך זה מחושב</h2></summary>
     <div class="body how">
-      <p>גובה גלים ופריוד: ממוצע של GoSurf (נספר כפול) ושני מודלי גלים פתוחים, ECMWF האירופאי ו־NOAA האמריקאי (הבסיס שעליו גם Surfline בנוי). המודלים מכוילים קודם לסולם של GoSurf. כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט Beit Yannai) בקשרים: ממוצע משוקלל של WG (נספר כפול), GFS ו־IFS. <b>אמינות</b> (באחוזים) יורדת כשהמקורות רחוקים זה מזה בגובה הגלים, בפריוד, במהירות או בכיוון הרוח, וככל שהיום רחוק יותר. מעל 80% זה אמין, מתחת ל־60% כדאי לבדוק שוב. בהגדרות אפשר לבחור מודל אחד במקום ממוצע.</p>
+      <p>גובה גלים ופריוד: ממוצע של GoSurf (נספר כפול) ושני מודלי גלים פתוחים, ECMWF האירופאי ו־NOAA האמריקאי (הבסיס שעליו גם Surfline בנוי). המודלים מכוילים קודם לסולם של GoSurf. כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט אסא ברו, בית ינאי) בקשרים: ממוצע משוקלל של WG (נספר כפול), GFS, IFS ו־ICON ברזולוציה של 1 ק״מ. <b>אמינות</b> (באחוזים) יורדת כשהמקורות רחוקים זה מזה בגובה הגלים, בפריוד, במהירות או בכיוון הרוח, וככל שהיום רחוק יותר. מעל 80% זה אמין, מתחת ל־60% כדאי לבדוק שוב. בהגדרות אפשר לבחור מודל אחד במקום ממוצע.</p>
       <p>הציון מחושב לפי ההגדרות שלך (כפתור ההגדרות למעלה): הגובה והפריוד שאתה אוהב, וכמה רוח אתה מוכן לקבל.</p>
       <p>רוח מזרחית (מהחוף לים) מחליקה את הגל. רוח מערבית (מהים) מבלגנת אותו. פריוד מעל 7 שניות טוב לבית ינאי, 8 ומעלה זה סוואל איכותי.</p>
     </div>
   </details>
 </main>
-<footer>גלים: <a href="https://gosurf.co.il/forecast/beit-yanai">GoSurf</a> · רוח: <a href="https://www.windguru.cz/771">Windguru</a> · מצלמה: <a href="https://www.surfline.com/surf-report/beit-yanai/584204204e65fad6a7709aa8">Surfline</a> · <span id="upd"></span></footer>
+<footer>גלים: <a href="https://gosurf.co.il/forecast/beit-yanai">GoSurf</a> · רוח: <a href="https://www.windguru.cz/895899">Windguru</a> · מצלמה: <a href="https://www.surfline.com/surf-report/beit-yanai/584204204e65fad6a7709aa8">Surfline</a> · <span id="upd"></span></footer>
 
 <div class="ob" id="ob" role="dialog" aria-modal="true" aria-label="הגדרות"><div class="wrap" id="obIn"></div></div>
 
@@ -381,7 +381,7 @@ function drawOb() {
     <div class="seg" role="group" aria-label="יחידות גובה"><button data-un="ft" aria-pressed="${draft.unit === 'ft'}">פיט</button><button data-un="m" aria-pressed="${draft.unit === 'm'}">מטר / ס״מ</button></div>` +
     TUNE.map(([g, items]) => `<div class="group">${g}</div>` + items.map(([k, l, kind, mn, mx, st, hint]) => `<div class="field"><label for="r-${k}">${l} <output id="o-${k}">${fmt(kind, draft[k])}</output></label>${hint ? `<small>${hint}</small>` : ''}<input type="range" id="r-${k}" data-k="${k}" data-kind="${kind}" min="${mn}" max="${mx}" step="${st}" value="${draft[k]}"></div>`).join('')).join('') +
     `<div class="group">מקור הרוח</div><div class="seg" role="group" aria-label="מקור הרוח">${[['blend','ממוצע מודלים'],['wg','WG'],['gfs','GFS']].map(([k, l]) => `<button data-wm="${k}" aria-pressed="${(draft.windModel || 'blend') === k}">${l}</button>`).join('')}</div>
-    <p class="note" style="margin:-6px 2px 12px">ממוצע: WG נספר כפול, ועוד GFS ו־IFS. ככה מודל אחד לא קובע לבד.</p>` +
+    <p class="note" style="margin:-6px 2px 12px">ממוצע: WG נספר כפול, ועוד GFS, IFS ו־ICON. ככה מודל אחד לא קובע לבד.</p>` +
     `<button class="ghost" id="reset">חזרה לברירת המחדל</button>`;
   if (step === 2) body = `<h2>העיצוב שלך</h2><p class="p">צבע ומצב תצוגה.</p>
     <div class="sw">${Object.entries(ACCENTS).map(([k, c]) => `<button data-ac="${k}" aria-pressed="${draft.accent === k}" style="background:${c}" aria-label="צבע ${k}"></button>`).join('')}</div>

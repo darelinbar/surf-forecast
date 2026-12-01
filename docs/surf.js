@@ -51,8 +51,8 @@ export const confLabel = (c) => (c >= 80 ? 'גבוהה' : c >= 60 ? 'בינונ�
 
 // ---------- Wind models ----------
 // Weighted blend of the Windguru models. WG is Windguru's own blend and darel's main model, so it counts double.
-export const MODEL_WEIGHTS = { wg: 2, gfs: 1, ifs: 1 };
-export const MODEL_NAMES = { wg: 'WG', gfs: 'GFS', ifs: 'IFS' };
+export const MODEL_WEIGHTS = { wg: 2, gfs: 1, ifs: 1, icon: 1 };
+export const MODEL_NAMES = { wg: 'WG', gfs: 'GFS', ifs: 'IFS', icon: 'ICON' };
 const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
 export function blendWind(models, weights = MODEL_WEIGHTS) {
   const list = Object.entries(models || {}).filter(([k, m]) => m && m.kn != null && weights[k]);
