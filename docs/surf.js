@@ -37,7 +37,8 @@ export const dirName = (deg) => DIRS[Math.round((((deg % 360) + 360) % 360) / 45
 // and the further ahead the day is.
 export function confidence(slot, leadDays) {
   let c = 98 - Math.max(0, leadDays) * 4;
-  if (slot.windSpread != null) c -= Math.min(40, slot.windSpread * 4);
+  // Speed gap between the models, relative to the wind itself: 7 vs 12 kn is a different day, 15 vs 17 is not.
+  if (slot.windSpread != null) c -= Math.min(50, (slot.windSpread / Math.max(8, slot.windKn || 0)) * 70);
   if (slot.windDirSpread != null) c -= Math.min(25, slot.windDirSpread / 4);
   if (!slot.models || Object.keys(slot.models).length < 2) c -= 10; // only one model, nothing to compare
   return Math.max(20, Math.min(98, Math.round(c)));
@@ -132,7 +133,8 @@ export function scoreDays(days, P, todayYMD) {
     const score = Math.max(0, ...light.map((s) => s.score));
     const bestHours = light.filter((s) => s.score === score).map((s) => s.h);
     const bs = light.filter((s) => bestHours.includes(s.h));
-    const conf = bs.length ? Math.round(bs.reduce((a, s) => a + s.conf, 0) / bs.length) : null;
+    // Halfway between the window's average and its weakest hour, so one hour where the models split shows up.
+    const conf = bs.length ? Math.round((bs.reduce((a, s) => a + s.conf, 0) / bs.length + Math.min(...bs.map((s) => s.conf))) / 2) : null;
     return { ...d, slots, score, bestHours, conf };
   });
 }

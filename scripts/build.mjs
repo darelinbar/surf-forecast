@@ -10,18 +10,21 @@ const HE_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי
 export function windguruPoints(table, todayYMD) {
   if (!table?.dates) return [];
   const out = [];
+  // In WG's table the date row starts with two label cells like the data rows; in the other models' tables the
+  // date row has no labels, so each data row is longer by two. Line every row up by its own length.
+  const at = (row, i) => (row ? row[i + Math.max(0, row.length - table.dates.length)] : undefined);
   table.dates.forEach((d, i) => {
     const m = d && String(d).match(/^[A-Za-z]{2}(\d{1,2})\.(\d{2})h$/);
     if (!m) return;
     let date = null;
     for (let k = -2; k <= 16; k++) { const c = addDays(todayYMD, k); if (+c.slice(8) === +m[1]) { date = c; break; } }
     if (!date) return;
-    const kn = num(table.WINDSPD?.[i]);
+    const kn = num(at(table.WINDSPD, i));
     out.push({
       date, h: +m[2], t: Date.parse(`${date}T${m[2]}:00:00Z`),
-      kn, gust: num(table.GUST?.[i]), deg: num(table.SMER?.[i]),
-      sw1: num(table.SWELL1?.[i]), sw1p: num(table.SWPER1?.[i]), sw1d: num(table.SWDIR1?.[i]),
-      sw2: num(table.SWELL2?.[i]), sw2p: num(table.SWPER2?.[i]), sw2d: num(table.SWDIR2?.[i]),
+      kn, gust: num(at(table.GUST, i)), deg: num(at(table.SMER, i)),
+      sw1: num(at(table.SWELL1, i)), sw1p: num(at(table.SWPER1, i)), sw1d: num(at(table.SWDIR1, i)),
+      sw2: num(at(table.SWELL2, i)), sw2p: num(at(table.SWPER2, i)), sw2d: num(at(table.SWDIR2, i)),
     });
   });
   return out;
