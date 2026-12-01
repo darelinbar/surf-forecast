@@ -11,6 +11,7 @@ const URLS = {
   forecast: 'https://www.gosurf.co.il/forecast/beit-yanai',
   tides: 'https://www.gosurf.co.il/tides',
   temp: 'https://www.gosurf.co.il/temperature',
+  windguruWaves: 'https://www.windguru.cz/771', // Beit Yannai, for the GFS-Wave table
   windguru: 'https://www.windguru.cz/895899', // Beit Yanai, Asa Bro club (WG, GFS, IFS and ICON-WG 1 km)
 };
 const OUT = new URL('../docs/data.json', import.meta.url);
@@ -72,6 +73,18 @@ async function main() {
     if (!t.WG?.WINDSPD) throw new Error('WG table missing; got ' + Object.keys(t).join(', '));
     return t;
   });
+  // The Asa Bro spot has no wave model table, so the secondary swell still comes from the older Beit Yannai spot.
+  if (windguru && !Object.keys(windguru).some((k) => /^GFS-Wave/.test(k))) {
+    const wave = await withRetry('Windguru waves', async () => {
+      await open(URLS.windguruWaves, 'table.tabulka');
+      await page.waitForFunction(() => document.querySelectorAll('table.tabulka').length >= 3, null, { timeout: 20000 }).catch(() => {});
+      const t = await page.evaluate(windguruTables);
+      const k = Object.keys(t).find((n) => /^GFS-Wave/.test(n));
+      if (!k) throw new Error('GFS-Wave table missing');
+      return { [k]: t[k] };
+    });
+    if (wave) Object.assign(windguru, wave);
+  }
   await browser.close();
   const omWind = windguru ? null : await withRetry('Open-Meteo', openMeteoWind);
   const marine = await withRetry('Open-Meteo Marine', openMeteoMarine);
