@@ -219,7 +219,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
   <details class="card">
     <summary class="ch"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><h2>איך זה מחושב</h2></summary>
     <div class="body how">
-      <p>גלים, פריוד, כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט Beit Yannai) בקשרים: ממוצע משוקלל של WG (נספר כפול), GFS ו־IFS. <b>אמינות</b> (באחוזים) יורדת כשהמודלים רחוקים זה מזה במהירות או בכיוון הרוח, וככל שהיום רחוק יותר. מעל 80% זה אמין, מתחת ל־60% כדאי לבדוק שוב. בהגדרות אפשר לבחור מודל אחד במקום ממוצע.</p>
+      <p>גובה גלים ופריוד: ממוצע של GoSurf (נספר כפול) ושני מודלי גלים פתוחים, ECMWF האירופאי ו־NOAA האמריקאי (הבסיס שעליו גם Surfline בנוי). המודלים מכוילים קודם לסולם של GoSurf. כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט Beit Yannai) בקשרים: ממוצע משוקלל של WG (נספר כפול), GFS ו־IFS. <b>אמינות</b> (באחוזים) יורדת כשהמקורות רחוקים זה מזה בגובה הגלים, בפריוד, במהירות או בכיוון הרוח, וככל שהיום רחוק יותר. מעל 80% זה אמין, מתחת ל־60% כדאי לבדוק שוב. בהגדרות אפשר לבחור מודל אחד במקום ממוצע.</p>
       <p>הציון מחושב לפי ההגדרות שלך (כפתור ההגדרות למעלה): הגובה והפריוד שאתה אוהב, וכמה רוח אתה מוכן לקבל.</p>
       <p>רוח מזרחית (מהחוף לים) מחליקה את הגל. רוח מערבית (מהים) מבלגנת אותו. פריוד מעל 7 שניות טוב לבית ינאי, 8 ומעלה זה סוואל איכותי.</p>
     </div>
@@ -232,6 +232,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
 <script type="module">
 import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js';
 
+const WAVE_NAMES = { gosurf: 'GoSurf', ecmwf: 'ECMWF', gfs: 'NOAA' };
 const COLORS = ['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
 const DAYS_SHORT = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
 const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
@@ -300,7 +301,8 @@ function render() {
         <div class="num"><div class="k">${icon('wind')}רוח</div>${pick.windKn != null ? `<div class="v">${pick.windKn}<small>קשר</small></div>
           <div class="s"><span class="dir q-${pick.windQuality}">${arrow(pick.windDeg)}${dirName(pick.windDeg)}</span>משבים ${pick.gustKn}</div>` : '<div class="v">–</div><div class="s">אין נתון</div>'}</div>
       </div>
-      ${pick.models ? `<div class="models"><span class="lbl">${P.windModel === 'blend' ? 'ממוצע מודלים' : 'מודל ' + MODEL_NAMES[P.windModel]}</span>${Object.entries(pick.models).map(([k, m]) => `<span class="${k === P.windModel ? 'on' : ''}">${MODEL_NAMES[k]} <b>${m.kn}</b></span>`).join('')}</div>` : ''}
+      ${pick.waveModels ? `<div class="models"><span class="lbl">גלים</span>${Object.entries(pick.waveModels).map(([k, m]) => `<span>${WAVE_NAMES[k]} <b>${(m.cm / (P.unit === 'm' ? 100 : 30.48)).toFixed(1)}</b></span>`).join('')}</div>` : ''}
+      ${pick.models ? `<div class="models"${pick.waveModels ? ' style="margin-top:6px"' : ''}><span class="lbl">${P.windModel === 'blend' ? 'רוח' : 'רוח · ' + MODEL_NAMES[P.windModel]}</span>${Object.entries(pick.models).map(([k, m]) => `<span class="${k === P.windModel ? 'on' : ''}">${MODEL_NAMES[k]} <b>${m.kn}</b></span>`).join('')}</div>` : ''}
       <p class="why">${esc(reason(pick, P))}</p>
     </div>
     <div class="hfoot">

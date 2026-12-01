@@ -40,7 +40,55 @@ const nearest = (pts, date, h, maxH = 2, pick = (p) => p.kn != null) => {
 const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
 const hm = (s) => +s.slice(0, 2) * 60 + +s.slice(3, 5);
 
-export function build({ gosurf, tides, waterC, windguru, openMeteo, todayYMD, generatedAt }) {
+const median = (a) => { const b = a.filter((x) => x != null && isFinite(x)).sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : null; };
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+
+// Waves: GoSurf plus two open wave models (ECMWF WAM and NOAA WaveWatch III, from Open-Meteo Marine).
+// The models give open-sea height, GoSurf gives surf height at the beach, so each model is first put on GoSurf's
+// scale with one factor for the whole week (the median ratio). After that they can be averaged, and where they
+// disagree about when the swell peaks or how big it gets, the reliability % drops.
+export const WAVE_WEIGHTS = { gosurf: 2, ecmwf: 1, gfs: 1 };
+function blendWaves(days, marine) {
+  const models = Object.entries(marine || {}).filter(([, pts]) => pts?.length);
+  if (!models.length) return;
+  const at = (pts, date, h) => pts.find((p) => p.date === date && p.h === h);
+  const scale = {};
+  for (const [k, pts] of models) {
+    const rh = [], rp = [];
+    for (const d of days) for (const s of d.slots) {
+      const p = at(pts, d.date, s.h); if (!p) continue;
+      const mid = (s.waveCm[0] + s.waveCm[1]) / 2;
+      if (p.m > 0.05 && mid > 0) rh.push(mid / (p.m * 100));
+      if (p.period > 0 && s.period > 0) rp.push(s.period / p.period);
+    }
+    if (rh.length >= 8) scale[k] = { h: clamp(median(rh), 0.3, 3), p: clamp(median(rp) ?? 1, 0.6, 1.6) };
+  }
+  for (const d of days) for (const s of d.slots) {
+    const gMid = (s.waveCm[0] + s.waveCm[1]) / 2;
+    const src = { gosurf: { cm: Math.round(gMid), period: s.period } };
+    for (const [k, pts] of models) {
+      const p = at(pts, d.date, s.h);
+      if (p && scale[k] && p.m != null) src[k] = { cm: Math.round(p.m * 100 * scale[k].h), period: p.period ? Math.round(p.period * scale[k].p * 10) / 10 : null };
+    }
+    const list = Object.entries(src);
+    if (list.length < 2) continue;
+    const W = list.reduce((a, [k]) => a + WAVE_WEIGHTS[k], 0);
+    const mid = list.reduce((a, [k, v]) => a + WAVE_WEIGHTS[k] * v.cm, 0) / W;
+    const per = list.filter(([, v]) => v.period);
+    const pW = per.reduce((a, [k]) => a + WAVE_WEIGHTS[k], 0);
+    const period = pW ? per.reduce((a, [k, v]) => a + WAVE_WEIGHTS[k] * v.period, 0) / pW : s.period;
+    const f = gMid > 0 ? mid / gMid : 1;
+    s.gosurfWaveCm = s.waveCm; s.gosurfPeriod = s.period;
+    s.waveCm = [Math.round(s.waveCm[0] * f), Math.round(s.waveCm[1] * f)];
+    s.period = Math.round(period * 10) / 10;
+    const cms = list.map(([, v]) => v.cm), ps = per.map(([, v]) => v.period);
+    s.waveSpread = Math.round(((Math.max(...cms) - Math.min(...cms)) / Math.max(30, mid)) * 100) / 100;
+    s.periodSpread = ps.length > 1 ? Math.round((Math.max(...ps) - Math.min(...ps)) * 10) / 10 : 0;
+    s.waveModels = src;
+  }
+}
+
+export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, todayYMD, generatedAt }) {
   const wg = windguruPoints(windguru?.['WG'], todayYMD);
   const gfs = windguruPoints(windguru?.['GFS 13 km'], todayYMD);
   const ifs = windguruPoints(windguru?.[Object.keys(windguru || {}).find((k) => /^IFS/.test(k))], todayYMD);
@@ -93,11 +141,20 @@ export function build({ gosurf, tides, waterC, windguru, openMeteo, todayYMD, ge
       gosurfSummary: d.summary.replace(/\s*☀️.*$/s, '').replace(/צבע הדגל.*$/s, '').replace(/^תחזית גלים ומצב הים[^-]*-\s*/, '').trim(),
     });
   }
+  if (marine) {
+    blendWaves(days, marine);
+    for (const d of days) {
+      for (const s of d.slots) { s.score = scoreSlot(s); s.label = LABELS[s.score]; }
+      const light = d.slots.filter((s) => s.daylight);
+      d.score = Math.max(0, ...light.map((s) => s.score)); d.label = LABELS[d.score];
+      d.bestHours = light.filter((s) => s.score === d.score).map((s) => s.h);
+    }
+  }
   return {
     generatedAt, today: todayYMD, waterC,
     sources: {
       gosurf: !!gosurf?.days?.length, windguru: wg.length > 0, gfs: gfs.length > 0, ifs: ifs.length > 0, swell2: wave.length > 0,
-      tides: !!Object.keys(tides || {}).length, openMeteoWind: !wg.length && omWind.length > 0,
+      tides: !!Object.keys(tides || {}).length, waveModels: Object.keys(marine || {}).filter((k) => marine[k]?.length), openMeteoWind: !wg.length && omWind.length > 0,
     },
     days,
   };

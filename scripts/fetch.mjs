@@ -34,6 +34,21 @@ async function openMeteoWind() {
   }));
 }
 
+// Open wave models for a second and third opinion on the waves (free, no key).
+const MARINE = { ecmwf: 'ecmwf_wam025', gfs: 'ncep_gfswave025' };
+async function openMeteoMarine() {
+  const r = await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${LAT}&longitude=${LON}&hourly=wave_height,wave_period,wave_peak_period&models=${Object.values(MARINE).join(',')}&timezone=${TZ}&forecast_days=8`);
+  const w = await r.json();
+  if (!w.hourly?.time) throw new Error('no hourly data: ' + JSON.stringify(w).slice(0, 200));
+  const out = {};
+  for (const [k, m] of Object.entries(MARINE)) {
+    const H = w.hourly[`wave_height_${m}`], PP = w.hourly[`wave_peak_period_${m}`], PM = w.hourly[`wave_period_${m}`];
+    if (!H) continue;
+    out[k] = w.hourly.time.map((t, i) => ({ date: t.slice(0, 10), h: +t.slice(11, 13), m: H[i], period: PP?.[i] ?? PM?.[i] ?? null })).filter((p) => p.m != null);
+  }
+  return out;
+}
+
 async function main() {
   const browser = await chromium.launch();
   // Windguru prints hours in the browser's time zone, and GitHub runs on UTC, so pin Israel time.
@@ -59,6 +74,7 @@ async function main() {
   });
   await browser.close();
   const omWind = windguru ? null : await withRetry('Open-Meteo', openMeteoWind);
+  const marine = await withRetry('Open-Meteo Marine', openMeteoMarine);
 
   let previous = null;
   try { previous = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
@@ -66,7 +82,7 @@ async function main() {
 
   let data;
   if (gosurf) {
-    data = build({ gosurf, tides, waterC, windguru, openMeteo: omWind ? { wind: omWind } : null, todayYMD, generatedAt: new Date().toISOString() });
+    data = build({ gosurf, tides, waterC, windguru, openMeteo: omWind ? { wind: omWind } : null, marine, todayYMD, generatedAt: new Date().toISOString() });
   } else {
     // Keep the last good forecast, but say so on the page.
     data = { ...previous, sources: { ...previous.sources, gosurf: false } };
