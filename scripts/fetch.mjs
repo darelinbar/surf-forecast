@@ -9,6 +9,9 @@ import { MODEL_WEIGHTS } from '../docs/surf.js';
 
 const TZ = 'Asia/Jerusalem';
 const LAT = 32.39, LON = 34.86;
+// For the Open-Meteo wind models, a point just off the beach: at 34.86 ICON-EU picks a land cell 5 km inland,
+// where friction cuts the wind (it read 7 knots while the Hadera station measured 13-14).
+const WIND_LON = 34.78;
 const URLS = {
   forecast: 'https://www.gosurf.co.il/forecast/beit-yanai',
   tides: 'https://www.gosurf.co.il/tides',
@@ -33,7 +36,7 @@ async function withRetry(name, fn, tries = 3) {
 // Extra wind models, every run: ICON-EU (DWD, 7 km), ARPEGE Europe (Météo-France) and UKMO 10 km.
 const OM_WIND = { iconEu: 'icon_eu', arpege: 'arpege_europe', ukmo: 'ukmo_global_deterministic_10km' };
 async function openMeteoWindModels() {
-  const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&models=${Object.values(OM_WIND).join(',')}&wind_speed_unit=kn&timezone=${TZ}&forecast_days=8`);
+  const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${WIND_LON}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&models=${Object.values(OM_WIND).join(',')}&wind_speed_unit=kn&timezone=${TZ}&forecast_days=8`);
   const w = await r.json();
   if (!w.hourly?.time) throw new Error('no hourly data: ' + JSON.stringify(w).slice(0, 200));
   const out = {};
