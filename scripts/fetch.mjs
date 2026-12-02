@@ -87,7 +87,9 @@ async function main() {
   if (waterC == null) waterC = await withRetry('GoSurf water temp', async () => { await open(URLS.temp, 'text=בית ינאי'); return page.evaluate(gosurfWaterTemp, 'בית ינאי'); });
   const windguru = await withRetry('Windguru', async () => {
     await open(URLS.windguru, 'table.tabulka');
-    await page.waitForFunction(() => document.querySelectorAll('table.tabulka').length >= 3, null, { timeout: 20000 }).catch(() => {});
+    // The lower model tables (ICON) can load only once scrolled into view.
+    for (let y = 1; y <= 4; y++) { await page.evaluate((f) => window.scrollTo(0, document.body.scrollHeight * f), y / 4); await page.waitForTimeout(700); }
+    await page.waitForFunction(() => document.querySelectorAll('table.tabulka').length >= 4, null, { timeout: 30000 }).catch(() => {});
     const t = await page.evaluate(windguruTables);
     if (!t.WG?.WINDSPD) throw new Error('WG table missing; got ' + Object.keys(t).join(', '));
     return t;
