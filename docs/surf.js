@@ -33,47 +33,63 @@ const DIRS = ['צפונית', 'צפון־מזרחית', 'מזרחית', 'דרו�
 export const dirName = (deg) => DIRS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 
 // ---------- Forecast reliability ----------
-// A percentage, like other forecast apps show: it drops when the wind models disagree (speed or direction),
-// when the wave sources disagree (height or period),
-// and the further ahead the day is.
-// confidenceParts also says how much each thing took off, so the page can explain the number.
-export function confidenceParts(slot, leadDays) {
-  const lead = Math.max(0, leadDays) * 3;
-  let wind = 0, waves = 0;
-  // Speed gap between the models, relative to the wind itself: 7 vs 12 kn is a different day, 15 vs 17 is not.
-  if (slot.windSpread != null) wind += Math.min(45, (slot.windSpread / Math.max(8, slot.windKn || 0)) * 60);
-  if (slot.windDirSpread != null) wind += Math.min(20, slot.windDirSpread / 5);
-  if (!slot.models || Object.keys(slot.models).length < 2) wind += 10; // only one model, nothing to compare
-  // Waves: gap between GoSurf and the wave models, as a share of the wave, and in seconds of period.
-  if (slot.waveSpread != null) waves += Math.min(30, slot.waveSpread * 40);
-  if (slot.periodSpread != null) waves += Math.min(10, slot.periodSpread * 2);
+// A percentage, like other forecast apps show. It asks whether the sources agree on the verdict, not on the exact
+// number: if every wind model says "clean offshore", 7 vs 9 knots does not matter; if one says clean and another
+// says blown out, it does. Same for the waves (flat / small / good / prime, by your own thresholds).
+// It also drops the further ahead the day is.
+export const QUALITY_NAME = { glassy: 'חלק', clean: 'נקי', ok: 'סביר', choppy: 'צ׳ופי', blown: 'מפורק' };
+const WAVE_VERDICT = ['פלאט', 'קטן', 'בינוני', 'טוב', 'פריים'];
+const ftOf = (cm) => cm / 30.48;
+
+// Weighted share of sources whose verdict matches the blend's: a match counts 1, one step off counts half.
+function agreement(entries, target) {
+  let W = 0, A = 0;
+  for (const [, w, v] of entries) { W += w; const d = Math.abs(v - target); A += w * (d === 0 ? 1 : d === 1 ? 0.5 : 0); }
+  return W ? A / W : 1;
+}
+function windVerdicts(slot, P) {
+  return Object.entries(slot.models || {}).filter(([, m]) => m?.kn != null)
+    .map(([k, m]) => { const q = windQuality(m.kn, m.deg, P); return [k, MODEL_WEIGHTS[k] || 1, WIND_ADJ[q], q]; });
+}
+function waveVerdicts(slot, P) {
+  return Object.entries(slot.waveModels || {}).filter(([, m]) => m?.cm != null)
+    .map(([k, m]) => { const v = waveBase(ftOf(m.cm), m.period ?? slot.period, P); return [k, k === 'gosurf' ? 2 : 1, v, v]; });
+}
+
+export function confidenceParts(slot, leadDays, P = DEFAULT_PREFS) {
+  const lead = Math.max(0, leadDays) * 4;
+  const wv = windVerdicts(slot, P), vv = waveVerdicts(slot, P);
+  const q = windQuality(slot.windKn, slot.windDeg, P);
+  const aw = wv.length > 1 && q ? agreement(wv, WIND_ADJ[q]) : null;
+  const av = vv.length > 1 ? agreement(vv, waveBase(ftOf((slot.waveCm[0] + slot.waveCm[1]) / 2), slot.period, P)) : null;
+  const wind = aw == null ? 10 : (1 - aw) * 50; // a single wind model: nothing to compare
+  const waves = av == null ? 0 : (1 - av) * 40;
   const c = Math.max(20, Math.min(98, Math.round(98 - lead - wind - waves)));
   return { c, lead: Math.round(lead), wind: Math.round(wind), waves: Math.round(waves) };
 }
-export const confidence = (slot, leadDays) => confidenceParts(slot, leadDays).c;
+export const confidence = (slot, leadDays, P) => confidenceParts(slot, leadDays, P).c;
 
-// One short line on what pulled the % down (only the parts that took off a real amount), biggest first.
-export function confWhy(slot, parts, unit = 'ft') {
-  const out = [];
-  const m = Object.values(slot.models || {}).map((x) => x.kn).filter((x) => x != null);
-  const w = Object.values(slot.waveModels || {}).map((x) => x.cm).filter((x) => x != null);
+// One short line on what pulled the % down, biggest first: which sources say what.
+export function confWhy(slot, parts, P = DEFAULT_PREFS) {
+  const groups = (list, names) => {
+    const by = {};
+    for (const [k, , , label] of list) (by[label] ||= []).push(names[k] || k);
+    return Object.entries(by).sort((a, b) => b[1].length - a[1].length).map(([label, ks]) => `${label} לפי ${ks.join(', ')}`).join('; ');
+  };
   const items = [
-    ['wind', parts.wind, () => {
-      const speed = m.length > 1 && Math.max(...m) - Math.min(...m) >= 3;
-      return speed ? `הרוח: המודלים בין \u2066${Math.min(...m)}–${Math.max(...m)}\u2069 קשר` : 'הרוח: המודלים חלוקים על הכיוון';
-    }],
-    ['waves', parts.waves, () => (w.length > 1 ? `הגלים: המקורות בין ${height(Math.min(...w), Math.max(...w), unit)}` : 'הגלים: המקורות חלוקים על הפריוד')],
+    ['wind', parts.wind, () => `הרוח: ${groups(windVerdicts(slot, P).map(([k, w, v, q]) => [k, w, v, QUALITY_NAME[q]]), MODEL_NAMES)}`],
+    ['waves', parts.waves, () => `הגלים: ${groups(waveVerdicts(slot, P).map(([k, w, v]) => [k, w, v, WAVE_VERDICT[v]]), { gosurf: 'GoSurf', ecmwf: 'ECMWF', gfs: 'NOAA' })}`],
     ['lead', parts.lead, () => 'התחזית רחוקה'],
   ].filter(([, v]) => v >= 8).sort((a, b) => b[1] - a[1]);
-  for (const [, , f] of items) out.push(f());
-  return out.length ? out.join(' · ') : 'כל המקורות מסכימים';
+  return items.length ? items.map(([, , f]) => f()).join(' · ') : 'כל המקורות מסכימים';
 }
 export const confLabel = (c) => (c >= 80 ? 'גבוהה' : c >= 60 ? 'בינונית' : 'נמוכה');
 
 // ---------- Wind models ----------
 // Weighted blend of the Windguru models. WG is Windguru's own blend and darel's main model, so it counts double.
-export const MODEL_WEIGHTS = { wg: 2, gfs: 1, ifs: 1, icon: 1 };
-export const MODEL_NAMES = { wg: 'WG', gfs: 'GFS', ifs: 'IFS', icon: 'ICON' };
+// ICON-EU, ARPEGE (Météo-France) and UKMO (UK Met Office, 10 km) come from Open-Meteo and catch the sea breeze better.
+export const MODEL_WEIGHTS = { wg: 2, gfs: 1, ifs: 1, icon: 1, iconEu: 1, arpege: 1, ukmo: 1 };
+export const MODEL_NAMES = { wg: 'WG', gfs: 'GFS', ifs: 'IFS', icon: 'ICON', iconEu: 'ICON-EU', arpege: 'ARPEGE', ukmo: 'UKMO' };
 const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
 export function blendWind(models, weights = MODEL_WEIGHTS) {
   const list = Object.entries(models || {}).filter(([k, m]) => m && m.kn != null && weights[k]);
@@ -152,7 +168,7 @@ export function scoreDays(days, P, todayYMD) {
         const m = s0.models[P.windModel];
         s = { ...s0, windKn: m.kn, gustKn: m.gust, windDeg: m.deg };
       }
-      return { ...s, windQuality: windQuality(s.windKn, s.windDeg, P), score: scoreSlot(s, P), conf: confidence(s0, lead), confParts: confidenceParts(s0, lead) };
+      return { ...s, windQuality: windQuality(s.windKn, s.windDeg, P), score: scoreSlot(s, P), conf: confidence(s0, lead, P), confParts: confidenceParts(s0, lead, P) };
     });
     const light = slots.filter((s) => s.daylight);
     const score = Math.max(0, ...light.map((s) => s.score));
@@ -247,7 +263,7 @@ export function daySummary(day, P) {
     let w = `רוח ${dirName(b.windDeg)} ${b.windKn} קשר: ${windText(b.windKn, b.windDeg, P)}`;
     if (later) w += `, ומ־${hh(later.h)} הרוח מתחזקת`;
     out.push(w + '.');
-    if (day.conf != null && day.conf < 60) { const lo = focus.filter((s) => s.confParts).sort((x, y) => x.conf - y.conf)[0]; out.push(`אמינות נמוכה (\u2066${day.conf}%\u2069). ${lo ? confWhy(lo, lo.confParts, P.unit) + '. ' : ''}כדאי לבדוק שוב קרוב יותר.`); }
+    if (day.conf != null && day.conf < 60) { const lo = focus.filter((s) => s.confParts).sort((x, y) => x.conf - y.conf)[0]; out.push(`אמינות נמוכה (\u2066${day.conf}%\u2069). ${lo ? confWhy(lo, lo.confParts, P) + '. ' : ''}כדאי לבדוק שוב קרוב יותר.`); }
   }
 
   const sr = mins(day.sunrise) - 60, ss = mins(day.sunset);

@@ -9,7 +9,8 @@
 const H = 3600e3;
 const ms = (s) => Date.parse(s + ':00Z');
 const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
-export const KEEP_ISSUES_DAYS = 3, KEEP_OBS_DAYS = 45, MIN_OBS = 40, WINDOW_DAYS = 30;
+export const KEEP_ISSUES_DAYS = 3, KEEP_OBS_DAYS = 45, MIN_OBS = 40, MIN_BIAS_OBS = 15, WINDOW_DAYS = 30;
+const clampBias = (b) => Math.max(-5, Math.min(5, b));
 
 export function emptyHistory() { return { station: 'Hadera Port (IMS)', issues: [], obs: [] }; }
 
@@ -61,11 +62,21 @@ export function skill(hist, now) {
     const rows = recent.filter((o) => test(+o.t.slice(11, 13)));
     const models = {};
     for (const o of rows) for (const [k, v] of Object.entries(o.fc)) {
-      const m = (models[k] ||= { n: 0, err: 0, dirErr: 0, dirN: 0 });
-      m.n++; m.err += Math.abs(v.kn - o.kn);
+      const m = (models[k] ||= { n: 0, errs: [], dirErr: 0, dirN: 0 });
+      m.n++; m.errs.push(v.kn - o.kn);
       if (o.kn >= 5 && v.deg != null && o.deg != null) { m.dirN++; m.dirErr += angDiff(v.deg, o.deg); }
     }
-    for (const m of Object.values(models)) { m.mae = Math.round((m.err / m.n) * 10) / 10; m.dirMae = m.dirN ? Math.round(m.dirErr / m.dirN) : null; delete m.err; delete m.dirErr; delete m.dirN; }
+    for (const m of Object.values(models)) {
+      // bias: how many knots the model runs high (+) or low (-) on average. mae: its error after that is taken off,
+      // which is what is left once the correction is applied. rawMae: before the correction, for comparison.
+      const bias = m.errs.reduce((a, e) => a + e, 0) / m.n;
+      m.bias = Math.round(bias * 10) / 10;
+      m.rawMae = Math.round((m.errs.reduce((a, e) => a + Math.abs(e), 0) / m.n) * 10) / 10;
+      const b = m.n >= MIN_BIAS_OBS ? clampBias(bias) : 0;
+      m.mae = Math.round((m.errs.reduce((a, e) => a + Math.abs(e - b), 0) / m.n) * 10) / 10;
+      m.dirMae = m.dirN ? Math.round(m.dirErr / m.dirN) : null;
+      delete m.errs; delete m.dirErr; delete m.dirN;
+    }
     out[part] = { n: rows.length, models };
   }
   return out;
@@ -81,6 +92,17 @@ export function weightsFrom(sk, defaults) {
     const inv = Object.fromEntries(ms_.map(([k, m]) => [k, 1 / Math.max(0.8, m.mae)]));
     const avg = Object.values(inv).reduce((a, b) => a + b, 0) / ms_.length;
     res[part] = Object.fromEntries(Object.entries(defaults).map(([k, d]) => [k, inv[k] ? Math.round(Math.min(3, Math.max(0.3, (inv[k] / avg) * 1.25)) * 100) / 100 : d * 0.5]));
+  }
+  return res;
+}
+
+// Bias correction (what Surfline-style "corrected" forecasts do): once a model has 15 readings in a part of the day,
+// its average error there is taken off its forecast before the blend. Capped at 5 knots either way.
+export function biasFrom(sk) {
+  const res = {};
+  for (const [part, s] of Object.entries(sk || {})) {
+    const b = Object.fromEntries(Object.entries(s.models).filter(([, m]) => m.n >= MIN_BIAS_OBS && Math.abs(m.bias) >= 0.5).map(([k, m]) => [k, Math.round(clampBias(m.bias) * 10) / 10]));
+    res[part] = Object.keys(b).length ? b : null;
   }
   return res;
 }

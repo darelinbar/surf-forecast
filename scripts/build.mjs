@@ -88,7 +88,7 @@ function blendWaves(days, marine) {
   }
 }
 
-export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, windWeights, todayYMD, generatedAt }) {
+export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, extraWind, windWeights, windBias, todayYMD, generatedAt }) {
   const wg = windguruPoints(windguru?.['WG'], todayYMD);
   const gfs = windguruPoints(windguru?.['GFS 13 km'], todayYMD);
   const ifs = windguruPoints(windguru?.[Object.keys(windguru || {}).find((k) => /^IFS/.test(k))], todayYMD);
@@ -109,13 +109,16 @@ export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, wind
         seaState: c[3], swellCm: num(c[6]), period, swellDir: c[8],
         gosurfWindKmh: num(c[4]), gosurfWindDir: c[5],
       };
-      // Wind from three Windguru models at this hour. The page shows a weighted blend (WG counts double),
-      // so one model that runs hot or cold does not decide the day on its own.
+      // Wind from four Windguru models and three Open-Meteo ones at this hour. The page shows a weighted blend
+      // (WG counts double), so one model that runs hot or cold does not decide the day on its own.
       const pt = (p) => (p ? { kn: p.kn, gust: p.gust, deg: p.deg } : undefined);
       const models = { wg: pt(nearest(wg, d.date, h)), gfs: pt(nearest(gfs, d.date, h)), ifs: pt(nearest(ifs, d.date, h)), icon: pt(nearest(icon, d.date, h)) };
+      for (const [k, list] of Object.entries(extraWind || {})) models[k] = pt(nearest(list, d.date, h, 1));
       for (const k of Object.keys(models)) if (!models[k]) delete models[k];
-      // Weights measured against the Hadera station, once there is enough history (see verify.mjs).
-      const ww = windWeights?.[h < 12 ? 'morning' : 'day'];
+      // Bias correction and weights measured against the Hadera station, once there is enough history (verify.mjs).
+      const part = h < 12 ? 'morning' : 'day';
+      const ww = windWeights?.[part], wb = windBias?.[part];
+      if (wb) for (const [k, m] of Object.entries(models)) if (wb[k]) { m.rawKn = m.kn; m.kn = Math.max(0, Math.round(m.kn - wb[k])); if (m.gust != null) m.gust = Math.max(m.kn, Math.round(m.gust - wb[k])); }
       let w = blendWind(models, ww || undefined), src = 'blend';
       if (!w) { const o = nearest(omWind, d.date, h, 1); w = o && { kn: o.kn, gust: o.gust, deg: o.deg, spread: 0, agree: true }; src = w ? 'Open-Meteo' : null; }
       if (w) Object.assign(slot, { windKn: w.kn, gustKn: w.gust, windDeg: w.deg, windDir: dirName(w.deg), windSrc: src, windSpread: w.spread, windDirSpread: w.dirSpread, modelsAgree: w.agree });
@@ -156,7 +159,7 @@ export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, wind
   return {
     generatedAt, today: todayYMD, waterC,
     sources: {
-      gosurf: !!gosurf?.days?.length, windguru: wg.length > 0, gfs: gfs.length > 0, ifs: ifs.length > 0, icon: icon.length > 0, swell2: wave.length > 0,
+      gosurf: !!gosurf?.days?.length, windguru: wg.length > 0, gfs: gfs.length > 0, ifs: ifs.length > 0, icon: icon.length > 0, extraWind: Object.keys(extraWind || {}), swell2: wave.length > 0,
       tides: !!Object.keys(tides || {}).length, waveModels: Object.keys(marine || {}).filter((k) => marine[k]?.length), openMeteoWind: !wg.length && omWind.length > 0,
     },
     days,

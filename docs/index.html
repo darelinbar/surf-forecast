@@ -220,7 +220,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
   <details class="card">
     <summary class="ch"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><h2>איך זה מחושב</h2></summary>
     <div class="body how">
-      <p>גובה גלים ופריוד: ממוצע של GoSurf (נספר כפול) ושני מודלי גלים פתוחים, ECMWF האירופאי ו־NOAA האמריקאי (הבסיס שעליו גם Surfline בנוי). המודלים מכוילים קודם לסולם של GoSurf. כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט אסא ברו, בית ינאי) בקשרים: ממוצע משוקלל של WG (נספר כפול), GFS, IFS ו־ICON ברזולוציה של 1 ק״מ. <b>אמינות</b> (באחוזים) יורדת כשהמקורות רחוקים זה מזה בגובה הגלים, בפריוד, במהירות או בכיוון הרוח, וככל שהיום רחוק יותר. מעל 80% זה אמין, מתחת ל־60% כדאי לבדוק שוב. בהגדרות אפשר לבחור מודל אחד במקום ממוצע.</p>
+      <p>גובה גלים ופריוד: ממוצע של GoSurf (נספר כפול) ושני מודלי גלים פתוחים, ECMWF האירופאי ו־NOAA האמריקאי (הבסיס שעליו גם Surfline בנוי). המודלים מכוילים קודם לסולם של GoSurf. כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט אסא ברו, בית ינאי) בקשרים: ממוצע משוקלל של WG (נספר כפול), GFS, IFS ו־ICON ברזולוציה של 1 ק״מ, ועוד ICON-EU, ARPEGE ו־UKMO שתופסים טוב יותר את בריזת הים. כל מודל עובר קודם תיקון לפי הסטייה הקבועה שלו מול התחנה בנמל חדרה, וכשיש מספיק מדידות גם מקבל משקל לפי כמה הוא קולע. <b>אמינות</b> (באחוזים) בודקת אם המקורות מסכימים על השורה התחתונה: האם הרוח נקייה, סבירה או מפורקת, והאם הגלים פלאט, קטנים, טובים או פריים, לפי הספים שלך. היא יורדת כשהם חלוקים, וככל שהיום רחוק יותר. מעל 80% זה אמין, מתחת ל־60% כדאי לבדוק שוב. בהגדרות אפשר לבחור מודל אחד במקום ממוצע.</p>
       <p id="verify"></p>
       <p>הציון מחושב לפי ההגדרות שלך (כפתור ההגדרות למעלה): הגובה והפריוד שאתה אוהב, וכמה רוח אתה מוכן לקבל.</p>
       <p>רוח מזרחית (מהחוף לים) מחליקה את הגל. רוח מערבית (מהים) מבלגנת אותו. פריוד מעל 7 שניות טוב לבית ינאי, 8 ומעלה זה סוואל איכותי.</p>
@@ -305,7 +305,7 @@ function render() {
       </div>
       ${pick.waveModels ? `<div class="models"><span class="lbl">גלים</span>${Object.entries(pick.waveModels).map(([k, m]) => `<span>${WAVE_NAMES[k]} <b>${(m.cm / (P.unit === 'm' ? 100 : 30.48)).toFixed(1)}</b></span>`).join('')}</div>` : ''}
       ${pick.models ? `<div class="models"${pick.waveModels ? ' style="margin-top:6px"' : ''}><span class="lbl">${P.windModel === 'blend' ? 'רוח' : 'רוח · ' + MODEL_NAMES[P.windModel]}</span>${Object.entries(pick.models).map(([k, m]) => `<span class="${k === P.windModel ? 'on' : ''}">${MODEL_NAMES[k]} <b>${m.kn}</b></span>`).join('')}</div>` : ''}
-      <p class="cwhy">אמינות ${pct(pick.conf)}: ${esc(confWhy(pick, pick.confParts, P.unit))}</p>
+      <p class="cwhy">אמינות ${pct(pick.conf)}: ${esc(confWhy(pick, pick.confParts, P))}</p>
       <p class="why">${esc(reason(pick, P))}</p>
     </div>
     <div class="hfoot">
@@ -350,7 +350,8 @@ function render() {
       const parts = ['morning', 'day'].map((p) => [p, v.skill?.[p]]).filter(([, s]) => s && s.n);
       const rows = parts.map(([p, s]) => `${p === 'morning' ? 'בבוקר' : 'בצהריים'}: ${Object.entries(s.models).sort((x, y) => x[1].mae - y[1].mae).map(([k, m]) => `${MODEL_NAMES[k]} \u2066±${m.mae}\u2069`).join(', ')} קשר`).join('. ');
       const active = v.weights && Object.values(v.weights).some(Boolean);
-      el.innerHTML = `<b>בדיקה מול המציאות:</b> כל עדכון משווה את מה שכל מודל חזה יום קודם למה שנמדד בפועל בתחנה בנמל חדרה (${v.obs} מדידות עד עכשיו). ${rows ? rows + '. ' : ''}${active ? 'המשקל של כל מודל בממוצע נקבע לפי הקליעה שלו.' : 'אחרי כ־40 מדידות לכל חלק של היום, המודל שקולע יותר יקבל משקל גבוה יותר.'}`;
+      const biased = v.bias && Object.values(v.bias).some(Boolean);
+      el.innerHTML = `<b>בדיקה מול המציאות:</b> כל עדכון משווה את מה שכל מודל חזה יום קודם למה שנמדד בפועל בתחנה בנמל חדרה (${v.obs} מדידות עד עכשיו). ${rows ? rows + '. ' : ''}${biased ? 'תיקון הסטייה פעיל. ' : 'תיקון הסטייה מתחיל אחרי 15 מדידות. '}${active ? 'המשקל של כל מודל בממוצע נקבע לפי הקליעה שלו.' : 'אחרי 40 מדידות לכל חלק של היום, המודל שקולע יותר יקבל משקל גבוה יותר.'}`;
     }
   }
   $('upd').textContent = 'עודכן ' + new Date(RAW.generatedAt).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'2-digit',minute:'2-digit'});

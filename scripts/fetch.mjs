@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { readFile, writeFile } from 'node:fs/promises';
 import { gosurfForecast, gosurfTides, gosurfWaterTemp, windguruTables, windguruStation } from './extract.mjs';
 import { build, windguruPoints } from './build.mjs';
-import { emptyHistory, addIssue, addObs, skill, weightsFrom } from './verify.mjs';
+import { emptyHistory, addIssue, addObs, skill, weightsFrom, biasFrom } from './verify.mjs';
 import { MODEL_WEIGHTS } from '../docs/surf.js';
 
 const TZ = 'Asia/Jerusalem';
@@ -28,6 +28,21 @@ async function withRetry(name, fn, tries = 3) {
     catch (e) { log(`${name} attempt ${i} failed:`, e.message); if (i < tries) await new Promise(r => setTimeout(r, 15000 * i)); }
   }
   return null;
+}
+
+// Extra wind models, every run: ICON-EU (DWD, 7 km), ARPEGE Europe (Météo-France) and UKMO 10 km.
+const OM_WIND = { iconEu: 'icon_eu', arpege: 'arpege_europe', ukmo: 'ukmo_global_deterministic_10km' };
+async function openMeteoWindModels() {
+  const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&models=${Object.values(OM_WIND).join(',')}&wind_speed_unit=kn&timezone=${TZ}&forecast_days=8`);
+  const w = await r.json();
+  if (!w.hourly?.time) throw new Error('no hourly data: ' + JSON.stringify(w).slice(0, 200));
+  const out = {};
+  for (const [k, m] of Object.entries(OM_WIND)) {
+    const S = w.hourly[`wind_speed_10m_${m}`], D = w.hourly[`wind_direction_10m_${m}`], G = w.hourly[`wind_gusts_10m_${m}`];
+    if (!S) continue;
+    out[k] = w.hourly.time.map((t, i) => ({ date: t.slice(0, 10), h: +t.slice(11, 13), t: Date.parse(t + ':00Z'), kn: S[i] == null ? null : Math.round(S[i]), gust: G?.[i] == null ? null : Math.round(G[i]), deg: D?.[i] })).filter((p) => p.kn != null);
+  }
+  return out;
 }
 
 async function openMeteoWind() {
@@ -99,6 +114,7 @@ async function main() {
   await browser.close();
   const omWind = windguru ? null : await withRetry('Open-Meteo', openMeteoWind);
   const marine = await withRetry('Open-Meteo Marine', openMeteoMarine);
+  const extraWind = await withRetry('Open-Meteo wind models', openMeteoWindModels);
 
   let previous = null;
   try { previous = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
@@ -114,20 +130,22 @@ async function main() {
     const key = (re) => Object.keys(windguru).find((k) => re.test(k));
     const pts = {};
     for (const [k, re] of [['wg', /^WG/], ['gfs', /^GFS \d/], ['ifs', /^IFS/], ['icon', /^ICON/]]) if (key(re)) pts[k] = windguruPoints(windguru[key(re)], todayYMD);
+    Object.assign(pts, extraWind || {});
     addIssue(hist, nowLocal, pts);
   }
   const sk = skill(hist);
   const windWeights = weightsFrom(sk, MODEL_WEIGHTS);
+  const windBias = biasFrom(sk);
   await writeFile(VERIFY, JSON.stringify(hist));
 
   let data;
   if (gosurf) {
-    data = build({ gosurf, tides, waterC, windguru, openMeteo: omWind ? { wind: omWind } : null, marine, windWeights, todayYMD, generatedAt: new Date().toISOString() });
+    data = build({ gosurf, tides, waterC, windguru, openMeteo: omWind ? { wind: omWind } : null, marine, extraWind, windWeights, windBias, todayYMD, generatedAt: new Date().toISOString() });
   } else {
     // Keep the last good forecast, but say so on the page.
     data = { ...previous, sources: { ...previous.sources, gosurf: false } };
   }
-  data.verify = { station: hist.station, obs: hist.obs.length, skill: sk, weights: windWeights };
+  data.verify = { station: hist.station, obs: hist.obs.length, skill: sk, weights: windWeights, bias: windBias };
   data.alerts = JSON.parse(await readFile(new URL('../config.json', import.meta.url), 'utf8')).alerts;
   await writeFile(OUT, JSON.stringify(data, null, 1));
   log('wrote data.json', JSON.stringify(data.sources));
