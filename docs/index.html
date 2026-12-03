@@ -72,6 +72,18 @@ main.wrap{padding-top:16px;display:flex;flex-direction:column;gap:14px}
 .models .lbl{background:none;padding:0;font-weight:700}
 .models b{color:#fff}
 .cwhy{margin:10px 0 0;font-size:12px;color:rgba(255,255,255,.65)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pane{background:rgba(255,255,255,.06);border-radius:16px;padding:10px 10px 11px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pane .ptop{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.pane .k{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:rgba(255,255,255,.7)}
+.pane .k svg{width:15px;height:15px}
+.pane .conf{padding:2px 8px;font-size:11px}
+.pane .v{font-size:40px;font-weight:900;line-height:1;letter-spacing:-.02em;color:var(--a1)}
+.pane .v small{font-size:13px;font-weight:700;margin-inline-start:4px;letter-spacing:0;color:#fff}
+.pane .s{font-size:12px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pane .models{margin-top:2px;gap:4px;font-size:11px}
+.pane .models span{padding:1px 7px}
+.pane .pwhy{font-size:11px;line-height:1.35;color:rgba(255,255,255,.6);margin:0}
 .conf{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;white-space:nowrap;background:rgba(255,255,255,.12);color:#fff}
 .conf.c-hi{color:#9ff0c0}.conf.c-mid{color:#ffd77a}.conf.c-lo{color:#ffab95}
 .cpct{font-size:11px;font-weight:700;color:var(--muted);margin-inline-start:6px}
@@ -232,7 +244,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
 <div class="ob" id="ob" role="dialog" aria-modal="true" aria-label="הגדרות"><div class="wrap" id="obIn"></div></div>
 
 <script type="module">
-import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, confWhy, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js?v=20261203a'; // bump the version when surf.js changes, so phones don't keep an old copy
+import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, confWhy, confSplit, confWhyPart, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js?v=20261203b'; // bump the version when surf.js changes, so phones don't keep an old copy
 
 const WAVE_NAMES = { gosurf: 'GoSurf', ecmwf: 'ECMWF', gfs: 'NOAA' };
 const COLORS = ['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
@@ -295,17 +307,26 @@ function render() {
     const a = Math.max(sr, d.bestHours[0] * 60), b = Math.min(ss, (d.bestHours[d.bestHours.length - 1] + 3) * 60);
     return `<span style="right:${((a - sr) / span) * 100}%;width:${Math.max(4, ((b - a) / span) * 100)}%;background:${COLORS[d.score]}"></span>`;
   })() : '';
+  const cs = confSplit(pick, pick.confParts);
+  const confChip = (c) => `<span class="conf c-${confLabel(c) === 'גבוהה' ? 'hi' : confLabel(c) === 'בינונית' ? 'mid' : 'lo'}" title="אמינות">${pct(c)}</span>`;
   $('hero').innerHTML = `<div class="in">
-      <div class="hrow"><span class="when">${relName(d.date, now)} · ${hh(pick.h)}</span><span style="display:flex;gap:6px;align-items:center"><span class="conf c-${confLabel(pick.conf) === 'גבוהה' ? 'hi' : confLabel(pick.conf) === 'בינונית' ? 'mid' : 'lo'}" title="אמינות התחזית">אמינות ${pct(pick.conf)}</span>${sc(pick.score)}</span></div>
-      <div class="nums">
-        <div class="num"><div class="k">${icon('wave')}גלים</div><div class="v">${bn}<small>${bu}</small></div>
-          <div class="s">${height(pick.waveCm[0], pick.waveCm[1], P.unit)} · ${pick.period} שנ׳ · ${esc(pick.swellDir)}</div></div>
-        <div class="num"><div class="k">${icon('wind')}רוח</div>${pick.windKn != null ? `<div class="v">${pick.windKn}<small>קשר${pick.windRange && pick.windRange[1] - pick.windRange[0] >= 3 ? ` \u2066(${pick.windRange[0]}–${pick.windRange[1]})\u2069` : ''}</small></div>
-          <div class="s"><span class="dir q-${pick.windQuality}">${arrow(pick.windDeg)}${dirName(pick.windDeg)}</span>משבים ${pick.gustKn}</div>` : '<div class="v">–</div><div class="s">אין נתון</div>'}</div>
+      <div class="hrow"><span class="when">${relName(d.date, now)} · ${hh(pick.h)}</span>${sc(pick.score)}</div>
+      <div class="split">
+        <div class="pane">
+          <div class="ptop"><span class="k">${icon('wave')}גלים</span>${confChip(cs.waves)}</div>
+          <div class="v">${bn}<small>${bu}</small></div>
+          <div class="s">${height(pick.waveCm[0], pick.waveCm[1], P.unit)} · ${pick.period} שנ׳ · ${esc(pick.swellDir)}</div>
+          ${pick.waveModels ? `<div class="models">${Object.entries(pick.waveModels).map(([k, m]) => `<span>${WAVE_NAMES[k]} <b>${(m.cm / (P.unit === 'm' ? 100 : 30.48)).toFixed(1)}</b></span>`).join('')}</div>` : ''}
+          <p class="pwhy">${esc(confWhyPart(pick, 'waves', P))}</p>
+        </div>
+        <div class="pane">
+          <div class="ptop"><span class="k">${icon('wind')}רוח</span>${pick.windKn != null ? confChip(cs.wind) : ''}</div>
+          ${pick.windKn != null ? `<div class="v">${pick.windKn}<small>קשר${pick.windRange && pick.windRange[1] - pick.windRange[0] >= 3 ? ` \u2066(${pick.windRange[0]}–${pick.windRange[1]})\u2069` : ''}</small></div>
+          <div class="s"><span class="dir q-${pick.windQuality}">${arrow(pick.windDeg)}${dirName(pick.windDeg)}</span>משבים ${pick.gustKn}</div>
+          ${pick.models ? `<div class="models">${Object.entries(pick.models).map(([k, m]) => `<span class="${k === P.windModel || (P.windModel === 'blend' && pick.windSrc === k) ? 'on' : ''}">${MODEL_NAMES[k] || k} <b>${m.kn}</b></span>`).join('')}</div>` : ''}
+          <p class="pwhy">${esc((P.windModel === 'blend' ? (pick.windSrc === 'wg' ? 'WG ראשי. ' : 'ממוצע משוקלל. ') : MODEL_NAMES[P.windModel] + '. ') + confWhyPart(pick, 'wind', P))}</p>` : '<div class="v">–</div><div class="s">אין נתון</div>'}
+        </div>
       </div>
-      ${pick.waveModels ? `<div class="models"><span class="lbl">גלים</span>${Object.entries(pick.waveModels).map(([k, m]) => `<span>${WAVE_NAMES[k]} <b>${(m.cm / (P.unit === 'm' ? 100 : 30.48)).toFixed(1)}</b></span>`).join('')}</div>` : ''}
-      ${pick.models ? `<div class="models"${pick.waveModels ? ' style="margin-top:6px"' : ''}><span class="lbl">${P.windModel === 'blend' ? (pick.windSrc === 'wg' ? 'רוח · WG ראשי' : 'רוח · ממוצע משוקלל') : 'רוח · ' + MODEL_NAMES[P.windModel]}</span>${Object.entries(pick.models).map(([k, m]) => `<span class="${k === P.windModel || (P.windModel === 'blend' && pick.windSrc === k) ? 'on' : ''}">${MODEL_NAMES[k] || k} <b>${m.kn}</b></span>`).join('')}</div>` : ''}
-      <p class="cwhy">אמינות ${pct(pick.conf)}: ${esc(confWhy(pick, pick.confParts, P))}</p>
       <p class="why">${esc(reason(pick, P))}</p>
     </div>
     <div class="hfoot">

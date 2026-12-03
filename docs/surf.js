@@ -69,6 +69,20 @@ export function confidenceParts(slot, leadDays, P = DEFAULT_PREFS) {
 }
 export const confidence = (slot, leadDays, P) => confidenceParts(slot, leadDays, P).c;
 
+// Separate figures for waves and wind, for the two halves of the main card.
+export function confSplit(slot, parts) {
+  const cl = (x) => Math.max(20, Math.min(98, Math.round(98 - parts.lead - x)));
+  return { waves: cl(parts.waves), wind: cl(parts.wind) };
+}
+// What the sources say about one side ('wind' or 'waves'), in one short line.
+export function confWhyPart(slot, part, P = DEFAULT_PREFS) {
+  const parts = slot.confParts || { wind: 0, waves: 0, lead: 0 };
+  const far = parts.lead >= 8 ? ' · התחזית רחוקה' : '';
+  if ((parts[part] || 0) < 8) return (part === 'wind' ? 'המודלים מסכימים' : 'המקורות מסכימים') + far;
+  const line = confWhy(slot, { wind: part === 'wind' ? parts.wind : 0, waves: part === 'waves' ? parts.waves : 0, lead: 0 }, P);
+  return line.replace(/^(הרוח|הגלים): /, '') + far;
+}
+
 // One short line on what pulled the % down, biggest first: which sources say what.
 export function confWhy(slot, parts, P = DEFAULT_PREFS) {
   const groups = (list, names) => {
