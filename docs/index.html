@@ -244,7 +244,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
 <div class="ob" id="ob" role="dialog" aria-modal="true" aria-label="הגדרות"><div class="wrap" id="obIn"></div></div>
 
 <script type="module">
-import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, confWhy, confSplit, confWhyPart, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js?v=20261203c'; // bump the version when surf.js changes, so phones don't keep an old copy
+import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, confWhy, confSplit, confWhyPart, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js?v=20261203d'; // bump the version when surf.js changes, so phones don't keep an old copy
 
 const WAVE_NAMES = { gosurf: 'GoSurf', ecmwf: 'ECMWF', gfs: 'NOAA' };
 const COLORS = ['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
@@ -330,7 +330,7 @@ function render() {
       <p class="why">${esc(reason(pick, P))}</p>
     </div>
     <div class="hfoot">
-      <div class="row"><span>${d.windowKind === 'peak' ? 'החלון הטוב' : 'היום'}</span><b>${d.windowKind !== 'none' ? windowText(d) : d.score === 0 ? 'פלאט' : 'אין חלון טוב'}</b></div>
+      <div class="row"><span>${d.windowKind === 'peak' ? (d.score >= 3 ? 'החלון הטוב' : 'הכי קרוב להגדרות שלך') : 'היום'}</span><b>${d.windowKind !== 'none' ? windowText(d) : d.score === 0 ? 'פלאט' : 'אין חלון טוב'}</b></div>
       <div class="track">${seg}</div>
       <div class="sunrow"><span>זריחה ${d.sunrise}</span><span>שקיעה ${d.sunset}</span></div>
     </div>`;

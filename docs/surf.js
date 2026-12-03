@@ -45,16 +45,18 @@ export function slotValue(s, P = DEFAULT_PREFS) {
   }
   return v;
 }
-// The window is the run of daylight slots around the day's best one that are nearly as good (same score, within
-// 2.5 points). It only exists when that best slot reaches the user's "good" bar (score 3). hours always holds at least
-// the best slot, so the rest of the page has something to describe.
+// The window is the run of daylight slots around the day's best one that are nearly as good (within 2.5 points).
+// darel (2026-12-03): Israeli waves are rarely perfect, so the window points to the hours closest to the user's
+// settings on any day with surfable waves (at least the user's minimum height), even when the wind is off.
+// Only a flat day has no window. hours always holds at least the best slot, so the page has something to describe.
 export function peakWindow(light, P = DEFAULT_PREFS) {
   if (!light.length) return { hours: [], kind: 'none' };
   const vals = light.map((s) => slotValue(s, P));
   let bi = 0; vals.forEach((v, i) => { if (v > vals[bi]) bi = i; });
   const best = light[bi];
-  if (best.score < 3) return { hours: [best.h], kind: 'none' };
-  const near = (i) => light[i].score === best.score && vals[i] >= vals[bi] - 2.5;
+  const f = ft((best.waveCm[0] + best.waveCm[1]) / 2);
+  if (best.score === 0 || f < P.minFt) return { hours: [best.h], kind: 'none' };
+  const near = (i) => vals[i] >= vals[bi] - 2.5;
   let a = bi, b = bi;
   while (a > 0 && near(a - 1)) a--;
   while (b < light.length - 1 && near(b + 1)) b++;
@@ -317,7 +319,7 @@ export function daySummary(day, P) {
 
   const sr = mins(day.sunrise) - 60, ss = mins(day.sunset);
   const low = (day.tides || []).find((t) => t.type === 'low' && mins(t.time) >= sr && mins(t.time) <= ss);
-  let go = day.windowKind === 'allday' ? 'התנאים דומים כל היום' : day.windowKind === 'peak' ? `הכי טוב ${windowText(day)}` : day.score >= 2 ? 'אין חלון שעומד ברף שלך' : 'יום חלש';
+  let go = day.windowKind === 'allday' ? 'התנאים דומים כל היום' : day.windowKind === 'peak' ? (day.score >= 3 ? `הכי טוב ${windowText(day)}` : `הכי קרוב למה שאתה אוהב: ${windowText(day)}`) : 'ים שטוח, אין חלון';
   if (low && day.windowKind !== 'none') go += `, ובשפל (${low.time}) הגל מהיר יותר`;
   out.push(go + '.');
   return out;
