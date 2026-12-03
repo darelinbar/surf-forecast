@@ -244,7 +244,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
 <div class="ob" id="ob" role="dialog" aria-modal="true" aria-label="הגדרות"><div class="wrap" id="obIn"></div></div>
 
 <script type="module">
-import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, confWhy, confSplit, confWhyPart, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js?v=20261203b'; // bump the version when surf.js changes, so phones don't keep an old copy
+import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, confWhy, confSplit, confWhyPart, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js?v=20261203c'; // bump the version when surf.js changes, so phones don't keep an old copy
 
 const WAVE_NAMES = { gosurf: 'GoSurf', ecmwf: 'ECMWF', gfs: 'NOAA' };
 const COLORS = ['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
@@ -294,7 +294,7 @@ function render() {
 
   $('hello').textContent = P.name ? `היי ${P.name}` : 'בית ינאי';
   const best = DAYS_.reduce((a, x) => (x.score > a.score ? x : a), DAYS_[0]);
-  $('lead').textContent = best.score >= 3 ? `${relName(best.date, now)} נראה הכי טוב השבוע, ${windowText(best)}.` : 'שבוע בלי חלון בולט. שווה לבדוק שוב מחר.';
+  $('lead').textContent = best.score >= 3 ? `${relName(best.date, now)} נראה הכי טוב השבוע${best.windowKind === 'allday' ? ', כל היום' : ', ' + windowText(best)}.` : 'שבוע בלי חלון בולט. שווה לבדוק שוב מחר.';
   $('days').innerHTML = DAYS_.map(x => {
     const wd = new Date(x.date + 'T12:00:00Z').getUTCDay();
     return `<button class="dbtn" data-d="${x.date}" aria-pressed="${x.date === d.date}"><span class="n">${x.date === now.ymd ? 'היום' : DAYS_SHORT[wd]}</span><span class="d">${+x.date.slice(8)}</span><span class="dot" style="background:${COLORS[x.score]}"></span></button>`;
@@ -303,7 +303,7 @@ function render() {
   // Hero
   const [bn, bu] = bigHeight(pick, P.unit);
   const sr = mins(d.sunrise), ss = mins(d.sunset), span = ss - sr;
-  const seg = d.score >= 2 && d.bestHours.length ? (() => {
+  const seg = d.windowKind !== 'none' && d.bestHours.length ? (() => {
     const a = Math.max(sr, d.bestHours[0] * 60), b = Math.min(ss, (d.bestHours[d.bestHours.length - 1] + 3) * 60);
     return `<span style="right:${((a - sr) / span) * 100}%;width:${Math.max(4, ((b - a) / span) * 100)}%;background:${COLORS[d.score]}"></span>`;
   })() : '';
@@ -330,7 +330,7 @@ function render() {
       <p class="why">${esc(reason(pick, P))}</p>
     </div>
     <div class="hfoot">
-      <div class="row"><span>${d.score >= 2 ? 'החלון הטוב' : 'היום'}</span><b>${d.score >= 2 ? windowText(d) : d.score === 0 ? 'פלאט' : 'אין חלון טוב'}</b></div>
+      <div class="row"><span>${d.windowKind === 'peak' ? 'החלון הטוב' : 'היום'}</span><b>${d.windowKind !== 'none' ? windowText(d) : d.score === 0 ? 'פלאט' : 'אין חלון טוב'}</b></div>
       <div class="track">${seg}</div>
       <div class="sunrow"><span>זריחה ${d.sunrise}</span><span>שקיעה ${d.sunset}</span></div>
     </div>`;
@@ -362,7 +362,7 @@ function render() {
     const b = x.slots.find(s => s.daylight && x.bestHours.includes(s.h));
     const nm = x.date === now.ymd ? 'היום' : relName(x.date, now) === 'מחר' ? 'מחר' : DAYS[new Date(x.date + 'T12:00:00Z').getUTCDay()];
     return `<button class="wk${x.date === d.date ? ' on' : ''}" data-d="${x.date}"><span class="n">${nm}</span>
-      <span class="x">${b ? `<b>${height(b.waveCm[0], b.waveCm[1], P.unit)}</b> · ${x.score >= 2 ? windowText(x) : esc(reason(b, P))}` : ''}${x.conf != null ? `<span class="cpct">${pct(x.conf)}</span>` : ''}</span>${sc(x.score)}</button>`;
+      <span class="x">${b ? `<b>${height(b.waveCm[0], b.waveCm[1], P.unit)}</b> · ${x.windowKind !== 'none' ? windowText(x) : esc(reason(b, P))}` : ''}${x.conf != null ? `<span class="cpct">${pct(x.conf)}</span>` : ''}</span>${sc(x.score)}</button>`;
   }).join('');
   {
     const v = RAW.verify, el = $('verify');

@@ -2,7 +2,7 @@
 // One alert per day and level: a day is announced once, and again only if its score goes up.
 // State lives in docs/alerts-state.json so it survives between runs.
 import { readFile, writeFile } from 'node:fs/promises';
-import { LABELS, DEFAULT_PREFS, scoreDays, alertText } from '../docs/surf.js';
+import { LABELS, DEFAULT_PREFS, scoreDays, alertText, peakWindow } from '../docs/surf.js';
 
 const TZ = 'Asia/Jerusalem';
 const SITE = process.env.SITE_URL || '';
@@ -28,7 +28,8 @@ for (const d of scoreDays(data.days, DEFAULT_PREFS)) {
   const upcoming = d.slots.filter(s => s.daylight && (d.date > today || s.h + 2 > hourNow));
   const best = Math.max(0, ...upcoming.map(s => s.score));
   if (best < minScore || (state[d.date] ?? -1) >= best) continue;
-  const day = { ...d, score: best, bestHours: upcoming.filter(s => s.score === best).map(s => s.h) };
+  const win = peakWindow(upcoming, DEFAULT_PREFS);
+  const day = { ...d, score: best, bestHours: win.hours, windowKind: win.kind };
   const title = `${rel(d.date)}: ${LABELS[best]} בבית ינאי`;
   const body = alertText(day, DEFAULT_PREFS);
   const r = await fetch('https://ntfy.sh/', {

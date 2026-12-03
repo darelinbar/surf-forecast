@@ -32,6 +32,36 @@ export const prefsFor = (p) => { const { title, desc, ...rest } = p || {}; retur
 const DIRS = ['צפונית', 'צפון־מזרחית', 'מזרחית', 'דרום־מזרחית', 'דרומית', 'דרום־מערבית', 'מערבית', 'צפון־מערבית'];
 export const dirName = (deg) => DIRS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 
+// ---------- The good window ----------
+// Within the same score, which hour is better: bigger waves (up to the user's comfort), longer period, and less wind
+// (onshore wind costs much more than offshore). One foot of wave = two points, one second of period = one point,
+// five knots of onshore wind = four points.
+export function slotValue(s, P = DEFAULT_PREFS) {
+  const f = ft((s.waveCm[0] + s.waveCm[1]) / 2);
+  let v = s.score * 10 + 2 * Math.min(f, P.maxFt * 0.75) + Math.min(s.period || 0, 14);
+  if (s.windKn != null) {
+    const side = windSide(s.windDeg);
+    v -= side === 'offshore' || side === 'offshoreSouth' || s.windKn <= 4 ? 0.3 * Math.max(0, s.windKn - 5) : 0.8 * s.windKn;
+  }
+  return v;
+}
+// The window is the run of daylight slots around the day's best one that are nearly as good (same score, within
+// 2.5 points). It only exists when that best slot reaches the user's "good" bar (score 3). hours always holds at least
+// the best slot, so the rest of the page has something to describe.
+export function peakWindow(light, P = DEFAULT_PREFS) {
+  if (!light.length) return { hours: [], kind: 'none' };
+  const vals = light.map((s) => slotValue(s, P));
+  let bi = 0; vals.forEach((v, i) => { if (v > vals[bi]) bi = i; });
+  const best = light[bi];
+  if (best.score < 3) return { hours: [best.h], kind: 'none' };
+  const near = (i) => light[i].score === best.score && vals[i] >= vals[bi] - 2.5;
+  let a = bi, b = bi;
+  while (a > 0 && near(a - 1)) a--;
+  while (b < light.length - 1 && near(b + 1)) b++;
+  const hours = light.slice(a, b + 1).map((s) => s.h);
+  return { hours, kind: a === 0 && b === light.length - 1 && light.length >= 3 ? 'allday' : 'peak' };
+}
+
 // ---------- Forecast reliability ----------
 // A percentage, like other forecast apps show. It asks whether the sources agree on the verdict, not on the exact
 // number: if every wind model says "clean offshore", 7 vs 9 knots does not matter; if one says clean and another
@@ -186,11 +216,12 @@ export function scoreDays(days, P, todayYMD) {
     });
     const light = slots.filter((s) => s.daylight);
     const score = Math.max(0, ...light.map((s) => s.score));
-    const bestHours = light.filter((s) => s.score === score).map((s) => s.h);
+    const win = peakWindow(light, P);
+    const bestHours = win.hours;
     const bs = light.filter((s) => bestHours.includes(s.h));
     // Halfway between the window's average and its weakest hour, so one hour where the models split shows up.
     const conf = bs.length ? Math.round((bs.reduce((a, s) => a + s.conf, 0) / bs.length + Math.min(...bs.map((s) => s.conf))) / 2) : null;
-    return { ...d, slots, score, bestHours, conf };
+    return { ...d, slots, score, bestHours, windowKind: win.kind, conf };
   });
 }
 
@@ -253,11 +284,15 @@ export function wetsuit(c) {
 
 const hh = (h) => `${String(h).padStart(2, '0')}:00`;
 const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+// The peak: from the window's first slot (not before sunrise) to three hours after its last (not after sunset).
+// '' when the day has no window that meets the user's "good" bar; 'דומה כל היום' when every daylight hour is as good.
 export const windowText = (day) => {
-  if (!day.bestHours.length) return '';
-  const endMin = Math.min((day.bestHours[day.bestHours.length - 1] + 3) * 60, mins(day.sunset));
-  const end = `${String(Math.floor(endMin / 60)).padStart(2, '0')}:${String(endMin % 60).padStart(2, '0')}`;
-  return rng(hh(day.bestHours[0]), end);
+  if (day.windowKind === 'none' || !day.bestHours.length) return '';
+  if (day.windowKind === 'allday') return 'דומה כל היום';
+  const start = Math.max(day.bestHours[0] * 60, mins(day.sunrise));
+  const end = Math.min((day.bestHours[day.bestHours.length - 1] + 3) * 60, mins(day.sunset));
+  return rng(hm(start), hm(end));
 };
 
 // Two or three short sentences: the sea, what the wind does to it, when to go.
@@ -282,8 +317,8 @@ export function daySummary(day, P) {
 
   const sr = mins(day.sunrise) - 60, ss = mins(day.sunset);
   const low = (day.tides || []).find((t) => t.type === 'low' && mins(t.time) >= sr && mins(t.time) <= ss);
-  let go = day.score >= 2 ? `הכי טוב ${windowText(day)}` : 'יום חלש';
-  if (low && day.score >= 2) go += `, ובשפל (${low.time}) הגל מהיר יותר`;
+  let go = day.windowKind === 'allday' ? 'התנאים דומים כל היום' : day.windowKind === 'peak' ? `הכי טוב ${windowText(day)}` : day.score >= 2 ? 'אין חלון שעומד ברף שלך' : 'יום חלש';
+  if (low && day.windowKind !== 'none') go += `, ובשפל (${low.time}) הגל מהיר יותר`;
   out.push(go + '.');
   return out;
 }
