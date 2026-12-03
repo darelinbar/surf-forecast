@@ -37,6 +37,22 @@ const nearest = (pts, date, h, maxH = 2, pick = (p) => p.kn != null) => {
   return best;
 };
 
+// A model's wind at an exact hour: Windguru gives points every 2 hours (05, 07, ...), so 06:00 is the average of
+// the two around it instead of whichever comes first. Direction is averaged as a vector.
+const windAt = (pts, date, h, maxH = 2) => {
+  const t = Date.parse(`${date}T${String(h).padStart(2, '0')}:00:00Z`);
+  const ok = pts.filter((p) => p.kn != null && Math.abs(p.t - t) <= maxH * 3600e3);
+  const exact = ok.find((p) => p.t === t);
+  if (exact) return exact;
+  const a = ok.filter((p) => p.t < t).sort((x, y) => y.t - x.t)[0], b = ok.filter((p) => p.t > t).sort((x, y) => x.t - y.t)[0];
+  if (!a || !b) return a || b || null;
+  const f = (t - a.t) / (b.t - a.t), mix = (x, y) => (x == null || y == null ? x ?? y : Math.round(x + (y - x) * f));
+  const r = (d) => (d * Math.PI) / 180;
+  const u = (1 - f) * Math.sin(r(a.deg)) * Math.max(a.kn, 1) + f * Math.sin(r(b.deg)) * Math.max(b.kn, 1);
+  const v = (1 - f) * Math.cos(r(a.deg)) * Math.max(a.kn, 1) + f * Math.cos(r(b.deg)) * Math.max(b.kn, 1);
+  return { kn: mix(a.kn, b.kn), gust: mix(a.gust, b.gust), deg: Math.round(((Math.atan2(u, v) * 180) / Math.PI + 360) % 360) };
+};
+
 const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
 const hm = (s) => +s.slice(0, 2) * 60 + +s.slice(3, 5);
 
@@ -112,17 +128,21 @@ export function build({ gosurf, tides, waterC, windguru, openMeteo, marine, extr
       // Wind from four Windguru models and three Open-Meteo ones at this hour. The page shows a weighted blend
       // (WG counts double), so one model that runs hot or cold does not decide the day on its own.
       const pt = (p) => (p ? { kn: p.kn, gust: p.gust, deg: p.deg } : undefined);
-      const models = { wg: pt(nearest(wg, d.date, h)), gfs: pt(nearest(gfs, d.date, h)), ifs: pt(nearest(ifs, d.date, h)), icon: pt(nearest(icon, d.date, h)) };
-      for (const [k, list] of Object.entries(extraWind || {})) models[k] = pt(nearest(list, d.date, h, 1));
+      const models = { wg: pt(windAt(wg, d.date, h)), gfs: pt(windAt(gfs, d.date, h)), ifs: pt(windAt(ifs, d.date, h)), icon: pt(windAt(icon, d.date, h)) };
+      for (const [k, list] of Object.entries(extraWind || {})) models[k] = pt(windAt(list, d.date, h, 1));
       for (const k of Object.keys(models)) if (!models[k]) delete models[k];
       // Bias correction and weights measured against the Hadera station, once there is enough history (verify.mjs).
       const part = h < 12 ? 'morning' : 'day';
       const ww = windWeights?.[part], wb = windBias?.[part];
       if (wb) for (const [k, m] of Object.entries(models)) if (wb[k]) { m.rawKn = m.kn; m.kn = Math.max(0, Math.round(m.kn - wb[k])); if (m.gust != null) m.gust = Math.max(m.kn, Math.round(m.gust - wb[k])); }
       let w = blendWind(models, ww || undefined), src = 'blend';
+      // darel's call (2026-12-03): the number shown is WG, the model he checks on Windguru, with the range of all
+      // models beside it. Once the Hadera station has earned the models their weights (ww), the weighted blend
+      // takes over. The other models still count in the reliability % either way.
+      if (w && !ww && models.wg) w = { ...w, kn: models.wg.kn, gust: models.wg.gust ?? w.gust, deg: models.wg.deg }, src = 'wg';
       if (!w) { const o = nearest(omWind, d.date, h, 1); w = o && { kn: o.kn, gust: o.gust, deg: o.deg, spread: 0, agree: true }; src = w ? 'Open-Meteo' : null; }
       if (w) Object.assign(slot, { windKn: w.kn, gustKn: w.gust, windDeg: w.deg, windDir: dirName(w.deg), windSrc: src, windSpread: w.spread, windDirSpread: w.dirSpread, modelsAgree: w.agree });
-      if (Object.keys(models).length) slot.models = models;
+      if (Object.keys(models).length) { slot.models = models; const ks = Object.values(models).map((m) => m.kn); slot.windRange = [Math.min(...ks), Math.max(...ks)]; }
       const s2 = nearest(wave, d.date, h, 1.5, (p) => p.sw2 != null && p.sw2 >= 0.2);
       if (s2) slot.swell2 = { cm: Math.round(s2.sw2 * 100), period: s2.sw2p, dir: dirName(s2.sw2d).replace(/ית$/, 'י') };
       if (slot.windKn != null) {

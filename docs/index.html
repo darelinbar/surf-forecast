@@ -220,7 +220,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
   <details class="card">
     <summary class="ch"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><h2>איך זה מחושב</h2></summary>
     <div class="body how">
-      <p>גובה גלים ופריוד: ממוצע של GoSurf (נספר כפול) ושני מודלי גלים פתוחים, ECMWF האירופאי ו־NOAA האמריקאי (הבסיס שעליו גם Surfline בנוי). המודלים מכוילים קודם לסולם של GoSurf. כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט אסא ברו, בית ינאי) בקשרים: ממוצע משוקלל של WG (נספר כפול), GFS, IFS ו־ICON ברזולוציה של 1 ק״מ, ועוד ICON-EU, ARPEGE ו־UKMO שתופסים טוב יותר את בריזת הים. כל מודל עובר קודם תיקון לפי הסטייה הקבועה שלו מול התחנה בנמל חדרה, וכשיש מספיק מדידות גם מקבל משקל לפי כמה הוא קולע. <b>אמינות</b> (באחוזים) בודקת אם המקורות מסכימים על השורה התחתונה: האם הרוח נקייה, סבירה או מפורקת, והאם הגלים פלאט, קטנים, טובים או פריים, לפי הספים שלך. היא יורדת כשהם חלוקים, וככל שהיום רחוק יותר. מעל 80% זה אמין, מתחת ל־60% כדאי לבדוק שוב. בהגדרות אפשר לבחור מודל אחד במקום ממוצע.</p>
+      <p>גובה גלים ופריוד: ממוצע של GoSurf (נספר כפול) ושני מודלי גלים פתוחים, ECMWF האירופאי ו־NOAA האמריקאי (הבסיס שעליו גם Surfline בנוי). המודלים מכוילים קודם לסולם של GoSurf. כיוון סוואל, גאות ושפל וטמפ׳ מים מ־GoSurf. רוח מ־Windguru (ספוט אסא ברו, בית ינאי) בקשרים: המספר הראשי הוא WG, ולידו הטווח של כל 7 המודלים: WG, GFS, IFS, ICON ברזולוציה של 1 ק״מ, ICON-EU, ARPEGE ו־UKMO. כולם משתתפים באחוז האמינות. כל מודל עובר קודם תיקון לפי הסטייה הקבועה שלו מול התחנה בנמל חדרה, וכשיש מספיק מדידות גם מקבל משקל לפי כמה הוא קולע. <b>אמינות</b> (באחוזים) בודקת אם המקורות מסכימים על השורה התחתונה: האם הרוח נקייה, סבירה או מפורקת, והאם הגלים פלאט, קטנים, טובים או פריים, לפי הספים שלך. היא יורדת כשהם חלוקים, וככל שהיום רחוק יותר. מעל 80% זה אמין, מתחת ל־60% כדאי לבדוק שוב. בהגדרות אפשר לבחור מודל אחד במקום ממוצע.</p>
       <p id="verify"></p>
       <p>הציון מחושב לפי ההגדרות שלך (כפתור ההגדרות למעלה): הגובה והפריוד שאתה אוהב, וכמה רוח אתה מוכן לקבל.</p>
       <p>רוח מזרחית (מהחוף לים) מחליקה את הגל. רוח מערבית (מהים) מבלגנת אותו. פריוד מעל 7 שניות טוב לבית ינאי, 8 ומעלה זה סוואל איכותי.</p>
@@ -232,7 +232,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
 <div class="ob" id="ob" role="dialog" aria-modal="true" aria-label="הגדרות"><div class="wrap" id="obIn"></div></div>
 
 <script type="module">
-import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, confWhy, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js?v=20261202b'; // bump the version when surf.js changes, so phones don't keep an old copy
+import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, confWhy, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js?v=20261203a'; // bump the version when surf.js changes, so phones don't keep an old copy
 
 const WAVE_NAMES = { gosurf: 'GoSurf', ecmwf: 'ECMWF', gfs: 'NOAA' };
 const COLORS = ['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
@@ -300,11 +300,11 @@ function render() {
       <div class="nums">
         <div class="num"><div class="k">${icon('wave')}גלים</div><div class="v">${bn}<small>${bu}</small></div>
           <div class="s">${height(pick.waveCm[0], pick.waveCm[1], P.unit)} · ${pick.period} שנ׳ · ${esc(pick.swellDir)}</div></div>
-        <div class="num"><div class="k">${icon('wind')}רוח</div>${pick.windKn != null ? `<div class="v">${pick.windKn}<small>קשר</small></div>
+        <div class="num"><div class="k">${icon('wind')}רוח</div>${pick.windKn != null ? `<div class="v">${pick.windKn}<small>קשר${pick.windRange && pick.windRange[1] - pick.windRange[0] >= 3 ? ` \u2066(${pick.windRange[0]}–${pick.windRange[1]})\u2069` : ''}</small></div>
           <div class="s"><span class="dir q-${pick.windQuality}">${arrow(pick.windDeg)}${dirName(pick.windDeg)}</span>משבים ${pick.gustKn}</div>` : '<div class="v">–</div><div class="s">אין נתון</div>'}</div>
       </div>
       ${pick.waveModels ? `<div class="models"><span class="lbl">גלים</span>${Object.entries(pick.waveModels).map(([k, m]) => `<span>${WAVE_NAMES[k]} <b>${(m.cm / (P.unit === 'm' ? 100 : 30.48)).toFixed(1)}</b></span>`).join('')}</div>` : ''}
-      ${pick.models ? `<div class="models"${pick.waveModels ? ' style="margin-top:6px"' : ''}><span class="lbl">${P.windModel === 'blend' ? 'רוח' : 'רוח · ' + MODEL_NAMES[P.windModel]}</span>${Object.entries(pick.models).map(([k, m]) => `<span class="${k === P.windModel ? 'on' : ''}">${MODEL_NAMES[k] || k} <b>${m.kn}</b></span>`).join('')}</div>` : ''}
+      ${pick.models ? `<div class="models"${pick.waveModels ? ' style="margin-top:6px"' : ''}><span class="lbl">${P.windModel === 'blend' ? (pick.windSrc === 'wg' ? 'רוח · WG ראשי' : 'רוח · ממוצע משוקלל') : 'רוח · ' + MODEL_NAMES[P.windModel]}</span>${Object.entries(pick.models).map(([k, m]) => `<span class="${k === P.windModel || (P.windModel === 'blend' && pick.windSrc === k) ? 'on' : ''}">${MODEL_NAMES[k] || k} <b>${m.kn}</b></span>`).join('')}</div>` : ''}
       <p class="cwhy">אמינות ${pct(pick.conf)}: ${esc(confWhy(pick, pick.confParts, P))}</p>
       <p class="why">${esc(reason(pick, P))}</p>
     </div>
@@ -334,7 +334,7 @@ function render() {
   $('hours').innerHTML = rows.map(s => `<button class="hr${s.h === pick.h ? ' sel' : ''}${isPast(d, s, now) ? ' past' : ''}" data-h="${s.h}">
       <span class="t">${hh(s.h)}</span><span class="c" style="background:${COLORS[s.score]}"></span>
       <span class="w">${height(s.waveCm[0], s.waveCm[1], P.unit)}<small>${s.period} שנ׳ · ${esc(s.swellDir)}</small></span>
-      ${s.windKn != null ? `<span class="wd k-${s.windQuality}"><span>${arrow(s.windDeg)}${s.windKn} קשר</span><small>${dirName(s.windDeg)} · ${pct(s.conf)}</small></span>` : '<span class="wd" style="color:var(--muted)">–</span>'}
+      ${s.windKn != null ? `<span class="wd k-${s.windQuality}"><span>${arrow(s.windDeg)}${s.windKn} קשר${s.windRange && s.windRange[1] - s.windRange[0] >= 5 ? ` <small style="display:inline">\u2066(${s.windRange[0]}–${s.windRange[1]})\u2069</small>` : ''}</span><small>${dirName(s.windDeg)} · ${pct(s.conf)}</small></span>` : '<span class="wd" style="color:var(--muted)">–</span>'}
     </button>`).join('') + `<button class="more" id="night">${showNight ? 'הסתר שעות חושך' : 'הצג גם שעות חושך'}</button>`;
 
   $('week').innerHTML = DAYS_.map(x => {
@@ -394,8 +394,8 @@ function drawOb() {
   if (step === 1) body = `<h2>מה טוב בשבילך</h2><p class="p">ככה נדע איזה יום לסמן כטוב. אפשר לשנות בכל רגע.</p>
     <div class="seg" role="group" aria-label="יחידות גובה"><button data-un="ft" aria-pressed="${draft.unit === 'ft'}">פיט</button><button data-un="m" aria-pressed="${draft.unit === 'm'}">מטר / ס״מ</button></div>` +
     TUNE.map(([g, items]) => `<div class="group">${g}</div>` + items.map(([k, l, kind, mn, mx, st, hint]) => `<div class="field"><label for="r-${k}">${l} <output id="o-${k}">${fmt(kind, draft[k])}</output></label>${hint ? `<small>${hint}</small>` : ''}<input type="range" id="r-${k}" data-k="${k}" data-kind="${kind}" min="${mn}" max="${mx}" step="${st}" value="${draft[k]}"></div>`).join('')).join('') +
-    `<div class="group">מקור הרוח</div><div class="seg" role="group" aria-label="מקור הרוח">${[['blend','ממוצע מודלים'],['wg','WG'],['gfs','GFS']].map(([k, l]) => `<button data-wm="${k}" aria-pressed="${(draft.windModel || 'blend') === k}">${l}</button>`).join('')}</div>
-    <p class="note" style="margin:-6px 2px 12px">ממוצע: WG נספר כפול, ועוד GFS, IFS ו־ICON. ככה מודל אחד לא קובע לבד.</p>` +
+    `<div class="group">מקור הרוח</div><div class="seg" role="group" aria-label="מקור הרוח">${[['blend','אוטומטי'],['wg','WG'],['gfs','GFS']].map(([k, l]) => `<button data-wm="${k}" aria-pressed="${(draft.windModel || 'blend') === k}">${l}</button>`).join('')}</div>
+    <p class="note" style="margin:-6px 2px 12px">אוטומטי: WG כמספר הראשי, עם הטווח של כל המודלים לידו. כשהתחנה בחדרה תצבור מספיק מדידות, יוצג ממוצע משוקלל לפי מי שקולע.</p>` +
     `<button class="ghost" id="reset">חזרה לברירת המחדל</button>`;
   if (step === 2) body = `<h2>העיצוב שלך</h2><p class="p">צבע ומצב תצוגה.</p>
     <div class="sw">${Object.entries(ACCENTS).map(([k, c]) => `<button data-ac="${k}" aria-pressed="${draft.accent === k}" style="background:${c}" aria-label="צבע ${k}"></button>`).join('')}</div>
