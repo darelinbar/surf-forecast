@@ -104,8 +104,23 @@ main.wrap{padding-top:16px;display:flex;flex-direction:column;gap:14px}
 .ch h2{margin:0;font-size:16px;font-weight:900;flex:1}
 .ch .meta{font-size:12px;color:var(--muted);font-weight:700}
 .body{padding:12px 14px}
-.sum p{margin:0 0 6px}
-.sum p:last-child{margin:0;font-weight:700}
+.sum p{margin:0 0 8px;line-height:1.55}
+.sum p:last-child{margin:0}
+.card.center .ch{justify-content:center;position:relative}
+.card.center .ch h2{flex:none}
+.card.center .ch .meta{position:absolute;inset-inline-end:14px}
+.card.center .body{text-align:center}
+.card.center .tides{justify-content:center}
+.suit{margin-top:8px;background:var(--soft);border-radius:14px;padding:8px 10px}
+.suit .k{font-size:11px;font-weight:700;color:var(--muted)}
+.suit .v{font-size:16px;font-weight:900}
+.suit small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.srcs{margin-top:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
+.srcs summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:rgba(255,255,255,.75);background:rgba(255,255,255,.08);border-radius:999px;padding:4px 12px}
+.srcs summary::-webkit-details-marker{display:none}
+.srcs[open] summary{background:rgba(255,255,255,.16);color:#fff}
+.srcs .note{font-size:11px;color:rgba(255,255,255,.55);margin:8px 0 0}
+.wr{font-size:12px;color:rgba(255,255,255,.6)}
 .warn{background:#fff4d6;color:#5a4300;border-radius:14px;padding:8px 12px;font-size:13px}
 
 /* Sea & sun */
@@ -209,12 +224,12 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
   <section class="hero" id="hero"><div class="in">טוען…</div></section>
   <div id="warn"></div>
 
-  <section class="card">
+  <section class="card center">
     <div class="ch"><span class="ic"><svg class="i"><use href="#i-text"/></svg></span><h2 id="sumTitle">מה הים צופן</h2></div>
     <div class="body sum" id="sum"></div>
   </section>
 
-  <section class="card">
+  <section class="card center">
     <div class="ch"><span class="ic"><svg class="i"><use href="#i-sun"/></svg></span><h2>ים ושמש</h2><a class="meta" href="https://www.surfline.com/surf-report/beit-yanai/584204204e65fad6a7709aa8" target="_blank" rel="noopener">מצלמה ב-Surfline</a></div>
     <div class="body" id="sea"></div>
   </section>
@@ -244,7 +259,7 @@ code{direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.2);border-r
 <div class="ob" id="ob" role="dialog" aria-modal="true" aria-label="הגדרות"><div class="wrap" id="obIn"></div></div>
 
 <script type="module">
-import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, confWhy, confSplit, confWhyPart, dirName, scoreDays, height, bigHeight, reason, wetsuit, daySummary, windowText, toUnit } from './surf.js?v=20261203d'; // bump the version when surf.js changes, so phones don't keep an old copy
+import { DEFAULT_PREFS, prefsFor, LABELS, MODEL_NAMES, confLabel, confWhy, confSplit, confWhyPart, dirName, scoreDays, height, bigHeight, reason, wetsuit, wetsuitFor, daySummary, windowText, toUnit } from './surf.js?v=20261203e'; // bump the version when surf.js changes, so phones don't keep an old copy
 
 const WAVE_NAMES = { gosurf: 'GoSurf', ecmwf: 'ECMWF', gfs: 'NOAA' };
 const COLORS = ['var(--s0)','var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
@@ -316,21 +331,25 @@ function render() {
           <div class="ptop"><span class="k">${icon('wave')}גלים</span>${confChip(cs.waves)}</div>
           <div class="v">${bn}<small>${bu}</small></div>
           <div class="s">${height(pick.waveCm[0], pick.waveCm[1], P.unit)} · ${pick.period} שנ׳ · ${esc(pick.swellDir)}</div>
-          ${pick.waveModels ? `<div class="models">${Object.entries(pick.waveModels).map(([k, m]) => `<span>${WAVE_NAMES[k]} <b>${(m.cm / (P.unit === 'm' ? 100 : 30.48)).toFixed(1)}</b></span>`).join('')}</div>` : ''}
           <p class="pwhy">${esc(confWhyPart(pick, 'waves', P))}</p>
         </div>
         <div class="pane">
           <div class="ptop"><span class="k">${icon('wind')}רוח</span>${pick.windKn != null ? confChip(cs.wind) : ''}</div>
-          ${pick.windKn != null ? `<div class="v">${pick.windKn}<small>קשר${pick.windRange && pick.windRange[1] - pick.windRange[0] >= 3 ? ` \u2066(${pick.windRange[0]}–${pick.windRange[1]})\u2069` : ''}</small></div>
+          ${pick.windKn != null ? `<div class="v">${pick.windKn}<small>קשר</small></div>
           <div class="s"><span class="dir q-${pick.windQuality}">${arrow(pick.windDeg)}${dirName(pick.windDeg)}</span>משבים ${pick.gustKn}</div>
-          ${pick.models ? `<div class="models">${Object.entries(pick.models).map(([k, m]) => `<span class="${k === P.windModel || (P.windModel === 'blend' && pick.windSrc === k) ? 'on' : ''}">${MODEL_NAMES[k] || k} <b>${m.kn}</b></span>`).join('')}</div>` : ''}
+          ${pick.windRange && pick.windRange[1] - pick.windRange[0] >= 3 ? `<div class="wr">המודלים: \u2066${pick.windRange[0]}–${pick.windRange[1]}\u2069 קשר</div>` : ''}
           <p class="pwhy">${esc((P.windModel === 'blend' ? (pick.windSrc === 'wg' ? 'WG ראשי. ' : 'ממוצע משוקלל. ') : MODEL_NAMES[P.windModel] + '. ') + confWhyPart(pick, 'wind', P))}</p>` : '<div class="v">–</div><div class="s">אין נתון</div>'}
         </div>
       </div>
+      ${pick.models || pick.waveModels ? `<details class="srcs"><summary>מקורות</summary>
+        ${pick.waveModels ? `<div class="models"><span class="lbl">גלים (${P.unit === 'm' ? 'מ׳' : 'פיט'})</span>${Object.entries(pick.waveModels).map(([k, m]) => `<span>${WAVE_NAMES[k]} <b>${(m.cm / (P.unit === 'm' ? 100 : 30.48)).toFixed(1)}</b></span>`).join('')}</div>` : ''}
+        ${pick.models ? `<div class="models"><span class="lbl">רוח (קשר)</span>${Object.entries(pick.models).map(([k, m]) => `<span class="${k === P.windModel || (P.windModel === 'blend' && pick.windSrc === k) ? 'on' : ''}">${MODEL_NAMES[k] || k} <b>${m.kn}</b></span>`).join('')}</div>` : ''}
+        <p class="note">ברוח: המהירות הממוצעת שכל מודל צופה, בלי משבים. המודגש הוא המספר שמוצג למעלה. "המודלים: 9–19" הוא הנמוך והגבוה מביניהם.</p>
+      </details>` : ''}
       <p class="why">${esc(reason(pick, P))}</p>
     </div>
     <div class="hfoot">
-      <div class="row"><span>${d.windowKind === 'peak' ? (d.score >= 3 ? 'החלון הטוב' : 'הכי קרוב להגדרות שלך') : 'היום'}</span><b>${d.windowKind !== 'none' ? windowText(d) : d.score === 0 ? 'פלאט' : 'אין חלון טוב'}</b></div>
+      <div class="row"><span>${d.windowKind === 'peak' ? 'חלון הזמן הטוב ביותר עבורך' : 'היום'}</span><b>${d.windowKind !== 'none' ? windowText(d) : d.score === 0 ? 'פלאט' : 'אין חלון טוב'}</b></div>
       <div class="track">${seg}</div>
       <div class="sunrow"><span>זריחה ${d.sunrise}</span><span>שקיעה ${d.sunset}</span></div>
     </div>`;
@@ -346,16 +365,17 @@ function render() {
   const low = d.tides.find(t => t.type === 'low');
   $('sea').innerHTML = `<div class="facts">
       <div class="fact"><div class="k">מים</div><div class="v">${RAW.waterC ?? '–'}°</div></div>
-      <div class="fact"><div class="k">חליפה</div><div class="v">${esc(wetsuit(RAW.waterC))}</div></div>
+      <div class="fact"><div class="k">אוויר</div><div class="v">${pick.airC ?? '–'}°</div></div>
       <div class="fact"><div class="k">אור</div><div class="v" style="font-size:14px">${d.sunrise}<small> עד </small>${d.sunset}</div></div>
     </div>
+    ${(() => { const ws = wetsuitFor(RAW.waterC, pick.windKn, pick.airC); return ws.text ? `<div class="suit"><div class="k">חליפה</div><div class="v">${esc(ws.text)}</div>${ws.why ? `<small>${esc(ws.why)}</small>` : ''}</div>` : ''; })()}
     ${d.tides.length ? `<div class="tides">${d.tides.map(t => `<span class="tide ${t.type}">${icon(t.type === 'high' ? 'up' : 'down')}${t.type === 'high' ? 'גאות' : 'שפל'} ${t.time}</span>`).join('')}</div>` : ''}`;
 
   const rows = d.slots.filter(s => s.daylight || showNight);
   $('hours').innerHTML = rows.map(s => `<button class="hr${s.h === pick.h ? ' sel' : ''}${isPast(d, s, now) ? ' past' : ''}" data-h="${s.h}">
       <span class="t">${hh(s.h)}</span><span class="c" style="background:${COLORS[s.score]}"></span>
       <span class="w">${height(s.waveCm[0], s.waveCm[1], P.unit)}<small>${s.period} שנ׳ · ${esc(s.swellDir)}</small></span>
-      ${s.windKn != null ? `<span class="wd k-${s.windQuality}"><span>${arrow(s.windDeg)}${s.windKn} קשר${s.windRange && s.windRange[1] - s.windRange[0] >= 5 ? ` <small style="display:inline">\u2066(${s.windRange[0]}–${s.windRange[1]})\u2069</small>` : ''}</span><small>${dirName(s.windDeg)} · ${pct(s.conf)}</small></span>` : '<span class="wd" style="color:var(--muted)">–</span>'}
+      ${s.windKn != null ? `<span class="wd k-${s.windQuality}"><span>${arrow(s.windDeg)}${s.windKn} קשר</span><small>${dirName(s.windDeg)} · ${pct(s.conf)}</small></span>` : '<span class="wd" style="color:var(--muted)">–</span>'}
     </button>`).join('') + `<button class="more" id="night">${showNight ? 'הסתר שעות חושך' : 'הצג גם שעות חושך'}</button>`;
 
   $('week').innerHTML = DAYS_.map(x => {

@@ -275,14 +275,18 @@ export function windText(kn, deg, P = DEFAULT_PREFS) {
   if (side === 'onshore') return q === 'ok' ? 'רוח ים חלשה, קצת מרקם' : q === 'choppy' ? 'הים צ׳ופי' : 'הים מפורק';
   return q === 'ok' ? 'כמעט לא מפריעה' : q === 'choppy' ? 'זרם ומרקם' : 'זרם חזק וים מפורק';
 }
-export function wetsuit(c) {
-  if (c == null) return '';
-  if (c >= 25) return 'לייקרה';
-  if (c >= 22) return 'טופ 2 מ״מ';
-  if (c >= 19) return '3/2';
-  if (c >= 16) return '4/3';
-  return '5/4';
+// Wetsuit: the water temperature sets the base, then wind and cold air make it feel colder (darel, 2026-12-03:
+// on a day with a strong cold wind, 22-23° water still calls for a 2 mm fullsuit or a 3/2).
+// Each knot above 8 takes off a quarter degree; air more than 3° colder than the water takes off another 0.3° a degree.
+export function wetsuitFor(waterC, windKn, airC) {
+  if (waterC == null) return { text: '', why: '' };
+  const chill = Math.max(0, ((windKn ?? 0) - 8) * 0.25), cold = airC != null ? Math.max(0, (waterC - airC - 3) * 0.3) : 0;
+  const e = waterC - chill - cold;
+  const text = e >= 25 ? 'לייקרה' : e >= 23 ? 'טופ 2 מ״מ' : e >= 21 ? 'שורטי 2 מ״מ' : e >= 19 ? 'ארוכה 2 מ״מ או 3/2' : e >= 16 ? '4/3' : '5/4';
+  const why = chill + cold >= 1 ? (chill >= cold ? `בגלל רוח של ${windKn} קשר` : `בגלל אוויר קר (${airC}°)`) : '';
+  return { text, why };
 }
+export const wetsuit = (c) => wetsuitFor(c).text;
 
 const hh = (h) => `${String(h).padStart(2, '0')}:00`;
 const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
@@ -297,31 +301,30 @@ export const windowText = (day) => {
   return rng(hm(start), hm(end));
 };
 
-// Two or three short sentences: the sea, what the wind does to it, when to go.
+// A few full sentences about the window the hero card shows (or the whole day): the waves, what the wind does to
+// them, the tide, and a word when the sources disagree. The time of the window itself is on the hero card.
 export function daySummary(day, P) {
   const light = day.slots.filter((s) => s.daylight);
   if (!light.length) return [];
-  if (day.score === 0) return ['ים שטוח. יום למנוחה או לשחייה.'];
+  if (day.score === 0 || day.windowKind === 'none') return ['הים שטוח היום, אין גלים לגלישה. יום למנוחה או לשחייה.'];
   const focus = light.filter((s) => day.bestHours.includes(s.h));
   const b = focus[0];
   const out = [];
   const pAvg = focus.reduce((a, s) => a + s.period, 0) / focus.length;
   const feel = pAvg < 6 ? 'גלי רוח צפופים ורכים' : pAvg < 7 ? 'גלים רכים עם פיקים פה ושם' : pAvg < 8 ? 'גלים עם כוח שנשברים יפה' : 'סטים מסודרים עם הרבה כוח';
-  out.push(`${height(Math.min(...focus.map((s) => s.waveCm[0])), Math.max(...focus.map((s) => s.waveCm[1])), P.unit)} מכיוון ${b.swellDir}, ${feel}.`);
+  const when = day.windowKind === 'allday' ? 'לאורך כל היום' : 'בחלון הטוב ביותר עבורך';
+  out.push(`${when} צפויים גלים בגובה ${height(Math.min(...focus.map((s) => s.waveCm[0])), Math.max(...focus.map((s) => s.waveCm[1])), P.unit)} מכיוון ${b.swellDir}, עם פריוד של \u2066${Math.round(pAvg * 10) / 10}\u2069 שניות: ${feel}.`);
 
   if (b.windKn != null) {
     const later = light.find((s) => s.h > focus[focus.length - 1].h && (s.windQuality === 'choppy' || s.windQuality === 'blown'));
-    let w = `רוח ${dirName(b.windDeg)} ${b.windKn} קשר: ${windText(b.windKn, b.windDeg, P)}`;
-    if (later) w += `, ומ־${hh(later.h)} הרוח מתחזקת`;
+    let w = `הרוח ${dirName(b.windDeg)}, ${b.windKn} קשר: ${windText(b.windKn, b.windDeg, P)}`;
+    if (later && day.windowKind !== 'allday') w += `. מ־${hh(later.h)} היא מתחזקת`;
     out.push(w + '.');
-    if (day.conf != null && day.conf < 60) { const lo = focus.filter((s) => s.confParts).sort((x, y) => x.conf - y.conf)[0]; out.push(`אמינות נמוכה (\u2066${day.conf}%\u2069). ${lo ? confWhy(lo, lo.confParts, P) + '. ' : ''}כדאי לבדוק שוב קרוב יותר.`); }
   }
-
   const sr = mins(day.sunrise) - 60, ss = mins(day.sunset);
   const low = (day.tides || []).find((t) => t.type === 'low' && mins(t.time) >= sr && mins(t.time) <= ss);
-  let go = day.windowKind === 'allday' ? 'התנאים דומים כל היום' : day.windowKind === 'peak' ? (day.score >= 3 ? `הכי טוב ${windowText(day)}` : `הכי קרוב למה שאתה אוהב: ${windowText(day)}`) : 'ים שטוח, אין חלון';
-  if (low && day.windowKind !== 'none') go += `, ובשפל (${low.time}) הגל מהיר יותר`;
-  out.push(go + '.');
+  if (low) out.push(`שפל ב־${low.time}: סביבו הגל שובר מהר יותר.`);
+  if (day.conf != null && day.conf < 60) { const lo = focus.filter((s) => s.confParts).sort((x, y) => x.conf - y.conf)[0]; out.push(`אמינות נמוכה (\u2066${day.conf}%\u2069). ${lo ? confWhy(lo, lo.confParts, P) + '. ' : ''}כדאי לבדוק שוב קרוב יותר.`); }
   return out;
 }
 
