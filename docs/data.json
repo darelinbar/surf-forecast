@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T20:31:12.823Z",
+ "generatedAt": "2026-12-05T21:01:03.275Z",
  "today": "2026-12-05",
  "waterC": 22.2,
  "sources": {
@@ -509,7 +509,7 @@
      "swellDir": "מערבי",
      "gosurfWindKmh": 7,
      "gosurfWindDir": "מערבית",
-     "windKn": 9,
+     "windKn": 8,
      "gustKn": 12,
      "windDeg": 182,
      "windDir": "דרומית",
@@ -2709,7 +2709,7 @@
      "gosurfWindDir": "צפון מערבית",
      "windKn": 15,
      "gustKn": 21,
-     "windDeg": 320,
+     "windDeg": 319,
      "windDir": "צפון־מערבית",
      "windSrc": "blend",
      "windSpread": 8,
@@ -3461,7 +3461,7 @@
      "gosurfWindDir": "צפונית",
      "windKn": 7,
      "gustKn": 12,
-     "windDeg": 216,
+     "windDeg": 215,
      "windDir": "דרום־מערבית",
      "windSrc": "blend",
      "windSpread": 10,
@@ -4332,7 +4332,7 @@
      "gosurfWindDir": "דרום מזרחית",
      "windKn": 8,
      "gustKn": 12,
-     "windDeg": 163,
+     "windDeg": 164,
      "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 6,
@@ -4746,7 +4746,7 @@
      "gosurfWindDir": "צפונית",
      "windKn": 5,
      "gustKn": 8,
-     "windDeg": 21,
+     "windDeg": 22,
      "windDir": "צפונית",
      "windSrc": "blend",
      "windSpread": 5,
@@ -5082,7 +5082,7 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 70,
+  "obs": 71,
   "skill": {
    "morning": {
     "n": 24,
@@ -5139,7 +5139,7 @@
     }
    },
    "day": {
-    "n": 45,
+    "n": 46,
     "models": {
      "wg": {
       "n": 37,
@@ -5163,24 +5163,24 @@
       "dirMae": 53
      },
      "iconEu": {
-      "n": 40,
+      "n": 41,
       "bias": 1.3,
-      "rawMae": 3.2,
+      "rawMae": 3.1,
       "mae": 3.1,
-      "dirMae": 61
+      "dirMae": 62
      },
      "arpege": {
-      "n": 40,
-      "bias": -2.8,
+      "n": 41,
+      "bias": -2.9,
       "rawMae": 3.3,
       "mae": 2.6,
       "dirMae": 38
      },
      "ukmo": {
-      "n": 40,
+      "n": 41,
       "bias": -2.3,
       "rawMae": 3.1,
-      "mae": 2.2,
+      "mae": 2.1,
       "dirMae": 46
      }
     }
@@ -5189,13 +5189,13 @@
   "weights": {
    "morning": null,
    "day": {
-    "wg": 1.3,
+    "wg": 1.29,
     "gfs": 0.66,
-    "ifs": 1.61,
+    "ifs": 1.59,
     "icon": 0.5,
-    "iconEu": 1.09,
-    "arpege": 1.3,
-    "ukmo": 1.54
+    "iconEu": 1.08,
+    "arpege": 1.29,
+    "ukmo": 1.59
    }
   },
   "bias": {
@@ -5212,7 +5212,7 @@
     "gfs": 1.7,
     "ifs": -2.7,
     "iconEu": 1.3,
-    "arpege": -2.8,
+    "arpege": -2.9,
     "ukmo": -2.3
    }
   }
