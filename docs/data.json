@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T10:01:08.367Z",
+ "generatedAt": "2026-12-12T10:30:59.782Z",
  "today": "2026-12-12",
  "waterC": 20.7,
  "sources": {
@@ -582,7 +582,7 @@
      "gosurfWindDir": "מערבית",
      "windKn": 6,
      "gustKn": 8,
-     "windDeg": 227,
+     "windDeg": 225,
      "windDir": "דרום־מערבית",
      "windSrc": "blend",
      "windSpread": 6,
@@ -1766,8 +1766,8 @@
      "gosurfWindKmh": 14,
      "gosurfWindDir": "דרום מזרחית",
      "windKn": 10,
-     "gustKn": 17,
-     "windDeg": 167,
+     "gustKn": 18,
+     "windDeg": 166,
      "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 13,
@@ -1775,10 +1775,10 @@
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 10,
-       "gust": 15,
-       "deg": 172,
-       "rawKn": 8
+       "kn": 11,
+       "gust": 16,
+       "deg": 167,
+       "rawKn": 9
       },
       "gfs": {
        "kn": 7,
@@ -1872,7 +1872,7 @@
      "models": {
       "wg": {
        "kn": 11,
-       "gust": 17,
+       "gust": 16,
        "deg": 182,
        "rawKn": 9
       },
@@ -1959,7 +1959,7 @@
      "gosurfWindDir": "דרום מערבית",
      "windKn": 13,
      "gustKn": 19,
-     "windDeg": 209,
+     "windDeg": 210,
      "windDir": "דרום־מערבית",
      "windSrc": "blend",
      "windSpread": 6,
@@ -1967,10 +1967,10 @@
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 12,
+       "kn": 13,
        "gust": 18,
-       "deg": 212,
-       "rawKn": 10
+       "deg": 222,
+       "rawKn": 11
       },
       "gfs": {
        "kn": 9,
@@ -2054,7 +2054,7 @@
      "gosurfWindDir": "דרום מערבית",
      "windKn": 12,
      "gustKn": 19,
-     "windDeg": 233,
+     "windDeg": 234,
      "windDir": "דרום־מערבית",
      "windSrc": "blend",
      "windSpread": 5,
@@ -2062,10 +2062,10 @@
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 12,
-       "gust": 18,
-       "deg": 236,
-       "rawKn": 10
+       "kn": 13,
+       "gust": 17,
+       "deg": 240,
+       "rawKn": 11
       },
       "gfs": {
        "kn": 10,
@@ -2158,8 +2158,8 @@
      "models": {
       "wg": {
        "kn": 10,
-       "gust": 14,
-       "deg": 218,
+       "gust": 13,
+       "deg": 217,
        "rawKn": 8
       },
       "gfs": {
@@ -4334,7 +4334,7 @@
      "gosurfWindDir": "דרום מזרחית",
      "windKn": 11,
      "gustKn": 16,
-     "windDeg": 180,
+     "windDeg": 181,
      "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 15,
@@ -5172,7 +5172,7 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 321,
+  "obs": 322,
   "skill": {
    "morning": {
     "n": 157,
@@ -5229,55 +5229,55 @@
     }
    },
    "day": {
-    "n": 162,
+    "n": 163,
     "models": {
      "wg": {
-      "n": 127,
+      "n": 128,
       "bias": -2,
       "rawMae": 3.3,
       "mae": 2.8,
       "dirMae": 49
      },
      "gfs": {
-      "n": 127,
-      "bias": 0.3,
+      "n": 128,
+      "bias": 0.2,
       "rawMae": 3.9,
       "mae": 4,
-      "dirMae": 63
+      "dirMae": 62
      },
      "ifs": {
-      "n": 127,
+      "n": 128,
       "bias": -2.6,
       "rawMae": 3,
       "mae": 2.3,
       "dirMae": 39
      },
      "iconEu": {
-      "n": 156,
+      "n": 157,
       "bias": 0.8,
       "rawMae": 3,
       "mae": 2.9,
       "dirMae": 47
      },
      "arpege": {
-      "n": 156,
+      "n": 157,
       "bias": -1.4,
-      "rawMae": 2.9,
+      "rawMae": 2.8,
       "mae": 2.5,
       "dirMae": 32
      },
      "ukmo": {
-      "n": 156,
+      "n": 157,
       "bias": -2.4,
       "rawMae": 3.2,
       "mae": 2.4,
-      "dirMae": 40
+      "dirMae": 39
      },
      "icon": {
-      "n": 42,
+      "n": 43,
       "bias": -1.6,
       "rawMae": 2.3,
-      "mae": 2.3,
+      "mae": 2.2,
       "dirMae": 40
      }
     }
@@ -5295,12 +5295,12 @@
    },
    "day": {
     "wg": 1.18,
-    "gfs": 0.83,
-    "ifs": 1.44,
-    "icon": 1.44,
+    "gfs": 0.82,
+    "ifs": 1.43,
+    "icon": 1.5,
     "iconEu": 1.14,
-    "arpege": 1.33,
-    "ukmo": 1.38
+    "arpege": 1.32,
+    "ukmo": 1.37
    }
   },
   "bias": {
