@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T02:31:30.728Z",
+ "generatedAt": "2026-12-13T03:01:11.601Z",
  "today": "2026-12-13",
  "waterC": 20.6,
  "sources": {
@@ -44,7 +44,7 @@
      "gosurfWindDir": "דרום מערבית",
      "windKn": 8,
      "gustKn": 11,
-     "windDeg": 188,
+     "windDeg": 189,
      "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 4,
@@ -1006,7 +1006,7 @@
      "gosurfWindKmh": 25,
      "gosurfWindDir": "דרום מזרחית",
      "windKn": 12,
-     "gustKn": 19,
+     "gustKn": 18,
      "windDeg": 171,
      "windDir": "דרומית",
      "windSrc": "blend",
@@ -5136,59 +5136,59 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 346,
+  "obs": 347,
   "skill": {
    "morning": {
-    "n": 164,
+    "n": 165,
     "models": {
      "wg": {
-      "n": 119,
+      "n": 120,
       "bias": -1.8,
       "rawMae": 2.8,
       "mae": 2.5,
       "dirMae": 41
      },
      "gfs": {
-      "n": 119,
+      "n": 120,
       "bias": -1,
       "rawMae": 3.3,
       "mae": 3.2,
       "dirMae": 60
      },
      "ifs": {
-      "n": 119,
+      "n": 120,
       "bias": -1.2,
       "rawMae": 2.7,
       "mae": 2.7,
       "dirMae": 35
      },
      "iconEu": {
-      "n": 164,
+      "n": 165,
       "bias": 1.1,
-      "rawMae": 3.5,
-      "mae": 3.4,
+      "rawMae": 3.4,
+      "mae": 3.3,
       "dirMae": 55
      },
      "arpege": {
-      "n": 164,
+      "n": 165,
       "bias": -1,
-      "rawMae": 3,
+      "rawMae": 3.1,
       "mae": 3,
       "dirMae": 30
      },
      "ukmo": {
-      "n": 164,
+      "n": 165,
       "bias": -1.8,
       "rawMae": 2.9,
       "mae": 2.6,
       "dirMae": 37
      },
      "icon": {
-      "n": 55,
+      "n": 56,
       "bias": -0.8,
       "rawMae": 2.4,
       "mae": 2.2,
-      "dirMae": 31
+      "dirMae": 30
      }
     }
    },
@@ -5252,8 +5252,8 @@
     "wg": 1.37,
     "gfs": 1.07,
     "ifs": 1.27,
-    "icon": 1.56,
-    "iconEu": 1.01,
+    "icon": 1.55,
+    "iconEu": 1.04,
     "arpege": 1.14,
     "ukmo": 1.32
    },
