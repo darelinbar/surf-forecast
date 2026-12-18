@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T13:31:38.524Z",
+ "generatedAt": "2026-12-18T14:01:13.073Z",
  "today": "2026-12-18",
  "waterC": 20,
  "sources": {
@@ -5192,7 +5192,7 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 549,
+  "obs": 550,
   "skill": {
    "morning": {
     "n": 264,
@@ -5249,56 +5249,56 @@
     }
    },
    "day": {
-    "n": 282,
+    "n": 283,
     "models": {
      "wg": {
-      "n": 222,
+      "n": 223,
       "bias": -2,
       "rawMae": 3,
       "mae": 2.6,
       "dirMae": 42
      },
      "gfs": {
-      "n": 222,
+      "n": 223,
       "bias": -0.4,
       "rawMae": 3.5,
       "mae": 3.4,
       "dirMae": 53
      },
      "ifs": {
-      "n": 222,
+      "n": 223,
       "bias": -2,
-      "rawMae": 3,
+      "rawMae": 2.9,
       "mae": 2.6,
       "dirMae": 38
      },
      "iconEu": {
-      "n": 271,
+      "n": 272,
       "bias": 1.1,
       "rawMae": 3,
       "mae": 2.8,
       "dirMae": 47
      },
      "arpege": {
-      "n": 271,
+      "n": 272,
       "bias": -1.6,
       "rawMae": 2.9,
       "mae": 2.6,
       "dirMae": 33
      },
      "ukmo": {
-      "n": 271,
+      "n": 272,
       "bias": -2.1,
       "rawMae": 3.1,
       "mae": 2.7,
       "dirMae": 37
      },
      "icon": {
-      "n": 146,
-      "bias": -2.1,
+      "n": 147,
+      "bias": -2,
       "rawMae": 2.6,
       "mae": 2.3,
-      "dirMae": 32
+      "dirMae": 31
      }
     }
    }
@@ -5337,7 +5337,7 @@
     "iconEu": 1.1,
     "arpege": -1.6,
     "ukmo": -2.1,
-    "icon": -2.1
+    "icon": -2
    }
   }
  },
