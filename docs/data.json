@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-19T02:01:09.501Z",
+ "generatedAt": "2026-12-19T02:31:03.033Z",
  "today": "2026-12-19",
- "waterC": 20,
+ "waterC": 19.9,
  "sources": {
   "gosurf": true,
   "windguru": true,
@@ -33,14 +33,14 @@
      "h": 0,
      "airC": 11,
      "waveCm": [
-      51,
-      85
+      54,
+      77
      ],
      "seaState": "מעל ברך",
-     "swellCm": 84,
-     "period": 8,
+     "swellCm": 86,
+     "period": 7.6,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 13,
+     "gosurfWindKmh": 12,
      "gosurfWindDir": "מזרחית",
      "windKn": 7,
      "gustKn": 10,
@@ -96,24 +96,24 @@
      "label": "בינוני",
      "daylight": false,
      "gosurfWaveCm": [
-      60,
+      70,
       100
      ],
      "gosurfPeriod": 7.4,
-     "waveSpread": 0.41,
-     "periodSpread": 1.4,
+     "waveSpread": 0.72,
+     "periodSpread": 0.4,
      "waveModels": {
       "gosurf": {
-       "cm": 80,
+       "cm": 85,
        "period": 7.4
       },
       "ecmwf": {
-       "cm": 61,
-       "period": 8.8
+       "cm": 53,
+       "period": 7.8
       },
       "gfs": {
-       "cm": 52,
-       "period": 8.4
+       "cm": 38,
+       "period": 7.8
       }
      }
     },
@@ -121,15 +121,15 @@
      "h": 3,
      "airC": 11,
      "waveCm": [
-      50,
-      83
+      46,
+      76
      ],
      "seaState": "מעל ברך",
-     "swellCm": 78,
-     "period": 7.8,
+     "swellCm": 80,
+     "period": 7.4,
      "swellDir": "מערבי",
      "gosurfWindKmh": 11,
-     "gosurfWindDir": "צפון מזרחית",
+     "gosurfWindDir": "מזרחית",
      "windKn": 6,
      "gustKn": 9,
      "windDeg": 91,
@@ -199,20 +199,20 @@
       100
      ],
      "gosurfPeriod": 7.2,
-     "waveSpread": 0.47,
-     "periodSpread": 1.5,
+     "waveSpread": 0.72,
+     "periodSpread": 0.5,
      "waveModels": {
       "gosurf": {
        "cm": 80,
        "period": 7.2
       },
       "ecmwf": {
-       "cm": 55,
-       "period": 8.7
+       "cm": 47,
+       "period": 7.7
       },
       "gfs": {
-       "cm": 49,
-       "period": 8.2
+       "cm": 36,
+       "period": 7.6
       }
      }
     },
@@ -220,14 +220,14 @@
      "h": 6,
      "airC": 10,
      "waveCm": [
-      49,
-      74
+      45,
+      68
      ],
      "seaState": "ברך",
      "swellCm": 72,
-     "period": 7.6,
+     "period": 7.2,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 16,
+     "gosurfWindKmh": 14,
      "gosurfWindDir": "מזרחית",
      "windKn": 7,
      "gustKn": 10,
@@ -293,20 +293,20 @@
       90
      ],
      "gosurfPeriod": 7,
-     "waveSpread": 0.49,
-     "periodSpread": 1.4,
+     "waveSpread": 0.74,
+     "periodSpread": 0.5,
      "waveModels": {
       "gosurf": {
        "cm": 75,
        "period": 7
       },
       "ecmwf": {
-       "cm": 51,
-       "period": 8.4
+       "cm": 44,
+       "period": 7.5
       },
       "gfs": {
-       "cm": 45,
-       "period": 7.9
+       "cm": 33,
+       "period": 7.3
       }
      }
     },
@@ -314,12 +314,12 @@
      "h": 9,
      "airC": 12,
      "waveCm": [
-      42,
-      68
+      39,
+      62
      ],
      "seaState": "קרסול",
      "swellCm": 66,
-     "period": 7.4,
+     "period": 7,
      "swellDir": "מערבי",
      "gosurfWindKmh": 12,
      "gosurfWindDir": "מזרחית",
@@ -392,20 +392,20 @@
       80
      ],
      "gosurfPeriod": 6.8,
-     "waveSpread": 0.44,
-     "periodSpread": 1.4,
+     "waveSpread": 0.69,
+     "periodSpread": 0.5,
      "waveModels": {
       "gosurf": {
        "cm": 65,
        "period": 6.8
       },
       "ecmwf": {
-       "cm": 49,
-       "period": 8.2
+       "cm": 42,
+       "period": 7.3
       },
       "gfs": {
-       "cm": 41,
-       "period": 7.6
+       "cm": 30,
+       "period": 7
       }
      }
     },
@@ -413,14 +413,14 @@
      "h": 12,
      "airC": 16,
      "waveCm": [
-      35,
-      61
+      32,
+      56
      ],
      "seaState": "קרסול",
      "swellCm": 58,
-     "period": 7.1,
+     "period": 6.7,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 12,
+     "gosurfWindKmh": 11,
      "gosurfWindDir": "מזרחית",
      "windKn": 7,
      "gustKn": 11,
@@ -484,28 +484,28 @@
      },
      "windSide": "offshore",
      "windQuality": "clean",
-     "score": 3,
-     "label": "טוב",
+     "score": 2,
+     "label": "בינוני",
      "daylight": true,
      "gosurfWaveCm": [
       40,
       70
      ],
      "gosurfPeriod": 6.5,
-     "waveSpread": 0.35,
-     "periodSpread": 1.4,
+     "waveSpread": 0.61,
+     "periodSpread": 0.5,
      "waveModels": {
       "gosurf": {
        "cm": 55,
        "period": 6.5
       },
       "ecmwf": {
-       "cm": 44,
-       "period": 7.9
+       "cm": 38,
+       "period": 7
       },
       "gfs": {
-       "cm": 38,
-       "period": 7.3
+       "cm": 28,
+       "period": 6.7
       }
      }
     },
@@ -513,12 +513,12 @@
      "h": 15,
      "airC": 16,
      "waveCm": [
-      34,
-      51
+      31,
+      47
      ],
      "seaState": "ים גלי",
      "swellCm": 52,
-     "period": 6.8,
+     "period": 6.5,
      "swellDir": "מערבי",
      "gosurfWindKmh": 12,
      "gosurfWindDir": "מזרחית",
@@ -592,20 +592,20 @@
       60
      ],
      "gosurfPeriod": 6.3,
-     "waveSpread": 0.37,
-     "periodSpread": 1.3,
+     "waveSpread": 0.64,
+     "periodSpread": 0.4,
      "waveModels": {
       "gosurf": {
        "cm": 50,
        "period": 6.3
       },
       "ecmwf": {
-       "cm": 37,
-       "period": 7.6
+       "cm": 32,
+       "period": 6.7
       },
       "gfs": {
-       "cm": 34,
-       "period": 7
+       "cm": 25,
+       "period": 6.5
       }
      }
     },
@@ -613,12 +613,12 @@
      "h": 18,
      "airC": 12,
      "waveCm": [
-      28,
-      47
+      25,
+      42
      ],
      "seaState": "ים גלי",
      "swellCm": 50,
-     "period": 6.5,
+     "period": 6.2,
      "swellDir": "מערבי",
      "gosurfWindKmh": 15,
      "gosurfWindDir": "מזרחית",
@@ -692,20 +692,20 @@
       50
      ],
      "gosurfPeriod": 6,
-     "waveSpread": 0.16,
-     "periodSpread": 1.3,
+     "waveSpread": 0.44,
+     "periodSpread": 0.5,
      "waveModels": {
       "gosurf": {
        "cm": 40,
        "period": 6
       },
       "ecmwf": {
-       "cm": 35,
-       "period": 7.3
+       "cm": 30,
+       "period": 6.5
       },
       "gfs": {
-       "cm": 34,
-       "period": 6.7
+       "cm": 25,
+       "period": 6.2
       }
      }
     },
@@ -713,14 +713,14 @@
      "h": 21,
      "airC": 11,
      "waveCm": [
-      28,
-      46
+      25,
+      42
      ],
      "seaState": "ים גלי",
      "swellCm": 46,
-     "period": 6.3,
+     "period": 6,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 15,
+     "gosurfWindKmh": 14,
      "gosurfWindDir": "מזרחית",
      "windKn": 9,
      "gustKn": 13,
@@ -733,7 +733,7 @@
      "models": {
       "wg": {
        "kn": 9,
-       "gust": 13,
+       "gust": 12,
        "deg": 66,
        "rawKn": 7
       },
@@ -792,20 +792,20 @@
       50
      ],
      "gosurfPeriod": 5.9,
-     "waveSpread": 0.19,
-     "periodSpread": 1.1,
+     "waveSpread": 0.48,
+     "periodSpread": 0.3,
      "waveModels": {
       "gosurf": {
        "cm": 40,
        "period": 5.9
       },
       "ecmwf": {
-       "cm": 34,
-       "period": 7
+       "cm": 29,
+       "period": 6.2
       },
       "gfs": {
-       "cm": 33,
-       "period": 6.5
+       "cm": 24,
+       "period": 6
       }
      }
     }
@@ -814,8 +814,7 @@
    "label": "טוב",
    "bestHours": [
     6,
-    9,
-    12
+    9
    ],
    "tides": [
     {
@@ -852,14 +851,14 @@
      "h": 0,
      "airC": 11,
      "waveCm": [
-      30,
-      39
+      27,
+      35
      ],
      "seaState": "ים נוח",
      "swellCm": 42,
-     "period": 5.9,
+     "period": 5.6,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 17,
+     "gosurfWindKmh": 15,
      "gosurfWindDir": "מזרחית",
      "windKn": 9,
      "gustKn": 14,
@@ -908,20 +907,20 @@
       40
      ],
      "gosurfPeriod": 5.7,
-     "waveSpread": 0.06,
-     "periodSpread": 0.7,
+     "waveSpread": 0.35,
+     "periodSpread": 0.8,
      "waveModels": {
       "gosurf": {
        "cm": 35,
        "period": 5.7
       },
       "ecmwf": {
-       "cm": 35,
-       "period": 5.7
+       "cm": 30,
+       "period": 5.1
       },
       "gfs": {
-       "cm": 33,
-       "period": 6.4
+       "cm": 24,
+       "period": 5.9
       }
      }
     },
@@ -929,14 +928,14 @@
      "h": 3,
      "airC": 10,
      "waveCm": [
-      21,
-      43
+      19,
+      38
      ],
      "seaState": "ים נוח",
      "swellCm": 38,
-     "period": 5.4,
+     "period": 5.1,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 14,
+     "gosurfWindKmh": 13,
      "gosurfWindDir": "מזרחית",
      "windKn": 9,
      "gustKn": 13,
@@ -994,43 +993,43 @@
      ],
      "windSide": "offshore",
      "windQuality": "clean",
-     "score": 2,
-     "label": "בינוני",
+     "score": 0,
+     "label": "פלאט",
      "daylight": false,
      "gosurfWaveCm": [
       20,
       40
      ],
      "gosurfPeriod": 5.6,
-     "waveSpread": 0.25,
-     "periodSpread": 2.2,
+     "waveSpread": 0.37,
+     "periodSpread": 2.3,
      "waveModels": {
       "gosurf": {
        "cm": 30,
        "period": 5.6
       },
       "ecmwf": {
-       "cm": 38,
-       "period": 4
+       "cm": 33,
+       "period": 3.5
       },
       "gfs": {
-       "cm": 30,
-       "period": 6.2
+       "cm": 22,
+       "period": 5.8
       }
      }
     },
     {
      "h": 6,
-     "airC": 10,
+     "airC": 9,
      "waveCm": [
-      24,
-      35
+      21,
+      32
      ],
      "seaState": "ים נוח",
      "swellCm": 34,
-     "period": 5.3,
+     "period": 5.1,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 13,
+     "gosurfWindKmh": 15,
      "gosurfWindDir": "מזרחית",
      "windKn": 10,
      "gustKn": 13,
@@ -1101,20 +1100,20 @@
       30
      ],
      "gosurfPeriod": 5.4,
-     "waveSpread": 0.47,
-     "periodSpread": 1.8,
+     "waveSpread": 0.43,
+     "periodSpread": 1.7,
      "waveModels": {
       "gosurf": {
        "cm": 25,
        "period": 5.4
       },
       "ecmwf": {
-       "cm": 39,
-       "period": 4.3
+       "cm": 34,
+       "period": 3.9
       },
       "gfs": {
-       "cm": 29,
-       "period": 6.1
+       "cm": 21,
+       "period": 5.6
       }
      }
     },
@@ -1122,14 +1121,14 @@
      "h": 9,
      "airC": 13,
      "waveCm": [
-      24,
-      36
+      21,
+      32
      ],
      "seaState": "ים נוח",
      "swellCm": 32,
-     "period": 4.9,
+     "period": 4.7,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 15,
+     "gosurfWindKmh": 14,
      "gosurfWindDir": "מזרחית",
      "windKn": 9,
      "gustKn": 14,
@@ -1143,7 +1142,7 @@
       "wg": {
        "kn": 8,
        "gust": 12,
-       "deg": 86,
+       "deg": 87,
        "rawKn": 7
       },
       "gfs": {
@@ -1195,33 +1194,33 @@
       30
      ],
      "gosurfPeriod": 5.3,
-     "waveSpread": 0.47,
-     "periodSpread": 0.9,
+     "waveSpread": 0.4,
+     "periodSpread": 1.3,
      "waveModels": {
       "gosurf": {
        "cm": 25,
        "period": 5.3
       },
       "ecmwf": {
-       "cm": 39,
-       "period": 4.5
+       "cm": 34,
+       "period": 4
       },
       "gfs": {
-       "cm": 30,
-       "period": 4.4
+       "cm": 22,
+       "period": 4.1
       }
      }
     },
     {
      "h": 12,
-     "airC": 18,
+     "airC": 17,
      "waveCm": [
-      22,
-      33
+      20,
+      30
      ],
      "seaState": "ים נוח",
      "swellCm": 28,
-     "period": 4.8,
+     "period": 4.6,
      "swellDir": "מערבי",
      "gosurfWindKmh": 9,
      "gosurfWindDir": "מזרחית",
@@ -1294,21 +1293,21 @@
       20,
       30
      ],
-     "gosurfPeriod": 5.2,
-     "waveSpread": 0.4,
-     "periodSpread": 0.9,
+     "gosurfPeriod": 5.1,
+     "waveSpread": 0.43,
+     "periodSpread": 1.1,
      "waveModels": {
       "gosurf": {
        "cm": 25,
-       "period": 5.2
+       "period": 5.1
       },
       "ecmwf": {
-       "cm": 36,
-       "period": 4.5
+       "cm": 31,
+       "period": 4
       },
       "gfs": {
-       "cm": 24,
-       "period": 4.3
+       "cm": 18,
+       "period": 4
       }
      }
     },
@@ -1321,13 +1320,13 @@
      ],
      "seaState": "פלטה",
      "swellCm": 24,
-     "period": 4.9,
+     "period": 4.7,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 11,
+     "gosurfWindKmh": 9,
      "gosurfWindDir": "צפון מזרחית",
      "windKn": 9,
      "gustKn": 13,
-     "windDeg": 62,
+     "windDeg": 63,
      "windDir": "צפון־מזרחית",
      "windSrc": "blend",
      "windSpread": 6,
@@ -1337,7 +1336,7 @@
       "wg": {
        "kn": 8,
        "gust": 11,
-       "deg": 53,
+       "deg": 61,
        "rawKn": 6
       },
       "gfs": {
@@ -1395,7 +1394,7 @@
       0
      ],
      "gosurfPeriod": 5,
-     "waveSpread": 1,
+     "waveSpread": 0.83,
      "periodSpread": 1.7,
      "waveModels": {
       "gosurf": {
@@ -1403,12 +1402,12 @@
        "period": 5
       },
       "ecmwf": {
-       "cm": 30,
-       "period": 4
+       "cm": 25,
+       "period": 3.6
       },
       "gfs": {
-       "cm": 19,
-       "period": 5.7
+       "cm": 14,
+       "period": 5.3
       }
      }
     },
@@ -1416,14 +1415,14 @@
      "h": 18,
      "airC": 13,
      "waveCm": [
-      0,
-      0
+      18,
+      28
      ],
-     "seaState": "פלטה",
+     "seaState": "ים נוח",
      "swellCm": 28,
-     "period": 4.2,
+     "period": 4.1,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 15,
+     "gosurfWindKmh": 13,
      "gosurfWindDir": "צפון מזרחית",
      "windKn": 10,
      "gustKn": 13,
@@ -1437,7 +1436,7 @@
       "wg": {
        "kn": 10,
        "gust": 13,
-       "deg": 56,
+       "deg": 58,
        "rawKn": 8
       },
       "gfs": {
@@ -1486,24 +1485,24 @@
      "label": "פלאט",
      "daylight": false,
      "gosurfWaveCm": [
-      0,
-      0
+      20,
+      30
      ],
-     "gosurfPeriod": 5,
-     "waveSpread": 0.87,
-     "periodSpread": 1.9,
+     "gosurfPeriod": 5.1,
+     "waveSpread": 0.2,
+     "periodSpread": 2.2,
      "waveModels": {
       "gosurf": {
-       "cm": 0,
-       "period": 5
+       "cm": 25,
+       "period": 5.1
       },
       "ecmwf": {
-       "cm": 26,
-       "period": 3.8
+       "cm": 23,
+       "period": 3.4
       },
       "gfs": {
-       "cm": 26,
-       "period": 3.1
+       "cm": 19,
+       "period": 2.9
       }
      }
     },
@@ -1511,14 +1510,14 @@
      "h": 21,
      "airC": 12,
      "waveCm": [
-      20,
-      30
+      18,
+      27
      ],
      "seaState": "ים נוח",
-     "swellCm": 30,
-     "period": 4.8,
+     "swellCm": 32,
+     "period": 4.6,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 12,
+     "gosurfWindKmh": 13,
      "gosurfWindDir": "צפון מזרחית",
      "windKn": 9,
      "gustKn": 12,
@@ -1585,20 +1584,20 @@
       30
      ],
      "gosurfPeriod": 5.4,
-     "waveSpread": 0.1,
-     "periodSpread": 1.5,
+     "waveSpread": 0.27,
+     "periodSpread": 1.9,
      "waveModels": {
       "gosurf": {
        "cm": 25,
        "period": 5.4
       },
       "ecmwf": {
-       "cm": 26,
-       "period": 3.9
+       "cm": 23,
+       "period": 3.5
       },
       "gfs": {
-       "cm": 23,
-       "period": 4.4
+       "cm": 17,
+       "period": 4.1
       }
      }
     }
@@ -1633,7 +1632,7 @@
      "cm": 35
     }
    ],
-   "gosurfSummary": "בבוקר ים נוח עם רוח מזרחית קלה. בצהריים ים נוח עם רוח מזרחית קלה. בערב פלטה עם רוח צפון מזרחית קלה."
+   "gosurfSummary": "בבוקר ים נוח עם רוח מזרחית קלה. בצהריים ים נוח עם רוח מזרחית קלה. בערב ים נוח עם רוח צפון מזרחית קלה."
   },
   {
    "date": "2026-12-21",
@@ -1646,12 +1645,12 @@
      "h": 0,
      "airC": 12,
      "waveCm": [
-      20,
-      30
+      18,
+      27
      ],
      "seaState": "ים נוח",
-     "swellCm": 28,
-     "period": 4.7,
+     "swellCm": 30,
+     "period": 4.5,
      "swellDir": "מערבי",
      "gosurfWindKmh": 14,
      "gosurfWindDir": "מזרחית",
@@ -1702,20 +1701,20 @@
       30
      ],
      "gosurfPeriod": 5.3,
-     "waveSpread": 0.17,
-     "periodSpread": 1.5,
+     "waveSpread": 0.3,
+     "periodSpread": 1.9,
      "waveModels": {
       "gosurf": {
        "cm": 25,
        "period": 5.3
       },
       "ecmwf": {
-       "cm": 27,
-       "period": 3.8
+       "cm": 23,
+       "period": 3.4
       },
       "gfs": {
-       "cm": 22,
-       "period": 4.5
+       "cm": 16,
+       "period": 4.1
       }
      }
     },
@@ -1723,14 +1722,14 @@
      "h": 3,
      "airC": 11,
      "waveCm": [
-      22,
-      32
+      19,
+      29
      ],
      "seaState": "ים נוח",
-     "swellCm": 26,
-     "period": 4.5,
+     "swellCm": 28,
+     "period": 4.4,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 12,
+     "gosurfWindKmh": 13,
      "gosurfWindDir": "מזרחית",
      "windKn": 8,
      "gustKn": 12,
@@ -1796,35 +1795,35 @@
       30
      ],
      "gosurfPeriod": 5.2,
-     "waveSpread": 0.33,
-     "periodSpread": 1.5,
+     "waveSpread": 0.37,
+     "periodSpread": 1.8,
      "waveModels": {
       "gosurf": {
        "cm": 25,
        "period": 5.2
       },
       "ecmwf": {
-       "cm": 34,
-       "period": 4
+       "cm": 29,
+       "period": 3.6
       },
       "gfs": {
-       "cm": 24,
-       "period": 3.7
+       "cm": 18,
+       "period": 3.4
       }
      }
     },
     {
      "h": 6,
-     "airC": 10,
+     "airC": 11,
      "waveCm": [
-      16,
-      31
+      0,
+      0
      ],
-     "seaState": "ים נוח",
-     "swellCm": 26,
-     "period": 4.6,
-     "swellDir": "מערבי",
-     "gosurfWindKmh": 15,
+     "seaState": "פלטה",
+     "swellCm": 28,
+     "period": 3.5,
+     "swellDir": "צפוני",
+     "gosurfWindKmh": 12,
      "gosurfWindDir": "מזרחית",
      "windKn": 9,
      "gustKn": 13,
@@ -1886,39 +1885,39 @@
      "label": "פלאט",
      "daylight": true,
      "gosurfWaveCm": [
-      10,
-      20
+      0,
+      0
      ],
-     "gosurfPeriod": 5.1,
-     "waveSpread": 0.7,
-     "periodSpread": 1.4,
+     "gosurfPeriod": 3.4,
+     "waveSpread": 1.03,
+     "periodSpread": 0.5,
      "waveModels": {
       "gosurf": {
-       "cm": 15,
-       "period": 5.1
+       "cm": 0,
+       "period": 3.4
       },
       "ecmwf": {
-       "cm": 36,
-       "period": 4.3
+       "cm": 31,
+       "period": 3.9
       },
       "gfs": {
-       "cm": 27,
-       "period": 3.7
+       "cm": 20,
+       "period": 3.4
       }
      }
     },
     {
      "h": 9,
-     "airC": 14,
+     "airC": 13,
      "waveCm": [
       0,
       0
      ],
      "seaState": "פלטה",
-     "swellCm": 28,
+     "swellCm": 32,
      "period": 3.6,
      "swellDir": "צפוני",
-     "gosurfWindKmh": 14,
+     "gosurfWindKmh": 16,
      "gosurfWindDir": "מזרחית",
      "windKn": 10,
      "gustKn": 14,
@@ -1983,37 +1982,37 @@
       0,
       0
      ],
-     "gosurfPeriod": 3.2,
-     "waveSpread": 1.23,
-     "periodSpread": 1.2,
+     "gosurfPeriod": 3.5,
+     "waveSpread": 1.07,
+     "periodSpread": 0.6,
      "waveModels": {
       "gosurf": {
        "cm": 0,
-       "period": 3.2
+       "period": 3.5
       },
       "ecmwf": {
-       "cm": 37,
-       "period": 4.4
+       "cm": 32,
+       "period": 3.9
       },
       "gfs": {
-       "cm": 28,
-       "period": 3.6
+       "cm": 21,
+       "period": 3.3
       }
      }
     },
     {
      "h": 12,
-     "airC": 19,
+     "airC": 18,
      "waveCm": [
       0,
       0
      ],
      "seaState": "פלטה",
-     "swellCm": 24,
-     "period": 3.6,
+     "swellCm": 32,
+     "period": 3.5,
      "swellDir": "צפוני",
-     "gosurfWindKmh": 14,
-     "gosurfWindDir": "מזרחית",
+     "gosurfWindKmh": 19,
+     "gosurfWindDir": "צפון מזרחית",
      "windKn": 11,
      "gustKn": 15,
      "windDeg": 70,
@@ -2078,21 +2077,21 @@
       0,
       0
      ],
-     "gosurfPeriod": 3.3,
-     "waveSpread": 1.13,
-     "periodSpread": 1,
+     "gosurfPeriod": 3.5,
+     "waveSpread": 0.97,
+     "periodSpread": 0.8,
      "waveModels": {
       "gosurf": {
        "cm": 0,
-       "period": 3.3
+       "period": 3.5
       },
       "ecmwf": {
-       "cm": 34,
-       "period": 4.3
+       "cm": 29,
+       "period": 3.9
       },
       "gfs": {
-       "cm": 30,
-       "period": 3.3
+       "cm": 22,
+       "period": 3.1
       }
      }
     },
@@ -2104,10 +2103,10 @@
       0
      ],
      "seaState": "פלטה",
-     "swellCm": 30,
-     "period": 3.7,
+     "swellCm": 34,
+     "period": 3.6,
      "swellDir": "צפוני",
-     "gosurfWindKmh": 16,
+     "gosurfWindKmh": 15,
      "gosurfWindDir": "צפון מזרחית",
      "windKn": 11,
      "gustKn": 14,
@@ -2173,21 +2172,21 @@
       0,
       0
      ],
-     "gosurfPeriod": 3.4,
-     "waveSpread": 1,
-     "periodSpread": 0.7,
+     "gosurfPeriod": 3.6,
+     "waveSpread": 0.83,
+     "periodSpread": 0,
      "waveModels": {
       "gosurf": {
        "cm": 0,
-       "period": 3.4
+       "period": 3.6
       },
       "ecmwf": {
-       "cm": 30,
-       "period": 4.1
+       "cm": 25,
+       "period": 3.6
       },
       "gfs": {
-       "cm": 28,
-       "period": 3.9
+       "cm": 21,
+       "period": 3.6
       }
      }
     },
@@ -2195,12 +2194,12 @@
      "h": 18,
      "airC": 14,
      "waveCm": [
-      0,
-      0
+      20,
+      29
      ],
-     "seaState": "פלטה",
-     "swellCm": 32,
-     "period": 3.8,
+     "seaState": "ים נוח",
+     "swellCm": 38,
+     "period": 3.6,
      "swellDir": "צפוני",
      "gosurfWindKmh": 18,
      "gosurfWindDir": "מזרחית",
@@ -2265,24 +2264,24 @@
      "label": "פלאט",
      "daylight": false,
      "gosurfWaveCm": [
-      0,
-      0
+      20,
+      30
      ],
      "gosurfPeriod": 3.6,
-     "waveSpread": 1.13,
-     "periodSpread": 0.4,
+     "waveSpread": 0.07,
+     "periodSpread": 0.2,
      "waveModels": {
       "gosurf": {
-       "cm": 0,
+       "cm": 25,
        "period": 3.6
       },
       "ecmwf": {
-       "cm": 26,
-       "period": 4
+       "cm": 23,
+       "period": 3.5
       },
       "gfs": {
-       "cm": 34,
-       "period": 3.9
+       "cm": 25,
+       "period": 3.7
       }
      }
     },
@@ -2294,8 +2293,8 @@
       0
      ],
      "seaState": "פלטה",
-     "swellCm": 28,
-     "period": 3.8,
+     "swellCm": 34,
+     "period": 3.7,
      "swellDir": "צפוני",
      "gosurfWindKmh": 14,
      "gosurfWindDir": "מזרחית",
@@ -2363,21 +2362,21 @@
       0,
       0
      ],
-     "gosurfPeriod": 3.6,
-     "waveSpread": 0.97,
-     "periodSpread": 0.4,
+     "gosurfPeriod": 3.7,
+     "waveSpread": 0.77,
+     "periodSpread": 0.1,
      "waveModels": {
       "gosurf": {
        "cm": 0,
-       "period": 3.6
+       "period": 3.7
       },
       "ecmwf": {
-       "cm": 27,
-       "period": 4
+       "cm": 23,
+       "period": 3.6
       },
       "gfs": {
-       "cm": 29,
-       "period": 3.9
+       "cm": 21,
+       "period": 3.7
       }
      }
     }
@@ -2412,7 +2411,7 @@
      "cm": 38
     }
    ],
-   "gosurfSummary": "בבוקר ים נוח עם רוח מזרחית קלה. בצהריים פלטה עם רוח מזרחית קלה. בערב פלטה עם רוח מזרחית מתונה."
+   "gosurfSummary": "בבוקר פלטה עם רוח מזרחית קלה. בצהריים פלטה עם רוח צפון מזרחית מתונה. בערב ים נוח עם רוח מזרחית מתונה."
   },
   {
    "date": "2026-12-22",
@@ -2429,10 +2428,10 @@
       0
      ],
      "seaState": "פלטה",
-     "swellCm": 30,
-     "period": 3.9,
+     "swellCm": 34,
+     "period": 3.7,
      "swellDir": "צפוני",
-     "gosurfWindKmh": 18,
+     "gosurfWindKmh": 17,
      "gosurfWindDir": "מזרחית",
      "windKn": 9,
      "gustKn": 13,
@@ -2480,21 +2479,21 @@
       0,
       0
      ],
-     "gosurfPeriod": 3.6,
-     "waveSpread": 1.27,
-     "periodSpread": 0.6,
+     "gosurfPeriod": 3.7,
+     "waveSpread": 1.1,
+     "periodSpread": 0,
      "waveModels": {
       "gosurf": {
        "cm": 0,
-       "period": 3.6
+       "period": 3.7
       },
       "ecmwf": {
-       "cm": 38,
-       "period": 4.2
+       "cm": 33,
+       "period": 3.7
       },
       "gfs": {
-       "cm": 34,
-       "period": 4
+       "cm": 25,
+       "period": 3.7
       }
      }
     },
@@ -2502,14 +2501,14 @@
      "h": 3,
      "airC": 11,
      "waveCm": [
-      27,
-      40
+      23,
+      35
      ],
      "seaState": "ים נוח",
      "swellCm": 38,
-     "period": 3.9,
+     "period": 3.7,
      "swellDir": "צפוני",
-     "gosurfWindKmh": 22,
+     "gosurfWindKmh": 21,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 17,
@@ -2561,43 +2560,43 @@
      ],
      "windSide": "offshore",
      "windQuality": "ok",
-     "score": 1,
-     "label": "חלש",
+     "score": 0,
+     "label": "פלאט",
      "daylight": false,
      "gosurfWaveCm": [
       20,
       30
      ],
      "gosurfPeriod": 3.7,
-     "waveSpread": 0.6,
-     "periodSpread": 0.9,
+     "waveSpread": 0.43,
+     "periodSpread": 0.7,
      "waveModels": {
       "gosurf": {
        "cm": 25,
        "period": 3.7
       },
       "ecmwf": {
-       "cm": 45,
-       "period": 4.6
+       "cm": 38,
+       "period": 4.1
       },
       "gfs": {
-       "cm": 38,
-       "period": 3.7
+       "cm": 28,
+       "period": 3.4
       }
      }
     },
     {
      "h": 6,
-     "airC": 11,
+     "airC": 10,
      "waveCm": [
-      29,
-      44
+      23,
+      46
      ],
      "seaState": "ים נוח",
-     "swellCm": 36,
-     "period": 4.1,
-     "swellDir": "צפוני",
-     "gosurfWindKmh": 19,
+     "swellCm": 44,
+     "period": 3.7,
+     "swellDir": "צפון מזרחי",
+     "gosurfWindKmh": 23,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 18,
@@ -2654,23 +2653,23 @@
      "daylight": true,
      "gosurfWaveCm": [
       20,
-      30
+      40
      ],
-     "gosurfPeriod": 3.8,
-     "waveSpread": 0.71,
-     "periodSpread": 1.1,
+     "gosurfPeriod": 3.4,
+     "waveSpread": 0.41,
+     "periodSpread": 1,
      "waveModels": {
       "gosurf": {
-       "cm": 25,
-       "period": 3.8
+       "cm": 30,
+       "period": 3.4
       },
       "ecmwf": {
-       "cm": 51,
-       "period": 4.9
+       "cm": 44,
+       "period": 4.4
       },
       "gfs": {
-       "cm": 46,
-       "period": 4
+       "cm": 34,
+       "period": 3.7
       }
      }
     },
@@ -2678,14 +2677,14 @@
      "h": 9,
      "airC": 14,
      "waveCm": [
-      27,
-      54
+      24,
+      47
      ],
      "seaState": "ים נוח",
-     "swellCm": 42,
-     "period": 4.2,
+     "swellCm": 46,
+     "period": 4,
      "swellDir": "צפון מזרחי",
-     "gosurfWindKmh": 22,
+     "gosurfWindKmh": 26,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 17,
@@ -2745,20 +2744,20 @@
       40
      ],
      "gosurfPeriod": 3.6,
-     "waveSpread": 0.54,
-     "periodSpread": 1.6,
+     "waveSpread": 0.37,
+     "periodSpread": 1,
      "waveModels": {
       "gosurf": {
        "cm": 30,
        "period": 3.6
       },
       "ecmwf": {
-       "cm": 50,
-       "period": 5.2
+       "cm": 43,
+       "period": 4.6
       },
       "gfs": {
-       "cm": 52,
-       "period": 4.3
+       "cm": 38,
+       "period": 4
       }
      }
     },
@@ -2766,14 +2765,14 @@
      "h": 12,
      "airC": 19,
      "waveCm": [
-      0,
-      0
+      25,
+      37
      ],
-     "seaState": "פלטה",
-     "swellCm": 32,
-     "period": 4.2,
+     "seaState": "ים נוח",
+     "swellCm": 38,
+     "period": 4.1,
      "swellDir": "צפון מזרחי",
-     "gosurfWindKmh": 22,
+     "gosurfWindKmh": 23,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 17,
@@ -2826,43 +2825,43 @@
      ],
      "windSide": "offshore",
      "windQuality": "ok",
-     "score": 0,
-     "label": "פלאט",
+     "score": 1,
+     "label": "חלש",
      "daylight": true,
      "gosurfWaveCm": [
-      0,
-      0
+      20,
+      30
      ],
-     "gosurfPeriod": 3.6,
-     "waveSpread": 1.57,
-     "periodSpread": 1.5,
+     "gosurfPeriod": 3.8,
+     "waveSpread": 0.42,
+     "periodSpread": 0.8,
      "waveModels": {
       "gosurf": {
-       "cm": 0,
-       "period": 3.6
+       "cm": 25,
+       "period": 3.8
       },
       "ecmwf": {
-       "cm": 45,
-       "period": 5.1
+       "cm": 38,
+       "period": 4.6
       },
       "gfs": {
-       "cm": 47,
-       "period": 4.4
+       "cm": 35,
+       "period": 4.1
       }
      }
     },
     {
      "h": 15,
-     "airC": 19,
+     "airC": 18,
      "waveCm": [
-      18,
-      36
+      22,
+      34
      ],
      "seaState": "ים נוח",
-     "swellCm": 28,
-     "period": 5.5,
+     "swellCm": 32,
+     "period": 5.3,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 17,
+     "gosurfWindKmh": 19,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 16,
@@ -2919,24 +2918,24 @@
      "label": "פלאט",
      "daylight": true,
      "gosurfWaveCm": [
-      10,
-      20
+      20,
+      30
      ],
      "gosurfPeriod": 6.7,
-     "waveSpread": 0.8,
-     "periodSpread": 2.7,
+     "waveSpread": 0.3,
+     "periodSpread": 3,
      "waveModels": {
       "gosurf": {
-       "cm": 15,
+       "cm": 25,
        "period": 6.7
       },
       "ecmwf": {
-       "cm": 39,
-       "period": 4.7
+       "cm": 34,
+       "period": 4.2
       },
       "gfs": {
-       "cm": 38,
-       "period": 4
+       "cm": 28,
+       "period": 3.7
       }
      }
     },
@@ -2944,14 +2943,14 @@
      "h": 18,
      "airC": 15,
      "waveCm": [
-      24,
-      37
+      21,
+      32
      ],
      "seaState": "ים נוח",
      "swellCm": 32,
-     "period": 5.3,
+     "period": 5.1,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 17,
+     "gosurfWindKmh": 19,
      "gosurfWindDir": "מזרחית",
      "windKn": 11,
      "gustKn": 16,
@@ -3004,28 +3003,28 @@
      ],
      "windSide": "offshore",
      "windQuality": "ok",
-     "score": 1,
-     "label": "חלש",
+     "score": 0,
+     "label": "פלאט",
      "daylight": false,
      "gosurfWaveCm": [
       20,
       30
      ],
      "gosurfPeriod": 6.5,
-     "waveSpread": 0.43,
-     "periodSpread": 2.7,
+     "waveSpread": 0.13,
+     "periodSpread": 3,
      "waveModels": {
       "gosurf": {
        "cm": 25,
        "period": 6.5
       },
       "ecmwf": {
-       "cm": 34,
-       "period": 4.3
+       "cm": 29,
+       "period": 3.9
       },
       "gfs": {
-       "cm": 38,
-       "period": 3.8
+       "cm": 28,
+       "period": 3.5
       }
      }
     },
@@ -3037,10 +3036,10 @@
       0
      ],
      "seaState": "פלטה",
-     "swellCm": 30,
-     "period": 4.2,
-     "swellDir": "צפוני",
-     "gosurfWindKmh": 18,
+     "swellCm": 32,
+     "period": 3.6,
+     "swellDir": "צפון מזרחי",
+     "gosurfWindKmh": 20,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 17,
@@ -3100,21 +3099,21 @@
       0,
       0
      ],
-     "gosurfPeriod": 4.2,
-     "waveSpread": 1.47,
-     "periodSpread": 0.2,
+     "gosurfPeriod": 3.4,
+     "waveSpread": 1.07,
+     "periodSpread": 0.3,
      "waveModels": {
       "gosurf": {
        "cm": 0,
-       "period": 4.2
+       "period": 3.4
       },
       "ecmwf": {
-       "cm": 34,
-       "period": 4.2
+       "cm": 29,
+       "period": 3.7
       },
       "gfs": {
-       "cm": 44,
-       "period": 4
+       "cm": 32,
+       "period": 3.7
       }
      }
     }
@@ -3123,7 +3122,8 @@
    "label": "חלש",
    "bestHours": [
     6,
-    9
+    9,
+    12
    ],
    "tides": [
     {
@@ -3147,7 +3147,7 @@
      "cm": 40
     }
    ],
-   "gosurfSummary": "בבוקר ים נוח עם רוח מזרחית מתונה. בצהריים פלטה עם רוח מזרחית מתונה. בערב ים נוח עם רוח מזרחית מתונה."
+   "gosurfSummary": "בבוקר ים נוח עם רוח מזרחית מתונה. בצהרים ובערב ים נוח עם רוח מזרחית מתונה."
   },
   {
    "date": "2026-12-23",
@@ -3158,16 +3158,16 @@
    "slots": [
     {
      "h": 0,
-     "airC": 14,
+     "airC": 13,
      "waveCm": [
-      28,
-      41
+      22,
+      43
      ],
      "seaState": "ים נוח",
-     "swellCm": 36,
-     "period": 4.3,
-     "swellDir": "צפוני",
-     "gosurfWindKmh": 20,
+     "swellCm": 42,
+     "period": 3.9,
+     "swellDir": "צפון מזרחי",
+     "gosurfWindKmh": 24,
      "gosurfWindDir": "מזרחית",
      "windKn": 11,
      "gustKn": 18,
@@ -3207,23 +3207,23 @@
      "daylight": false,
      "gosurfWaveCm": [
       20,
-      30
+      40
      ],
-     "gosurfPeriod": 4.3,
-     "waveSpread": 0.72,
-     "periodSpread": 0.1,
+     "gosurfPeriod": 3.8,
+     "waveSpread": 0.22,
+     "periodSpread": 0.2,
      "waveModels": {
       "gosurf": {
-       "cm": 25,
-       "period": 4.3
+       "cm": 30,
+       "period": 3.8
       },
       "ecmwf": {
-       "cm": 38,
-       "period": 4.4
+       "cm": 33,
+       "period": 3.9
       },
       "gfs": {
-       "cm": 50,
-       "period": 4.3
+       "cm": 37,
+       "period": 4
       }
      }
     },
@@ -3231,14 +3231,14 @@
      "h": 3,
      "airC": 13,
      "waveCm": [
-      29,
-      43
+      23,
+      45
      ],
      "seaState": "ים נוח",
-     "swellCm": 38,
-     "period": 4.5,
-     "swellDir": "צפוני",
-     "gosurfWindKmh": 21,
+     "swellCm": 42,
+     "period": 4,
+     "swellDir": "צפון מזרחי",
+     "gosurfWindKmh": 24,
      "gosurfWindDir": "מזרחית",
      "windKn": 13,
      "gustKn": 18,
@@ -3295,38 +3295,38 @@
      "daylight": false,
      "gosurfWaveCm": [
       20,
-      30
+      40
      ],
-     "gosurfPeriod": 4.4,
-     "waveSpread": 0.69,
-     "periodSpread": 0.2,
+     "gosurfPeriod": 3.8,
+     "waveSpread": 0.24,
+     "periodSpread": 0.3,
      "waveModels": {
       "gosurf": {
-       "cm": 25,
-       "period": 4.4
+       "cm": 30,
+       "period": 3.8
       },
       "ecmwf": {
-       "cm": 44,
-       "period": 4.6
+       "cm": 38,
+       "period": 4.1
       },
       "gfs": {
-       "cm": 50,
-       "period": 4.4
+       "cm": 37,
+       "period": 4.1
       }
      }
     },
     {
      "h": 6,
-     "airC": 13,
+     "airC": 12,
      "waveCm": [
-      0,
-      0
+      25,
+      37
      ],
-     "seaState": "פלטה",
-     "swellCm": 34,
-     "period": 4.5,
-     "swellDir": "צפוני",
-     "gosurfWindKmh": 18,
+     "seaState": "ים נוח",
+     "swellCm": 40,
+     "period": 4,
+     "swellDir": "צפון מזרחי",
+     "gosurfWindKmh": 23,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 18,
@@ -3373,43 +3373,43 @@
      ],
      "windSide": "offshore",
      "windQuality": "ok",
-     "score": 0,
-     "label": "פלאט",
+     "score": 1,
+     "label": "חלש",
      "daylight": true,
      "gosurfWaveCm": [
-      0,
-      0
+      20,
+      30
      ],
-     "gosurfPeriod": 4.5,
-     "waveSpread": 1.63,
+     "gosurfPeriod": 3.8,
+     "waveSpread": 0.42,
      "periodSpread": 0.4,
      "waveModels": {
       "gosurf": {
-       "cm": 0,
-       "period": 4.5
+       "cm": 25,
+       "period": 3.8
       },
       "ecmwf": {
-       "cm": 45,
-       "period": 4.7
+       "cm": 38,
+       "period": 4.2
       },
       "gfs": {
-       "cm": 49,
-       "period": 4.3
+       "cm": 36,
+       "period": 4
       }
      }
     },
     {
      "h": 9,
-     "airC": 16,
+     "airC": 15,
      "waveCm": [
-      0,
-      0
+      25,
+      37
      ],
-     "seaState": "פלטה",
-     "swellCm": 32,
-     "period": 4.6,
-     "swellDir": "צפוני",
-     "gosurfWindKmh": 17,
+     "seaState": "ים נוח",
+     "swellCm": 40,
+     "period": 4,
+     "swellDir": "צפון מזרחי",
+     "gosurfWindKmh": 22,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 17,
@@ -3456,43 +3456,43 @@
      ],
      "windSide": "offshore",
      "windQuality": "ok",
-     "score": 0,
-     "label": "פלאט",
+     "score": 1,
+     "label": "חלש",
      "daylight": true,
      "gosurfWaveCm": [
-      0,
-      0
+      20,
+      30
      ],
-     "gosurfPeriod": 4.7,
-     "waveSpread": 1.63,
+     "gosurfPeriod": 3.8,
+     "waveSpread": 0.39,
      "periodSpread": 0.4,
      "waveModels": {
       "gosurf": {
-       "cm": 0,
-       "period": 4.7
+       "cm": 25,
+       "period": 3.8
       },
       "ecmwf": {
-       "cm": 43,
-       "period": 4.7
+       "cm": 37,
+       "period": 4.2
       },
       "gfs": {
-       "cm": 49,
-       "period": 4.3
+       "cm": 36,
+       "period": 4
       }
      }
     },
     {
      "h": 12,
-     "airC": 21,
+     "airC": 19,
      "waveCm": [
-      0,
-      0
+      21,
+      42
      ],
-     "seaState": "פלטה",
-     "swellCm": 34,
-     "period": 4.7,
+     "seaState": "ים נוח",
+     "swellCm": 42,
+     "period": 4.6,
      "swellDir": "צפוני",
-     "gosurfWindKmh": 19,
+     "gosurfWindKmh": 22,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 16,
@@ -3539,28 +3539,28 @@
      ],
      "windSide": "offshore",
      "windQuality": "ok",
-     "score": 0,
-     "label": "פלאט",
+     "score": 1,
+     "label": "חלש",
      "daylight": true,
      "gosurfWaveCm": [
-      0,
-      0
+      20,
+      40
      ],
-     "gosurfPeriod": 5,
-     "waveSpread": 1.67,
-     "periodSpread": 0.7,
+     "gosurfPeriod": 5.2,
+     "waveSpread": 0.22,
+     "periodSpread": 1.2,
      "waveModels": {
       "gosurf": {
-       "cm": 0,
-       "period": 5
+       "cm": 30,
+       "period": 5.2
       },
       "ecmwf": {
-       "cm": 35,
-       "period": 4.6
+       "cm": 30,
+       "period": 4.1
       },
       "gfs": {
-       "cm": 50,
-       "period": 4.3
+       "cm": 37,
+       "period": 4
       }
      }
     },
@@ -3568,14 +3568,14 @@
      "h": 15,
      "airC": 20,
      "waveCm": [
-      25,
-      37
+      21,
+      32
      ],
      "seaState": "ים נוח",
-     "swellCm": 32,
-     "period": 4.7,
+     "swellCm": 40,
+     "period": 4.6,
      "swellDir": "צפוני",
-     "gosurfWindKmh": 15,
+     "gosurfWindKmh": 20,
      "gosurfWindDir": "מזרחית",
      "windKn": 11,
      "gustKn": 14,
@@ -3622,28 +3622,28 @@
      ],
      "windSide": "offshore",
      "windQuality": "ok",
-     "score": 1,
-     "label": "חלש",
+     "score": 0,
+     "label": "פלאט",
      "daylight": true,
      "gosurfWaveCm": [
       20,
       30
      ],
-     "gosurfPeriod": 5.1,
-     "waveSpread": 0.61,
-     "periodSpread": 0.9,
+     "gosurfPeriod": 5.3,
+     "waveSpread": 0.23,
+     "periodSpread": 1.5,
      "waveModels": {
       "gosurf": {
        "cm": 25,
-       "period": 5.1
+       "period": 5.3
       },
       "ecmwf": {
-       "cm": 30,
-       "period": 4.3
+       "cm": 25,
+       "period": 3.8
       },
       "gfs": {
-       "cm": 44,
-       "period": 4.2
+       "cm": 32,
+       "period": 3.9
       }
      }
     },
@@ -3651,14 +3651,14 @@
      "h": 18,
      "airC": 16,
      "waveCm": [
-      24,
-      36
+      21,
+      31
      ],
      "seaState": "ים נוח",
-     "swellCm": 34,
-     "period": 4.8,
+     "swellCm": 38,
+     "period": 4.5,
      "swellDir": "צפוני",
-     "gosurfWindKmh": 15,
+     "gosurfWindKmh": 19,
      "gosurfWindDir": "מזרחית",
      "windKn": 11,
      "gustKn": 16,
@@ -3712,36 +3712,36 @@
       20,
       30
      ],
-     "gosurfPeriod": 5.3,
-     "waveSpread": 0.5,
-     "periodSpread": 1.4,
+     "gosurfPeriod": 5.2,
+     "waveSpread": 0.13,
+     "periodSpread": 1.6,
      "waveModels": {
       "gosurf": {
        "cm": 25,
-       "period": 5.3
+       "period": 5.2
       },
       "ecmwf": {
-       "cm": 30,
-       "period": 4.5
+       "cm": 25,
+       "period": 4
       },
       "gfs": {
-       "cm": 40,
-       "period": 3.9
+       "cm": 29,
+       "period": 3.6
       }
      }
     },
     {
      "h": 21,
-     "airC": 16,
+     "airC": 15,
      "waveCm": [
-      24,
-      37
+      21,
+      32
      ],
      "seaState": "ים נוח",
-     "swellCm": 36,
-     "period": 4.9,
+     "swellCm": 40,
+     "period": 4.7,
      "swellDir": "צפוני",
-     "gosurfWindKmh": 16,
+     "gosurfWindKmh": 21,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 17,
@@ -3788,28 +3788,28 @@
      ],
      "windSide": "offshore",
      "windQuality": "ok",
-     "score": 1,
-     "label": "חלש",
+     "score": 0,
+     "label": "פלאט",
      "daylight": false,
      "gosurfWaveCm": [
       20,
       30
      ],
-     "gosurfPeriod": 5.3,
-     "waveSpread": 0.62,
-     "periodSpread": 1.4,
+     "gosurfPeriod": 5.2,
+     "waveSpread": 0.27,
+     "periodSpread": 1.5,
      "waveModels": {
       "gosurf": {
        "cm": 25,
-       "period": 5.3
+       "period": 5.2
       },
       "ecmwf": {
-       "cm": 28,
-       "period": 5.3
+       "cm": 24,
+       "period": 4.7
       },
       "gfs": {
-       "cm": 44,
-       "period": 3.9
+       "cm": 32,
+       "period": 3.7
       }
      }
     }
@@ -3817,7 +3817,9 @@
    "score": 1,
    "label": "חלש",
    "bestHours": [
-    15
+    6,
+    9,
+    12
    ],
    "tides": [
     {
@@ -3841,7 +3843,7 @@
      "cm": 42
     }
    ],
-   "gosurfSummary": "בבוקר פלטה עם רוח מזרחית מתונה. בצהריים פלטה עם רוח מזרחית מתונה. בערב ים נוח עם רוח מזרחית קלה."
+   "gosurfSummary": "בבוקר ים נוח עם רוח מזרחית מתונה. בצהריים ים נוח עם רוח מזרחית מתונה. בערב ים נוח עם רוח מזרחית מתונה."
   },
   {
    "date": "2026-12-24",
@@ -3852,16 +3854,16 @@
    "slots": [
     {
      "h": 0,
-     "airC": 16,
+     "airC": 15,
      "waveCm": [
-      27,
-      41
+      21,
+      42
      ],
      "seaState": "ים נוח",
-     "swellCm": 40,
-     "period": 4.6,
+     "swellCm": 44,
+     "period": 4.4,
      "swellDir": "צפוני",
-     "gosurfWindKmh": 17,
+     "gosurfWindKmh": 23,
      "gosurfWindDir": "מזרחית",
      "windKn": 10,
      "gustKn": 16,
@@ -3890,23 +3892,23 @@
      "daylight": false,
      "gosurfWaveCm": [
       20,
-      30
+      40
      ],
-     "gosurfPeriod": 4.9,
-     "waveSpread": 0.71,
-     "periodSpread": 0.7,
+     "gosurfPeriod": 5.1,
+     "waveSpread": 0.19,
+     "periodSpread": 1.4,
      "waveModels": {
       "gosurf": {
-       "cm": 25,
-       "period": 4.9
+       "cm": 30,
+       "period": 5.1
       },
       "ecmwf": {
-       "cm": 36,
-       "period": 4.2
+       "cm": 31,
+       "period": 3.7
       },
       "gfs": {
-       "cm": 49,
-       "period": 4.2
+       "cm": 36,
+       "period": 3.9
       }
      }
     },
@@ -3914,14 +3916,14 @@
      "h": 3,
      "airC": 15,
      "waveCm": [
-      29,
-      43
+      22,
+      45
      ],
      "seaState": "ים נוח",
-     "swellCm": 40,
-     "period": 5.4,
-     "swellDir": "צפון מערבי",
-     "gosurfWindKmh": 21,
+     "swellCm": 46,
+     "period": 4.5,
+     "swellDir": "צפוני",
+     "gosurfWindKmh": 25,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 17,
@@ -3967,38 +3969,38 @@
      "daylight": false,
      "gosurfWaveCm": [
       20,
-      30
+      40
      ],
-     "gosurfPeriod": 6.4,
-     "waveSpread": 0.75,
-     "periodSpread": 2,
+     "gosurfPeriod": 5,
+     "waveSpread": 0.24,
+     "periodSpread": 1,
      "waveModels": {
       "gosurf": {
-       "cm": 25,
-       "period": 6.4
+       "cm": 30,
+       "period": 5
       },
       "ecmwf": {
-       "cm": 42,
-       "period": 4.5
+       "cm": 36,
+       "period": 4
       },
       "gfs": {
-       "cm": 52,
-       "period": 4.4
+       "cm": 38,
+       "period": 4.1
       }
      }
     },
     {
      "h": 6,
-     "airC": 15,
+     "airC": 14,
      "waveCm": [
-      35,
-      47
+      22,
+      45
      ],
      "seaState": "ים נוח",
-     "swellCm": 38,
-     "period": 7.1,
-     "swellDir": "מערבי",
-     "gosurfWindKmh": 18,
+     "swellCm": 44,
+     "period": 4.6,
+     "swellDir": "צפוני",
+     "gosurfWindKmh": 22,
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 16,
@@ -4043,39 +4045,39 @@
      "label": "חלש",
      "daylight": true,
      "gosurfWaveCm": [
-      30,
+      20,
       40
      ],
-     "gosurfPeriod": 9.7,
-     "waveSpread": 0.37,
-     "periodSpread": 5.2,
+     "gosurfPeriod": 5,
+     "waveSpread": 0.21,
+     "periodSpread": 0.9,
      "waveModels": {
       "gosurf": {
-       "cm": 35,
-       "period": 9.7
+       "cm": 30,
+       "period": 5
       },
       "ecmwf": {
-       "cm": 43,
-       "period": 4.6
+       "cm": 37,
+       "period": 4.1
       },
       "gfs": {
-       "cm": 50,
-       "period": 4.5
+       "cm": 37,
+       "period": 4.1
       }
      }
     },
     {
      "h": 9,
-     "airC": 18,
+     "airC": 17,
      "waveCm": [
-      31,
-      52
+      22,
+      43
      ],
-     "seaState": "ים גלי",
-     "swellCm": 38,
-     "period": 6.7,
-     "swellDir": "מערבי",
-     "gosurfWindKmh": 17,
+     "seaState": "ים נוח",
+     "swellCm": 42,
+     "period": 4.6,
+     "swellDir": "צפוני",
+     "gosurfWindKmh": 22,
      "gosurfWindDir": "מזרחית",
      "windKn": 11,
      "gustKn": 14,
@@ -4120,39 +4122,39 @@
      "label": "חלש",
      "daylight": true,
      "gosurfWaveCm": [
-      30,
-      50
+      20,
+      40
      ],
-     "gosurfPeriod": 8.9,
-     "waveSpread": 0.19,
-     "periodSpread": 4.6,
+     "gosurfPeriod": 5,
+     "waveSpread": 0.16,
+     "periodSpread": 1,
      "waveModels": {
       "gosurf": {
-       "cm": 40,
-       "period": 8.9
+       "cm": 30,
+       "period": 5
       },
       "ecmwf": {
-       "cm": 39,
-       "period": 4.8
+       "cm": 34,
+       "period": 4.3
       },
       "gfs": {
-       "cm": 47,
-       "period": 4.3
+       "cm": 35,
+       "period": 4
       }
      }
     },
     {
      "h": 12,
-     "airC": 24,
+     "airC": 23,
      "waveCm": [
-      29,
-      49
+      22,
+      33
      ],
-     "seaState": "ים גלי",
-     "swellCm": 38,
-     "period": 6.8,
-     "swellDir": "מערבי",
-     "gosurfWindKmh": 18,
+     "seaState": "ים נוח",
+     "swellCm": 40,
+     "period": 4.8,
+     "swellDir": "צפוני",
+     "gosurfWindKmh": 22,
      "gosurfWindDir": "מזרחית",
      "windKn": 11,
      "gustKn": 13,
@@ -4193,43 +4195,43 @@
      ],
      "windSide": "offshore",
      "windQuality": "ok",
-     "score": 1,
-     "label": "חלש",
+     "score": 0,
+     "label": "פלאט",
      "daylight": true,
      "gosurfWaveCm": [
-      30,
-      50
+      20,
+      30
      ],
-     "gosurfPeriod": 8.6,
-     "waveSpread": 0.33,
-     "periodSpread": 4.4,
+     "gosurfPeriod": 5.1,
+     "waveSpread": 0.27,
+     "periodSpread": 1.2,
      "waveModels": {
       "gosurf": {
-       "cm": 40,
-       "period": 8.6
+       "cm": 25,
+       "period": 5.1
       },
       "ecmwf": {
-       "cm": 32,
-       "period": 5.7
+       "cm": 27,
+       "period": 5.1
       },
       "gfs": {
-       "cm": 45,
-       "period": 4.2
+       "cm": 33,
+       "period": 3.9
       }
      }
     },
     {
      "h": 15,
-     "airC": 23,
+     "airC": 22,
      "waveCm": [
-      28,
-      47
+      21,
+      32
      ],
-     "seaState": "ים גלי",
+     "seaState": "ים נוח",
      "swellCm": 40,
-     "period": 6.9,
-     "swellDir": "מערבי",
-     "gosurfWindKmh": 18,
+     "period": 5.2,
+     "swellDir": "צפוני",
+     "gosurfWindKmh": 20,
      "gosurfWindDir": "מזרחית",
      "windKn": 11,
      "gustKn": 14,
@@ -4270,28 +4272,28 @@
      ],
      "windSide": "offshore",
      "windQuality": "ok",
-     "score": 1,
-     "label": "חלש",
+     "score": 0,
+     "label": "פלאט",
      "daylight": true,
      "gosurfWaveCm": [
-      30,
-      50
+      20,
+      30
      ],
-     "gosurfPeriod": 8.3,
-     "waveSpread": 0.4,
-     "periodSpread": 4.3,
+     "gosurfPeriod": 5.4,
+     "waveSpread": 0.23,
+     "periodSpread": 2.6,
      "waveModels": {
       "gosurf": {
-       "cm": 40,
-       "period": 8.3
+       "cm": 25,
+       "period": 5.4
       },
       "ecmwf": {
-       "cm": 28,
-       "period": 7
+       "cm": 24,
+       "period": 6.3
       },
       "gfs": {
-       "cm": 43,
-       "period": 4
+       "cm": 31,
+       "period": 3.7
       }
      }
     },
@@ -4299,14 +4301,14 @@
      "h": 18,
      "airC": 19,
      "waveCm": [
-      29,
-      48
+      20,
+      39
      ],
-     "seaState": "ים גלי",
+     "seaState": "ים נוח",
      "swellCm": 42,
-     "period": 6.8,
-     "swellDir": "מערבי",
-     "gosurfWindKmh": 17,
+     "period": 5.2,
+     "swellDir": "צפוני",
+     "gosurfWindKmh": 19,
      "gosurfWindDir": "מזרחית",
      "windKn": 10,
      "gustKn": 15,
@@ -4347,28 +4349,28 @@
      ],
      "windSide": "offshore",
      "windQuality": "clean",
-     "score": 2,
-     "label": "בינוני",
+     "score": 0,
+     "label": "פלאט",
      "daylight": false,
      "gosurfWaveCm": [
-      30,
-      50
+      20,
+      40
      ],
-     "gosurfPeriod": 8.1,
-     "waveSpread": 0.36,
-     "periodSpread": 4.1,
+     "gosurfPeriod": 5.3,
+     "waveSpread": 0.23,
+     "periodSpread": 2.7,
      "waveModels": {
       "gosurf": {
-       "cm": 40,
-       "period": 8.1
+       "cm": 30,
+       "period": 5.3
       },
       "ecmwf": {
-       "cm": 30,
-       "period": 7.1
+       "cm": 25,
+       "period": 6.4
       },
       "gfs": {
-       "cm": 44,
-       "period": 4
+       "cm": 32,
+       "period": 3.7
       }
      }
     },
@@ -4376,14 +4378,14 @@
      "h": 21,
      "airC": 19,
      "waveCm": [
-      28,
-      56
+      20,
+      40
      ],
-     "seaState": "ים גלי",
+     "seaState": "ים נוח",
      "swellCm": 44,
-     "period": 6.6,
-     "swellDir": "מערבי",
-     "gosurfWindKmh": 18,
+     "period": 5.1,
+     "swellDir": "צפוני",
+     "gosurfWindKmh": 22,
      "gosurfWindDir": "מזרחית",
      "windKn": 11,
      "gustKn": 15,
@@ -4424,28 +4426,28 @@
      ],
      "windSide": "offshore",
      "windQuality": "ok",
-     "score": 1,
-     "label": "חלש",
+     "score": 0,
+     "label": "פלאט",
      "daylight": false,
      "gosurfWaveCm": [
-      30,
-      60
+      20,
+      40
      ],
-     "gosurfPeriod": 7.9,
-     "waveSpread": 0.29,
-     "periodSpread": 3.9,
+     "gosurfPeriod": 5.5,
+     "waveSpread": 0.17,
+     "periodSpread": 2.1,
      "waveModels": {
       "gosurf": {
-       "cm": 45,
-       "period": 7.9
+       "cm": 30,
+       "period": 5.5
       },
       "ecmwf": {
-       "cm": 33,
-       "period": 6.5
+       "cm": 28,
+       "period": 5.8
       },
       "gfs": {
-       "cm": 45,
-       "period": 4
+       "cm": 33,
+       "period": 3.7
       }
      }
     }
@@ -4454,9 +4456,7 @@
    "label": "חלש",
    "bestHours": [
     6,
-    9,
-    12,
-    15
+    9
    ],
    "tides": [
     {
@@ -4480,7 +4480,7 @@
      "cm": 42
     }
    ],
-   "gosurfSummary": "בבוקר ים נוח עם רוח מזרחית מתונה, דגל אדום. בצהריים ים גלי עם רוח מזרחית מתונה, דגל לבן. בערב ים גלי עם רוח מזרחית מתונה, דגל לבן."
+   "gosurfSummary": "בבוקר ים נוח עם רוח מזרחית מתונה. בצהריים ים נוח עם רוח מזרחית מתונה. בערב ים נוח עם רוח מזרחית מתונה."
   },
   {
    "date": "2026-12-25",
@@ -4493,14 +4493,14 @@
      "h": 0,
      "airC": 18,
      "waveCm": [
-      37,
-      55
+      21,
+      42
      ],
-     "seaState": "ים גלי",
+     "seaState": "ים נוח",
      "swellCm": 46,
-     "period": 6.1,
-     "swellDir": "מערבי",
-     "gosurfWindKmh": 18,
+     "period": 4.8,
+     "swellDir": "צפוני",
+     "gosurfWindKmh": 21,
      "gosurfWindDir": "מזרחית",
      "windKn": 9,
      "gustKn": 14,
@@ -4524,43 +4524,43 @@
      ],
      "windSide": "offshore",
      "windQuality": "clean",
-     "score": 3,
-     "label": "טוב",
+     "score": 2,
+     "label": "בינוני",
      "daylight": false,
      "gosurfWaveCm": [
-      40,
-      60
+      20,
+      40
      ],
-     "gosurfPeriod": 7.7,
-     "waveSpread": 0.26,
-     "periodSpread": 3.8,
+     "gosurfPeriod": 5.4,
+     "waveSpread": 0.1,
+     "periodSpread": 1.7,
      "waveModels": {
       "gosurf": {
-       "cm": 50,
-       "period": 7.7
+       "cm": 30,
+       "period": 5.4
       },
       "ecmwf": {
-       "cm": 38,
-       "period": 5.1
+       "cm": 33,
+       "period": 4.6
       },
       "gfs": {
-       "cm": 45,
-       "period": 3.9
+       "cm": 33,
+       "period": 3.7
       }
      }
     },
     {
      "h": 3,
-     "airC": 18,
+     "airC": 17,
      "waveCm": [
-      36,
-      54
+      21,
+      41
      ],
-     "seaState": "ים גלי",
-     "swellCm": 46,
-     "period": 6.1,
-     "swellDir": "מערבי",
-     "gosurfWindKmh": 17,
+     "seaState": "ים נוח",
+     "swellCm": 44,
+     "period": 5.1,
+     "swellDir": "צפון מערבי",
+     "gosurfWindKmh": 21,
      "gosurfWindDir": "מזרחית",
      "windKn": 9,
      "gustKn": 12,
@@ -4599,37 +4599,37 @@
      "label": "בינוני",
      "daylight": false,
      "gosurfWaveCm": [
-      40,
-      60
+      20,
+      40
      ],
-     "gosurfPeriod": 7.5,
-     "waveSpread": 0.27,
-     "periodSpread": 3.8,
+     "gosurfPeriod": 6,
+     "waveSpread": 0.1,
+     "periodSpread": 2.6,
      "waveModels": {
       "gosurf": {
-       "cm": 50,
-       "period": 7.5
+       "cm": 30,
+       "period": 6
       },
       "ecmwf": {
-       "cm": 38,
-       "period": 5.5
+       "cm": 33,
+       "period": 4.9
       },
       "gfs": {
-       "cm": 41,
-       "period": 3.7
+       "cm": 30,
+       "period": 3.4
       }
      }
     },
     {
      "h": 6,
-     "airC": 17,
+     "airC": 16,
      "waveCm": [
       27,
-      54
+      36
      ],
-     "seaState": "ים גלי",
-     "swellCm": 44,
-     "period": 6.7,
+     "seaState": "ים נוח",
+     "swellCm": 40,
+     "period": 6.5,
      "swellDir": "מערבי",
      "gosurfWindKmh": 17,
      "gosurfWindDir": "מזרחית",
@@ -4682,38 +4682,38 @@
      "daylight": true,
      "gosurfWaveCm": [
       30,
-      60
+      40
      ],
-     "gosurfPeriod": 7.4,
-     "waveSpread": 0.27,
-     "periodSpread": 2.3,
+     "gosurfPeriod": 7.5,
+     "waveSpread": 0.22,
+     "periodSpread": 2.8,
      "waveModels": {
       "gosurf": {
-       "cm": 45,
-       "period": 7.4
+       "cm": 35,
+       "period": 7.5
       },
       "ecmwf": {
-       "cm": 34,
-       "period": 6.9
+       "cm": 29,
+       "period": 6.1
       },
       "gfs": {
-       "cm": 38,
-       "period": 5.1
+       "cm": 28,
+       "period": 4.7
       }
      }
     },
     {
      "h": 9,
-     "airC": 19,
+     "airC": 20,
      "waveCm": [
       26,
-      51
+      34
      ],
-     "seaState": "ים גלי",
-     "swellCm": 44,
-     "period": 7.9,
+     "seaState": "ים נוח",
+     "swellCm": 36,
+     "period": 7.4,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 18,
+     "gosurfWindKmh": 13,
      "gosurfWindDir": "מזרחית",
      "windKn": 6,
      "gustKn": 9,
@@ -4759,43 +4759,43 @@
      },
      "windSide": "offshore",
      "windQuality": "clean",
-     "score": 2,
-     "label": "בינוני",
+     "score": 0,
+     "label": "פלאט",
      "daylight": true,
      "gosurfWaveCm": [
       30,
-      60
+      40
      ],
-     "gosurfPeriod": 7.4,
-     "waveSpread": 0.39,
-     "periodSpread": 1.2,
+     "gosurfPeriod": 7.3,
+     "waveSpread": 0.37,
+     "periodSpread": 0.9,
      "waveModels": {
       "gosurf": {
-       "cm": 45,
-       "period": 7.4
+       "cm": 35,
+       "period": 7.3
       },
       "ecmwf": {
-       "cm": 30,
-       "period": 8
+       "cm": 25,
+       "period": 7.1
       },
       "gfs": {
-       "cm": 33,
-       "period": 8.6
+       "cm": 24,
+       "period": 8
       }
      }
     },
     {
      "h": 12,
-     "airC": 21,
+     "airC": 25,
      "waveCm": [
-      25,
-      42
+      24,
+      32
      ],
-     "seaState": "ים גלי",
-     "swellCm": 42,
-     "period": 7.8,
+     "seaState": "ים נוח",
+     "swellCm": 34,
+     "period": 7.4,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 16,
+     "gosurfWindKmh": 7,
      "gosurfWindDir": "מזרחית",
      "windKn": 6,
      "gustKn": 8,
@@ -4841,44 +4841,44 @@
      },
      "windSide": "offshoreSouth",
      "windQuality": "clean",
-     "score": 2,
-     "label": "בינוני",
+     "score": 0,
+     "label": "פלאט",
      "daylight": true,
      "gosurfWaveCm": [
       30,
-      50
+      40
      ],
-     "gosurfPeriod": 7.3,
-     "waveSpread": 0.45,
-     "periodSpread": 1,
+     "gosurfPeriod": 7.2,
+     "waveSpread": 0.47,
+     "periodSpread": 0.4,
      "waveModels": {
       "gosurf": {
-       "cm": 40,
-       "period": 7.3
+       "cm": 35,
+       "period": 7.2
       },
       "ecmwf": {
-       "cm": 25,
-       "period": 8.3
+       "cm": 22,
+       "period": 7.4
       },
       "gfs": {
-       "cm": 28,
-       "period": 8.2
+       "cm": 21,
+       "period": 7.6
       }
      }
     },
     {
      "h": 15,
-     "airC": 22,
+     "airC": 23,
      "waveCm": [
-      24,
-      40
+      23,
+      31
      ],
-     "seaState": "ים גלי",
-     "swellCm": 40,
-     "period": 7.7,
+     "seaState": "ים נוח",
+     "swellCm": 34,
+     "period": 7.3,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 11,
-     "gosurfWindDir": "מזרחית",
+     "gosurfWindKmh": 8,
+     "gosurfWindDir": "דרום מערבית",
      "windKn": 5,
      "gustKn": 7,
      "windDeg": 212,
@@ -4923,44 +4923,44 @@
      },
      "windSide": "sideSouth",
      "windQuality": "ok",
-     "score": 1,
-     "label": "חלש",
+     "score": 0,
+     "label": "פלאט",
      "daylight": true,
      "gosurfWaveCm": [
       30,
-      50
+      40
      ],
-     "gosurfPeriod": 7.2,
-     "waveSpread": 0.56,
-     "periodSpread": 1.2,
+     "gosurfPeriod": 7.1,
+     "waveSpread": 0.53,
+     "periodSpread": 0.4,
      "waveModels": {
       "gosurf": {
-       "cm": 40,
-       "period": 7.2
+       "cm": 35,
+       "period": 7.1
       },
       "ecmwf": {
-       "cm": 22,
-       "period": 8.4
+       "cm": 19,
+       "period": 7.5
       },
       "gfs": {
-       "cm": 26,
-       "period": 8.1
+       "cm": 19,
+       "period": 7.5
       }
      }
     },
     {
      "h": 18,
-     "airC": 20,
+     "airC": 19,
      "waveCm": [
-      24,
-      40
+      23,
+      31
      ],
-     "seaState": "ים גלי",
-     "swellCm": 40,
-     "period": 7.8,
+     "seaState": "ים נוח",
+     "swellCm": 36,
+     "period": 7.3,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 7,
-     "gosurfWindDir": "דרום מזרחית",
+     "gosurfWindKmh": 9,
+     "gosurfWindDir": "דרום מערבית",
      "windKn": 5,
      "gustKn": 6,
      "windDeg": 204,
@@ -4999,44 +4999,44 @@
      },
      "windSide": "sideSouth",
      "windQuality": "ok",
-     "score": 1,
-     "label": "חלש",
+     "score": 0,
+     "label": "פלאט",
      "daylight": false,
      "gosurfWaveCm": [
       30,
-      50
+      40
      ],
-     "gosurfPeriod": 7.2,
-     "waveSpread": 0.6,
-     "periodSpread": 1.3,
+     "gosurfPeriod": 7.1,
+     "waveSpread": 0.57,
+     "periodSpread": 0.5,
      "waveModels": {
       "gosurf": {
-       "cm": 40,
-       "period": 7.2
+       "cm": 35,
+       "period": 7.1
       },
       "ecmwf": {
-       "cm": 21,
-       "period": 8.5
+       "cm": 18,
+       "period": 7.6
       },
       "gfs": {
-       "cm": 26,
-       "period": 8.1
+       "cm": 19,
+       "period": 7.5
       }
      }
     },
     {
      "h": 21,
-     "airC": 20,
+     "airC": 18,
      "waveCm": [
-      24,
-      40
+      23,
+      31
      ],
-     "seaState": "ים גלי",
-     "swellCm": 42,
-     "period": 7.6,
+     "seaState": "ים נוח",
+     "swellCm": 38,
+     "period": 7.2,
      "swellDir": "מערבי",
-     "gosurfWindKmh": 3,
-     "gosurfWindDir": "צפון מזרחית",
+     "gosurfWindKmh": 7,
+     "gosurfWindDir": "דרום מערבית",
      "windKn": 5,
      "gustKn": 6,
      "windDeg": 204,
@@ -5075,28 +5075,28 @@
      },
      "windSide": "sideSouth",
      "windQuality": "ok",
-     "score": 1,
-     "label": "חלש",
+     "score": 0,
+     "label": "פלאט",
      "daylight": false,
      "gosurfWaveCm": [
       30,
-      50
+      40
      ],
-     "gosurfPeriod": 7.2,
-     "waveSpread": 0.56,
-     "periodSpread": 0.9,
+     "gosurfPeriod": 7.1,
+     "waveSpread": 0.53,
+     "periodSpread": 0.5,
      "waveModels": {
       "gosurf": {
-       "cm": 40,
-       "period": 7.2
+       "cm": 35,
+       "period": 7.1
       },
       "ecmwf": {
-       "cm": 22,
-       "period": 7.8
+       "cm": 19,
+       "period": 7
       },
       "gfs": {
-       "cm": 26,
-       "period": 8.1
+       "cm": 19,
+       "period": 7.5
       }
      }
     }
@@ -5104,9 +5104,7 @@
    "score": 2,
    "label": "בינוני",
    "bestHours": [
-    6,
-    9,
-    12
+    6
    ],
    "tides": [
     {
@@ -5130,62 +5128,62 @@
      "cm": 42
     }
    ],
-   "gosurfSummary": "בבוקר ים גלי עם רוח מזרחית מתונה. בצהריים ים גלי עם רוח מזרחית קלה. בערב ים גלי עם רוח דרום מזרחית קלה."
+   "gosurfSummary": "בבוקר ים נוח עם רוח מזרחית מתונה. בצהריים ים נוח עם רוח מזרחית קלה. בערב ים נוח עם רוח דרום מערבית קלה."
   }
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 568,
+  "obs": 569,
   "skill": {
    "morning": {
-    "n": 272,
+    "n": 273,
     "models": {
      "wg": {
-      "n": 197,
+      "n": 198,
       "bias": -1.1,
       "rawMae": 2.5,
       "mae": 2.4,
       "dirMae": 45
      },
      "gfs": {
-      "n": 197,
+      "n": 198,
       "bias": -0.2,
       "rawMae": 3.3,
       "mae": 3.3,
       "dirMae": 59
      },
      "ifs": {
-      "n": 197,
+      "n": 198,
       "bias": -0.5,
       "rawMae": 2.6,
       "mae": 2.6,
       "dirMae": 40
      },
      "iconEu": {
-      "n": 272,
+      "n": 273,
       "bias": 2,
       "rawMae": 3.5,
       "mae": 3.1,
       "dirMae": 60
      },
      "arpege": {
-      "n": 272,
+      "n": 273,
       "bias": -0.3,
       "rawMae": 3,
       "mae": 3,
       "dirMae": 32
      },
      "ukmo": {
-      "n": 272,
+      "n": 273,
       "bias": -0.9,
       "rawMae": 2.6,
       "mae": 2.6,
       "dirMae": 44
      },
      "icon": {
-      "n": 133,
+      "n": 134,
       "bias": -0.5,
-      "rawMae": 2.2,
+      "rawMae": 2.1,
       "mae": 2,
       "dirMae": 32
      }
