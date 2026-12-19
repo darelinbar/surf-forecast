@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T01:31:10.340Z",
+ "generatedAt": "2026-12-19T02:01:09.501Z",
  "today": "2026-12-19",
  "waterC": 20,
  "sources": {
@@ -3242,7 +3242,7 @@
      "gosurfWindDir": "מזרחית",
      "windKn": 13,
      "gustKn": 18,
-     "windDeg": 75,
+     "windDeg": 76,
      "windDir": "מזרחית",
      "windSrc": "blend",
      "windSpread": 5,
@@ -5135,56 +5135,56 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 567,
+  "obs": 568,
   "skill": {
    "morning": {
-    "n": 271,
+    "n": 272,
     "models": {
      "wg": {
-      "n": 196,
+      "n": 197,
       "bias": -1.1,
       "rawMae": 2.5,
       "mae": 2.4,
       "dirMae": 45
      },
      "gfs": {
-      "n": 196,
+      "n": 197,
       "bias": -0.2,
       "rawMae": 3.3,
       "mae": 3.3,
       "dirMae": 59
      },
      "ifs": {
-      "n": 196,
+      "n": 197,
       "bias": -0.5,
       "rawMae": 2.6,
       "mae": 2.6,
       "dirMae": 40
      },
      "iconEu": {
-      "n": 271,
+      "n": 272,
       "bias": 2,
       "rawMae": 3.5,
-      "mae": 3.2,
+      "mae": 3.1,
       "dirMae": 60
      },
      "arpege": {
-      "n": 271,
+      "n": 272,
       "bias": -0.3,
       "rawMae": 3,
       "mae": 3,
       "dirMae": 32
      },
      "ukmo": {
-      "n": 271,
+      "n": 272,
       "bias": -0.9,
       "rawMae": 2.6,
       "mae": 2.6,
       "dirMae": 44
      },
      "icon": {
-      "n": 132,
-      "bias": -0.6,
+      "n": 133,
+      "bias": -0.5,
       "rawMae": 2.2,
       "mae": 2,
       "dirMae": 32
@@ -5249,12 +5249,12 @@
   "weights": {
    "morning": {
     "wg": 1.38,
-    "gfs": 1.01,
-    "ifs": 1.28,
-    "icon": 1.66,
-    "iconEu": 1.04,
-    "arpege": 1.11,
-    "ukmo": 1.28
+    "gfs": 1,
+    "ifs": 1.27,
+    "icon": 1.65,
+    "iconEu": 1.07,
+    "arpege": 1.1,
+    "ukmo": 1.27
    },
    "day": {
     "wg": 1.29,
@@ -5272,7 +5272,7 @@
     "ifs": -0.5,
     "iconEu": 2,
     "ukmo": -0.9,
-    "icon": -0.6
+    "icon": -0.5
    },
    "day": {
     "wg": -2.1,
