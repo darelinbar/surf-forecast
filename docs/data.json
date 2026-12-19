@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T13:31:08.502Z",
+ "generatedAt": "2026-12-19T14:01:07.748Z",
  "today": "2026-12-19",
  "waterC": 19.9,
  "sources": {
@@ -666,7 +666,7 @@
      "gosurfWindKmh": 15,
      "gosurfWindDir": "מזרחית",
      "windKn": 10,
-     "gustKn": 14,
+     "gustKn": 13,
      "windDeg": 69,
      "windDir": "מזרחית",
      "windSrc": "blend",
@@ -3734,7 +3734,7 @@
      "gosurfWindDir": "מזרחית",
      "windKn": 10,
      "gustKn": 15,
-     "windDeg": 75,
+     "windDeg": 76,
      "windDir": "מזרחית",
      "windSrc": "blend",
      "windSpread": 6,
@@ -4916,7 +4916,7 @@
      "gosurfWindDir": "דרום מזרחית",
      "windKn": 6,
      "gustKn": 8,
-     "windDeg": 151,
+     "windDeg": 150,
      "windDir": "דרום־מזרחית",
      "windSrc": "blend",
      "windSpread": 2,
@@ -4998,7 +4998,7 @@
      "gosurfWindDir": "דרום מערבית",
      "windKn": 5,
      "gustKn": 6,
-     "windDeg": 134,
+     "windDeg": 133,
      "windDir": "דרום־מזרחית",
      "windSrc": "blend",
      "windSpread": 3,
@@ -5183,7 +5183,7 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 586,
+  "obs": 587,
   "skill": {
    "morning": {
     "n": 284,
@@ -5240,52 +5240,52 @@
     }
    },
    "day": {
-    "n": 299,
+    "n": 300,
     "models": {
      "wg": {
-      "n": 236,
+      "n": 237,
       "bias": -2,
-      "rawMae": 3,
+      "rawMae": 2.9,
       "mae": 2.6,
       "dirMae": 41
      },
      "gfs": {
-      "n": 236,
+      "n": 237,
       "bias": -0.3,
       "rawMae": 3.4,
-      "mae": 3.4,
+      "mae": 3.3,
       "dirMae": 51
      },
      "ifs": {
-      "n": 236,
+      "n": 237,
       "bias": -2.1,
       "rawMae": 3,
       "mae": 2.6,
-      "dirMae": 39
+      "dirMae": 40
      },
      "iconEu": {
-      "n": 288,
+      "n": 289,
       "bias": 1.1,
       "rawMae": 2.9,
       "mae": 2.8,
       "dirMae": 46
      },
      "arpege": {
-      "n": 288,
+      "n": 289,
       "bias": -1.7,
       "rawMae": 2.9,
       "mae": 2.6,
       "dirMae": 34
      },
      "ukmo": {
-      "n": 288,
+      "n": 289,
       "bias": -2.1,
       "rawMae": 3.1,
       "mae": 2.7,
       "dirMae": 38
      },
      "icon": {
-      "n": 161,
+      "n": 162,
       "bias": -2.1,
       "rawMae": 2.7,
       "mae": 2.3,
@@ -5305,12 +5305,12 @@
     "ukmo": 1.29
    },
    "day": {
-    "wg": 1.29,
-    "gfs": 0.99,
-    "ifs": 1.29,
-    "icon": 1.46,
-    "iconEu": 1.2,
-    "arpege": 1.29,
+    "wg": 1.28,
+    "gfs": 1.01,
+    "ifs": 1.28,
+    "icon": 1.45,
+    "iconEu": 1.19,
+    "arpege": 1.28,
     "ukmo": 1.24
    }
   },
