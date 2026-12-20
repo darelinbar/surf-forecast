@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T17:31:25.334Z",
+ "generatedAt": "2026-12-20T18:01:19.611Z",
  "today": "2026-12-20",
  "waterC": 19.8,
  "sources": {
@@ -3427,7 +3427,7 @@
      "gosurfWindDir": "מזרחית",
      "windKn": 12,
      "gustKn": 17,
-     "windDeg": 77,
+     "windDeg": 78,
      "windDir": "מזרחית",
      "windSrc": "blend",
      "windSpread": 10,
@@ -4326,7 +4326,7 @@
      "gosurfWindDir": "דרום מערבית",
      "windKn": 5,
      "gustKn": 7,
-     "windDeg": 211,
+     "windDeg": 212,
      "windDir": "דרום־מערבית",
      "windSrc": "blend",
      "windSpread": 1,
@@ -5153,7 +5153,7 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 632,
+  "obs": 633,
   "skill": {
    "morning": {
     "n": 304,
@@ -5210,52 +5210,52 @@
     }
    },
    "day": {
-    "n": 325,
+    "n": 326,
     "models": {
      "wg": {
-      "n": 257,
+      "n": 258,
       "bias": -2,
-      "rawMae": 2.8,
+      "rawMae": 2.9,
       "mae": 2.5,
       "dirMae": 39
      },
      "gfs": {
-      "n": 257,
+      "n": 258,
       "bias": -0.3,
       "rawMae": 3.3,
-      "mae": 3.3,
-      "dirMae": 49
+      "mae": 3.2,
+      "dirMae": 48
      },
      "ifs": {
-      "n": 257,
+      "n": 258,
       "bias": -1.9,
       "rawMae": 2.9,
       "mae": 2.6,
       "dirMae": 38
      },
      "iconEu": {
-      "n": 314,
+      "n": 315,
       "bias": 1.2,
       "rawMae": 2.9,
       "mae": 2.7,
       "dirMae": 43
      },
      "arpege": {
-      "n": 314,
+      "n": 315,
       "bias": -1.5,
       "rawMae": 2.8,
       "mae": 2.5,
       "dirMae": 33
      },
      "ukmo": {
-      "n": 314,
+      "n": 315,
       "bias": -1.9,
       "rawMae": 2.9,
       "mae": 2.6,
       "dirMae": 36
      },
      "icon": {
-      "n": 183,
+      "n": 184,
       "bias": -2,
       "rawMae": 2.6,
       "mae": 2.3,
@@ -5275,13 +5275,13 @@
     "ukmo": 1.23
    },
    "day": {
-    "wg": 1.31,
-    "gfs": 0.99,
-    "ifs": 1.26,
+    "wg": 1.3,
+    "gfs": 1.02,
+    "ifs": 1.25,
     "icon": 1.42,
     "iconEu": 1.21,
-    "arpege": 1.31,
-    "ukmo": 1.26
+    "arpege": 1.3,
+    "ukmo": 1.25
    }
   },
   "bias": {
