@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T06:01:14.173Z",
+ "generatedAt": "2026-12-21T06:31:07.644Z",
  "today": "2026-12-21",
  "waterC": 19.7,
  "sources": {
@@ -1599,7 +1599,7 @@
      "swellDir": "צפוני",
      "gosurfWindKmh": 15,
      "gosurfWindDir": "מזרחית",
-     "windKn": 7,
+     "windKn": 8,
      "gustKn": 11,
      "windDeg": 73,
      "windDir": "מזרחית",
@@ -5108,58 +5108,58 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 653,
+  "obs": 654,
   "skill": {
    "morning": {
-    "n": 318,
+    "n": 319,
     "models": {
      "wg": {
-      "n": 232,
-      "bias": -1.1,
+      "n": 233,
+      "bias": -1.2,
       "rawMae": 2.4,
       "mae": 2.3,
       "dirMae": 39
      },
      "gfs": {
-      "n": 232,
+      "n": 233,
       "bias": -0.2,
       "rawMae": 3,
       "mae": 3.1,
       "dirMae": 52
      },
      "ifs": {
-      "n": 232,
+      "n": 233,
       "bias": -0.4,
       "rawMae": 2.4,
       "mae": 2.5,
       "dirMae": 36
      },
      "iconEu": {
-      "n": 318,
+      "n": 319,
       "bias": 2.1,
       "rawMae": 3.4,
       "mae": 3,
       "dirMae": 52
      },
      "arpege": {
-      "n": 318,
+      "n": 319,
       "bias": -0.1,
       "rawMae": 2.9,
       "mae": 2.9,
       "dirMae": 29
      },
      "ukmo": {
-      "n": 318,
+      "n": 319,
       "bias": -0.7,
       "rawMae": 2.5,
       "mae": 2.5,
       "dirMae": 39
      },
      "icon": {
-      "n": 168,
-      "bias": -0.8,
+      "n": 169,
+      "bias": -0.9,
       "rawMae": 2.2,
-      "mae": 1.9,
+      "mae": 2,
       "dirMae": 28
      }
     }
@@ -5221,13 +5221,13 @@
   },
   "weights": {
    "morning": {
-    "wg": 1.38,
-    "gfs": 1.02,
-    "ifs": 1.27,
-    "icon": 1.67,
-    "iconEu": 1.06,
-    "arpege": 1.09,
-    "ukmo": 1.27
+    "wg": 1.39,
+    "gfs": 1.03,
+    "ifs": 1.28,
+    "icon": 1.6,
+    "iconEu": 1.07,
+    "arpege": 1.1,
+    "ukmo": 1.28
    },
    "day": {
     "wg": 1.31,
@@ -5241,10 +5241,10 @@
   },
   "bias": {
    "morning": {
-    "wg": -1.1,
+    "wg": -1.2,
     "iconEu": 2.1,
     "ukmo": -0.7,
-    "icon": -0.8
+    "icon": -0.9
    },
    "day": {
     "wg": -2,
