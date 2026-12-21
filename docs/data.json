@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T05:31:17.433Z",
+ "generatedAt": "2026-12-21T06:01:14.173Z",
  "today": "2026-12-21",
  "waterC": 19.7,
  "sources": {
@@ -342,10 +342,10 @@
        "rawKn": 9
       },
       "iconEu": {
-       "kn": 11,
+       "kn": 12,
        "gust": 16,
        "deg": 76,
-       "rawKn": 13
+       "rawKn": 14
       },
       "arpege": {
        "kn": 12,
@@ -408,7 +408,7 @@
      "windDeg": 76,
      "windDir": "מזרחית",
      "windSrc": "blend",
-     "windSpread": 4,
+     "windSpread": 3,
      "windDirSpread": 17,
      "modelsAgree": true,
      "models": {
@@ -436,10 +436,10 @@
        "rawKn": 10
       },
       "iconEu": {
-       "kn": 9,
+       "kn": 10,
        "gust": 15,
-       "deg": 80,
-       "rawKn": 10
+       "deg": 79,
+       "rawKn": 11
       },
       "arpege": {
        "kn": 12,
@@ -455,7 +455,7 @@
       }
      },
      "windRange": [
-      9,
+      10,
       13
      ],
      "windSide": "offshore",
@@ -498,9 +498,9 @@
      "swellDir": "צפוני",
      "gosurfWindKmh": 18,
      "gosurfWindDir": "מזרחית",
-     "windKn": 11,
+     "windKn": 12,
      "gustKn": 16,
-     "windDeg": 69,
+     "windDeg": 70,
      "windDir": "מזרחית",
      "windSrc": "blend",
      "windSpread": 5,
@@ -531,10 +531,10 @@
        "rawKn": 10
       },
       "iconEu": {
-       "kn": 10,
-       "gust": 14,
-       "deg": 68,
-       "rawKn": 11
+       "kn": 12,
+       "gust": 16,
+       "deg": 72,
+       "rawKn": 13
       },
       "arpege": {
        "kn": 15,
@@ -721,10 +721,10 @@
        "rawKn": 6
       },
       "iconEu": {
-       "kn": 10,
+       "kn": 11,
        "gust": 14,
-       "deg": 68,
-       "rawKn": 11
+       "deg": 69,
+       "rawKn": 12
       },
       "arpege": {
        "kn": 13,
@@ -933,8 +933,8 @@
       },
       "iconEu": {
        "kn": 12,
-       "gust": 17,
-       "deg": 78,
+       "gust": 16,
+       "deg": 80,
        "rawKn": 14
       },
       "arpege": {
@@ -1025,10 +1025,10 @@
        "rawKn": 8
       },
       "iconEu": {
-       "kn": 13,
-       "gust": 17,
+       "kn": 12,
+       "gust": 18,
        "deg": 81,
-       "rawKn": 15
+       "rawKn": 14
       },
       "arpege": {
        "kn": 13,
@@ -1088,7 +1088,7 @@
      "gosurfWindDir": "מזרחית",
      "windKn": 11,
      "gustKn": 16,
-     "windDeg": 80,
+     "windDeg": 79,
      "windDir": "מזרחית",
      "windSrc": "blend",
      "windSpread": 4,
@@ -1119,8 +1119,8 @@
       },
       "iconEu": {
        "kn": 13,
-       "gust": 17,
-       "deg": 85,
+       "gust": 18,
+       "deg": 80,
        "rawKn": 15
       },
       "arpege": {
@@ -1599,7 +1599,7 @@
      "swellDir": "צפוני",
      "gosurfWindKmh": 15,
      "gosurfWindDir": "מזרחית",
-     "windKn": 8,
+     "windKn": 7,
      "gustKn": 11,
      "windDeg": 73,
      "windDir": "מזרחית",
@@ -5108,58 +5108,58 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 652,
+  "obs": 653,
   "skill": {
    "morning": {
-    "n": 317,
+    "n": 318,
     "models": {
      "wg": {
-      "n": 231,
+      "n": 232,
       "bias": -1.1,
       "rawMae": 2.4,
       "mae": 2.3,
-      "dirMae": 40
+      "dirMae": 39
      },
      "gfs": {
-      "n": 231,
+      "n": 232,
       "bias": -0.2,
-      "rawMae": 3.1,
+      "rawMae": 3,
       "mae": 3.1,
       "dirMae": 52
      },
      "ifs": {
-      "n": 231,
+      "n": 232,
       "bias": -0.4,
       "rawMae": 2.4,
       "mae": 2.5,
-      "dirMae": 37
+      "dirMae": 36
      },
      "iconEu": {
-      "n": 317,
+      "n": 318,
       "bias": 2.1,
       "rawMae": 3.4,
       "mae": 3,
-      "dirMae": 53
+      "dirMae": 52
      },
      "arpege": {
-      "n": 317,
+      "n": 318,
       "bias": -0.1,
       "rawMae": 2.9,
       "mae": 2.9,
       "dirMae": 29
      },
      "ukmo": {
-      "n": 317,
+      "n": 318,
       "bias": -0.7,
       "rawMae": 2.5,
       "mae": 2.5,
       "dirMae": 39
      },
      "icon": {
-      "n": 167,
+      "n": 168,
       "bias": -0.8,
       "rawMae": 2.2,
-      "mae": 2,
+      "mae": 1.9,
       "dirMae": 28
      }
     }
@@ -5221,13 +5221,13 @@
   },
   "weights": {
    "morning": {
-    "wg": 1.39,
-    "gfs": 1.03,
-    "ifs": 1.28,
-    "icon": 1.6,
-    "iconEu": 1.07,
-    "arpege": 1.1,
-    "ukmo": 1.28
+    "wg": 1.38,
+    "gfs": 1.02,
+    "ifs": 1.27,
+    "icon": 1.67,
+    "iconEu": 1.06,
+    "arpege": 1.09,
+    "ukmo": 1.27
    },
    "day": {
     "wg": 1.31,
