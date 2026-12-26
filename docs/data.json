@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T07:01:13.674Z",
+ "generatedAt": "2026-12-26T07:31:08.386Z",
  "today": "2026-12-26",
  "waterC": 20,
  "sources": {
@@ -121,19 +121,13 @@
      "gosurfWindDir": "צפונית",
      "windKn": 5,
      "gustKn": 7,
-     "windDeg": 131,
-     "windDir": "דרום־מזרחית",
+     "windDeg": 107,
+     "windDir": "מזרחית",
      "windSrc": "blend",
      "windSpread": 5,
      "windDirSpread": 0,
      "modelsAgree": false,
      "models": {
-      "wg": {
-       "kn": 5,
-       "gust": 7,
-       "deg": 152,
-       "rawKn": 3
-      },
       "gfs": {
        "kn": 5,
        "gust": 5,
@@ -215,18 +209,18 @@
      "gosurfWindDir": "צפון מערבית",
      "windKn": 4,
      "gustKn": 6,
-     "windDeg": 149,
+     "windDeg": 150,
      "windDir": "דרום־מזרחית",
      "windSrc": "blend",
-     "windSpread": 2,
+     "windSpread": 3,
      "windDirSpread": 0,
      "modelsAgree": true,
      "models": {
       "wg": {
-       "kn": 5,
+       "kn": 6,
        "gust": 7,
-       "deg": 144,
-       "rawKn": 3
+       "deg": 147,
+       "rawKn": 4
       },
       "gfs": {
        "kn": 3,
@@ -265,7 +259,7 @@
      },
      "windRange": [
       3,
-      5
+      6
      ],
      "swell2": {
       "cm": 20,
@@ -312,20 +306,20 @@
      "swellDir": "מערבי",
      "gosurfWindKmh": 5,
      "gosurfWindDir": "צפון מערבית",
-     "windKn": 3,
+     "windKn": 4,
      "gustKn": 6,
-     "windDeg": 179,
+     "windDeg": 198,
      "windDir": "דרומית",
      "windSrc": "blend",
-     "windSpread": 5,
+     "windSpread": 7,
      "windDirSpread": 0,
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 4,
-       "gust": 6,
-       "deg": 172,
-       "rawKn": 2
+       "kn": 7,
+       "gust": 8,
+       "deg": 222,
+       "rawKn": 5
       },
       "gfs": {
        "kn": 4,
@@ -364,7 +358,7 @@
      },
      "windRange": [
       0,
-      5
+      7
      ],
      "swell2": {
       "cm": 30,
@@ -413,7 +407,7 @@
      "gosurfWindDir": "צפון מערבית",
      "windKn": 8,
      "gustKn": 12,
-     "windDeg": 306,
+     "windDeg": 308,
      "windDir": "צפון־מערבית",
      "windSrc": "blend",
      "windSpread": 6,
@@ -423,7 +417,7 @@
       "wg": {
        "kn": 9,
        "gust": 12,
-       "deg": 299,
+       "deg": 308,
        "rawKn": 7
       },
       "gfs": {
@@ -508,18 +502,18 @@
      "gosurfWindDir": "צפון מערבית",
      "windKn": 8,
      "gustKn": 12,
-     "windDeg": 317,
+     "windDeg": 316,
      "windDir": "צפון־מערבית",
      "windSrc": "blend",
-     "windSpread": 4,
+     "windSpread": 5,
      "windDirSpread": 29,
-     "modelsAgree": true,
+     "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 9,
+       "kn": 10,
        "gust": 13,
-       "deg": 321,
-       "rawKn": 7
+       "deg": 319,
+       "rawKn": 8
       },
       "gfs": {
        "kn": 9,
@@ -559,7 +553,7 @@
      },
      "windRange": [
       5,
-      9
+      10
      ],
      "windSide": "onshore",
      "windQuality": "choppy",
@@ -698,18 +692,18 @@
      "gosurfWindDir": "צפונית",
      "windKn": 5,
      "gustKn": 7,
-     "windDeg": 1,
+     "windDeg": 9,
      "windDir": "צפונית",
      "windSrc": "blend",
-     "windSpread": 3,
-     "windDirSpread": 13,
+     "windSpread": 4,
+     "windDirSpread": 40,
      "modelsAgree": true,
      "models": {
       "wg": {
-       "kn": 6,
-       "gust": 8,
-       "deg": 358,
-       "rawKn": 4
+       "kn": 7,
+       "gust": 9,
+       "deg": 25,
+       "rawKn": 5
       },
       "gfs": {
        "kn": 5,
@@ -749,7 +743,7 @@
      },
      "windRange": [
       3,
-      6
+      7
      ],
      "windSide": "sideNorth",
      "windQuality": "ok",
@@ -828,15 +822,21 @@
      "swellDir": "מערבי",
      "gosurfWindKmh": 5,
      "gosurfWindDir": "מזרחית",
-     "windKn": 3,
-     "gustKn": 4,
-     "windDeg": 102,
+     "windKn": 4,
+     "gustKn": 5,
+     "windDeg": 99,
      "windDir": "מזרחית",
      "windSrc": "blend",
-     "windSpread": 3,
+     "windSpread": 5,
      "windDirSpread": 0,
-     "modelsAgree": true,
+     "modelsAgree": false,
      "models": {
+      "wg": {
+       "kn": 6,
+       "gust": 7,
+       "deg": 94,
+       "rawKn": 4
+      },
       "icon": {
        "kn": 4,
        "gust": 6,
@@ -863,9 +863,9 @@
      },
      "windRange": [
       1,
-      4
+      6
      ],
-     "windSide": "offshoreSouth",
+     "windSide": "offshore",
      "windQuality": "glassy",
      "score": 3,
      "label": "טוב",
@@ -906,8 +906,8 @@
      "gosurfWindKmh": 6,
      "gosurfWindDir": "מזרחית",
      "windKn": 5,
-     "gustKn": 7,
-     "windDeg": 110,
+     "gustKn": 6,
+     "windDeg": 109,
      "windDir": "מזרחית",
      "windSrc": "blend",
      "windSpread": 4,
@@ -916,8 +916,8 @@
      "models": {
       "wg": {
        "kn": 6,
-       "gust": 9,
-       "deg": 112,
+       "gust": 8,
+       "deg": 109,
        "rawKn": 4
       },
       "gfs": {
@@ -1015,8 +1015,8 @@
      "models": {
       "wg": {
        "kn": 7,
-       "gust": 10,
-       "deg": 106,
+       "gust": 9,
+       "deg": 107,
        "rawKn": 5
       },
       "gfs": {
@@ -1115,7 +1115,7 @@
       "wg": {
        "kn": 6,
        "gust": 8,
-       "deg": 102,
+       "deg": 103,
        "rawKn": 4
       },
       "gfs": {
@@ -1212,10 +1212,10 @@
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 6,
+       "kn": 7,
        "gust": 9,
        "deg": 242,
-       "rawKn": 4
+       "rawKn": 5
       },
       "gfs": {
        "kn": 4,
@@ -1304,7 +1304,7 @@
      "gosurfWindDir": "מערבית",
      "windKn": 10,
      "gustKn": 14,
-     "windDeg": 239,
+     "windDeg": 240,
      "windDir": "דרום־מערבית",
      "windSrc": "blend",
      "windSpread": 5,
@@ -1312,10 +1312,10 @@
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 11,
-       "gust": 15,
-       "deg": 239,
-       "rawKn": 9
+       "kn": 10,
+       "gust": 14,
+       "deg": 242,
+       "rawKn": 8
       },
       "gfs": {
        "kn": 7,
@@ -1398,7 +1398,7 @@
      "gosurfWindKmh": 15,
      "gosurfWindDir": "דרום מערבית",
      "windKn": 10,
-     "gustKn": 14,
+     "gustKn": 15,
      "windDeg": 231,
      "windDir": "דרום־מערבית",
      "windSrc": "blend",
@@ -1408,8 +1408,8 @@
      "models": {
       "wg": {
        "kn": 10,
-       "gust": 14,
-       "deg": 228,
+       "gust": 15,
+       "deg": 229,
        "rawKn": 8
       },
       "gfs": {
@@ -1503,7 +1503,7 @@
      "models": {
       "wg": {
        "kn": 10,
-       "gust": 14,
+       "gust": 15,
        "deg": 174,
        "rawKn": 8
       },
@@ -1792,7 +1792,7 @@
      "gosurfWindKmh": 38,
      "gosurfWindDir": "דרום מערבית",
      "windKn": 20,
-     "gustKn": 29,
+     "gustKn": 30,
      "windDeg": 217,
      "windDir": "דרום־מערבית",
      "windSrc": "blend",
@@ -1802,8 +1802,8 @@
      "models": {
       "wg": {
        "kn": 21,
-       "gust": 31,
-       "deg": 221,
+       "gust": 32,
+       "deg": 218,
        "rawKn": 19
       },
       "gfs": {
@@ -1885,8 +1885,8 @@
      "swellDir": "מערבי",
      "gosurfWindKmh": 39,
      "gosurfWindDir": "דרום מערבית",
-     "windKn": 21,
-     "gustKn": 31,
+     "windKn": 22,
+     "gustKn": 32,
      "windDeg": 219,
      "windDir": "דרום־מערבית",
      "windSrc": "blend",
@@ -1895,10 +1895,10 @@
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 23,
-       "gust": 33,
-       "deg": 229,
-       "rawKn": 21
+       "kn": 24,
+       "gust": 35,
+       "deg": 224,
+       "rawKn": 22
       },
       "gfs": {
        "kn": 28,
@@ -1989,10 +1989,10 @@
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 24,
+       "kn": 25,
        "gust": 35,
-       "deg": 233,
-       "rawKn": 22
+       "deg": 235,
+       "rawKn": 23
       },
       "gfs": {
        "kn": 28,
@@ -2074,20 +2074,20 @@
      "swellDir": "מערבי",
      "gosurfWindKmh": 44,
      "gosurfWindDir": "דרום מערבית",
-     "windKn": 21,
+     "windKn": 20,
      "gustKn": 30,
-     "windDeg": 248,
+     "windDeg": 249,
      "windDir": "מערבית",
      "windSrc": "blend",
-     "windSpread": 6,
+     "windSpread": 5,
      "windDirSpread": 29,
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 23,
-       "gust": 33,
-       "deg": 245,
-       "rawKn": 21
+       "kn": 22,
+       "gust": 32,
+       "deg": 251,
+       "rawKn": 20
       },
       "gfs": {
        "kn": 21,
@@ -2127,7 +2127,7 @@
      },
      "windRange": [
       17,
-      23
+      22
      ],
      "windSide": "onshore",
      "windQuality": "blown",
@@ -2169,20 +2169,20 @@
      "swellDir": "מערבי",
      "gosurfWindKmh": 38,
      "gosurfWindDir": "מערבית",
-     "windKn": 19,
+     "windKn": 18,
      "gustKn": 26,
-     "windDeg": 256,
+     "windDeg": 257,
      "windDir": "מערבית",
      "windSrc": "blend",
-     "windSpread": 7,
+     "windSpread": 6,
      "windDirSpread": 43,
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 21,
-       "gust": 29,
-       "deg": 257,
-       "rawKn": 19
+       "kn": 20,
+       "gust": 28,
+       "deg": 263,
+       "rawKn": 18
       },
       "gfs": {
        "kn": 20,
@@ -2222,7 +2222,7 @@
      },
      "windRange": [
       14,
-      21
+      20
      ],
      "windSide": "onshore",
      "windQuality": "blown",
@@ -2266,7 +2266,7 @@
      "gosurfWindDir": "מערבית",
      "windKn": 16,
      "gustKn": 22,
-     "windDeg": 263,
+     "windDeg": 264,
      "windDir": "מערבית",
      "windSrc": "blend",
      "windSpread": 7,
@@ -2274,10 +2274,10 @@
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 17,
-       "gust": 26,
-       "deg": 264,
-       "rawKn": 15
+       "kn": 16,
+       "gust": 24,
+       "deg": 272,
+       "rawKn": 14
       },
       "gfs": {
        "kn": 12,
@@ -2475,7 +2475,7 @@
      "gosurfWindDir": "מערבית",
      "windKn": 12,
      "gustKn": 18,
-     "windDeg": 259,
+     "windDeg": 255,
      "windDir": "מערבית",
      "windSrc": "blend",
      "windSpread": 10,
@@ -2484,8 +2484,8 @@
      "models": {
       "wg": {
        "kn": 12,
-       "gust": 18,
-       "deg": 263,
+       "gust": 19,
+       "deg": 241,
        "rawKn": 10
       },
       "gfs": {
@@ -2569,7 +2569,7 @@
      "gosurfWindDir": "מערבית",
      "windKn": 11,
      "gustKn": 17,
-     "windDeg": 241,
+     "windDeg": 244,
      "windDir": "דרום־מערבית",
      "windSrc": "blend",
      "windSpread": 8,
@@ -2578,8 +2578,8 @@
      "models": {
       "wg": {
        "kn": 11,
-       "gust": 17,
-       "deg": 216,
+       "gust": 18,
+       "deg": 234,
        "rawKn": 9
       },
       "gfs": {
@@ -2668,18 +2668,18 @@
      "gosurfWindDir": "דרומית",
      "windKn": 10,
      "gustKn": 17,
-     "windDeg": 197,
-     "windDir": "דרומית",
+     "windDeg": 204,
+     "windDir": "דרום־מערבית",
      "windSrc": "blend",
      "windSpread": 7,
      "windDirSpread": 114,
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 11,
-       "gust": 16,
-       "deg": 170,
-       "rawKn": 9
+       "kn": 12,
+       "gust": 17,
+       "deg": 203,
+       "rawKn": 10
       },
       "gfs": {
        "kn": 9,
@@ -2762,18 +2762,18 @@
      "gosurfWindDir": "מערבית",
      "windKn": 11,
      "gustKn": 17,
-     "windDeg": 205,
-     "windDir": "דרום־מערבית",
+     "windDeg": 202,
+     "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 5,
      "windDirSpread": 69,
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 12,
-       "gust": 16,
-       "deg": 206,
-       "rawKn": 10
+       "kn": 13,
+       "gust": 17,
+       "deg": 195,
+       "rawKn": 11
       },
       "gfs": {
        "kn": 9,
@@ -2856,17 +2856,17 @@
      "gosurfWindDir": "מערבית",
      "windKn": 10,
      "gustKn": 13,
-     "windDeg": 210,
-     "windDir": "דרום־מערבית",
+     "windDeg": 202,
+     "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 3,
-     "windDirSpread": 66,
-     "modelsAgree": false,
+     "windDirSpread": 44,
+     "modelsAgree": true,
      "models": {
       "wg": {
        "kn": 11,
        "gust": 15,
-       "deg": 246,
+       "deg": 202,
        "rawKn": 9
       },
       "gfs": {
@@ -2950,17 +2950,17 @@
      "gosurfWindDir": "דרום מערבית",
      "windKn": 8,
      "gustKn": 12,
-     "windDeg": 202,
+     "windDeg": 199,
      "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 3,
-     "windDirSpread": 69,
-     "modelsAgree": false,
+     "windDirSpread": 51,
+     "modelsAgree": true,
      "models": {
       "wg": {
        "kn": 9,
-       "gust": 13,
-       "deg": 233,
+       "gust": 12,
+       "deg": 215,
        "rawKn": 7
       },
       "gfs": {
@@ -3044,17 +3044,17 @@
      "gosurfWindDir": "דרומית",
      "windKn": 8,
      "gustKn": 12,
-     "windDeg": 177,
+     "windDeg": 179,
      "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 6,
-     "windDirSpread": 26,
+     "windDirSpread": 24,
      "modelsAgree": false,
      "models": {
       "wg": {
        "kn": 8,
-       "gust": 11,
-       "deg": 165,
+       "gust": 12,
+       "deg": 173,
        "rawKn": 6
       },
       "gfs": {
@@ -3246,20 +3246,20 @@
      "swellDir": "מערבי",
      "gosurfWindKmh": 6,
      "gosurfWindDir": "דרום מזרחית",
-     "windKn": 8,
+     "windKn": 9,
      "gustKn": 13,
-     "windDeg": 170,
+     "windDeg": 171,
      "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 6,
-     "windDirSpread": 49,
+     "windDirSpread": 40,
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 8,
-       "gust": 11,
-       "deg": 131,
-       "rawKn": 6
+       "kn": 9,
+       "gust": 12,
+       "deg": 140,
+       "rawKn": 7
       },
       "gfs": {
        "kn": 5,
@@ -3340,13 +3340,13 @@
      "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 7,
-     "windDirSpread": 38,
+     "windDirSpread": 36,
      "modelsAgree": false,
      "models": {
       "wg": {
        "kn": 9,
        "gust": 13,
-       "deg": 142,
+       "deg": 144,
        "rawKn": 7
       },
       "gfs": {
@@ -3424,17 +3424,17 @@
      "gosurfWindDir": "מזרחית",
      "windKn": 9,
      "gustKn": 13,
-     "windDeg": 163,
+     "windDeg": 165,
      "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 8,
-     "windDirSpread": 41,
+     "windDirSpread": 35,
      "modelsAgree": false,
      "models": {
       "wg": {
        "kn": 8,
-       "gust": 11,
-       "deg": 141,
+       "gust": 12,
+       "deg": 153,
        "rawKn": 6
       },
       "gfs": {
@@ -3512,17 +3512,17 @@
      "gosurfWindDir": "צפון מערבית",
      "windKn": 8,
      "gustKn": 13,
-     "windDeg": 201,
+     "windDeg": 199,
      "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 7,
-     "windDirSpread": 55,
+     "windDirSpread": 46,
      "modelsAgree": false,
      "models": {
       "wg": {
        "kn": 8,
        "gust": 12,
-       "deg": 238,
+       "deg": 229,
        "rawKn": 6
       },
       "gfs": {
@@ -3594,19 +3594,19 @@
      "gosurfWindKmh": 11,
      "gosurfWindDir": "צפון מערבית",
      "windKn": 7,
-     "gustKn": 11,
-     "windDeg": 249,
-     "windDir": "מערבית",
+     "gustKn": 10,
+     "windDeg": 243,
+     "windDir": "דרום־מערבית",
      "windSrc": "blend",
-     "windSpread": 6,
-     "windDirSpread": 138,
+     "windSpread": 5,
+     "windDirSpread": 125,
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 9,
-       "gust": 13,
-       "deg": 309,
-       "rawKn": 7
+       "kn": 8,
+       "gust": 12,
+       "deg": 296,
+       "rawKn": 6
       },
       "gfs": {
        "kn": 3,
@@ -3634,7 +3634,7 @@
      },
      "windRange": [
       3,
-      9
+      8
      ],
      "windSide": "onshore",
      "windQuality": "ok",
@@ -3678,17 +3678,17 @@
      "gosurfWindDir": "צפונית",
      "windKn": 6,
      "gustKn": 9,
-     "windDeg": 338,
-     "windDir": "צפונית",
+     "windDeg": 332,
+     "windDir": "צפון־מערבית",
      "windSrc": "blend",
      "windSpread": 4,
-     "windDirSpread": 174,
+     "windDirSpread": 176,
      "modelsAgree": false,
      "models": {
       "wg": {
        "kn": 8,
        "gust": 11,
-       "deg": 350,
+       "deg": 344,
        "rawKn": 6
       },
       "gfs": {
@@ -3761,17 +3761,17 @@
      "gosurfWindDir": "צפון מזרחית",
      "windKn": 5,
      "gustKn": 9,
-     "windDeg": 59,
+     "windDeg": 58,
      "windDir": "צפון־מזרחית",
      "windSrc": "blend",
      "windSpread": 5,
-     "windDirSpread": 139,
+     "windDirSpread": 141,
      "modelsAgree": false,
      "models": {
       "wg": {
        "kn": 8,
        "gust": 11,
-       "deg": 14,
+       "deg": 12,
        "rawKn": 6
       },
       "gfs": {
@@ -4267,7 +4267,7 @@
      "gosurfWindDir": "צפון מזרחית",
      "windKn": 8,
      "gustKn": 10,
-     "windDeg": 358,
+     "windDeg": 359,
      "windDir": "צפונית",
      "windSrc": "blend",
      "windSpread": 4,
@@ -4277,7 +4277,7 @@
       "wg": {
        "kn": 9,
        "gust": 11,
-       "deg": 356,
+       "deg": 357,
        "rawKn": 7
       },
       "gfs": {
@@ -4901,13 +4901,13 @@
      "windDir": "צפון־מזרחית",
      "windSrc": "blend",
      "windSpread": 1,
-     "windDirSpread": 52,
+     "windDirSpread": 53,
      "modelsAgree": true,
      "models": {
       "wg": {
        "kn": 10,
        "gust": 12,
-       "deg": 25,
+       "deg": 24,
        "rawKn": 8
       },
       "gfs": {
@@ -4974,7 +4974,7 @@
      "gosurfWindDir": "צפונית",
      "windKn": 10,
      "gustKn": 13,
-     "windDeg": 44,
+     "windDeg": 43,
      "windDir": "צפון־מזרחית",
      "windSrc": "blend",
      "windSpread": 1,
@@ -4984,7 +4984,7 @@
       "wg": {
        "kn": 10,
        "gust": 13,
-       "deg": 32,
+       "deg": 31,
        "rawKn": 8
       },
       "gfs": {
@@ -5129,55 +5129,55 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 855,
+  "obs": 856,
   "skill": {
    "morning": {
-    "n": 417,
+    "n": 418,
     "models": {
      "wg": {
-      "n": 308,
+      "n": 309,
       "bias": -1.5,
       "rawMae": 2.5,
       "mae": 2.2,
       "dirMae": 34
      },
      "gfs": {
-      "n": 308,
+      "n": 309,
       "bias": -0.3,
       "rawMae": 2.8,
       "mae": 2.8,
       "dirMae": 44
      },
      "ifs": {
-      "n": 308,
+      "n": 309,
       "bias": -0.5,
       "rawMae": 2.3,
       "mae": 2.4,
       "dirMae": 30
      },
      "iconEu": {
-      "n": 416,
+      "n": 417,
       "bias": 1.8,
       "rawMae": 3.3,
       "mae": 2.9,
       "dirMae": 46
      },
      "arpege": {
-      "n": 416,
+      "n": 417,
       "bias": 0.4,
       "rawMae": 2.8,
       "mae": 2.8,
       "dirMae": 25
      },
      "ukmo": {
-      "n": 416,
+      "n": 417,
       "bias": -0.5,
       "rawMae": 2.4,
       "mae": 2.4,
       "dirMae": 32
      },
      "icon": {
-      "n": 244,
+      "n": 245,
       "bias": -1.3,
       "rawMae": 2.4,
       "mae": 2.1,
