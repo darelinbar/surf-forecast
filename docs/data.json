@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T05:31:06.058Z",
+ "generatedAt": "2026-12-27T06:01:21.102Z",
  "today": "2026-12-27",
  "waterC": 19.9,
  "sources": {
@@ -1106,7 +1106,7 @@
      "gosurfWindKmh": 41,
      "gosurfWindDir": "דרום מערבית",
      "windKn": 20,
-     "gustKn": 30,
+     "gustKn": 29,
      "windDeg": 225,
      "windDir": "דרום־מערבית",
      "windSrc": "blend",
@@ -1791,7 +1791,7 @@
      "gosurfWindDir": "מערבית",
      "windKn": 12,
      "gustKn": 18,
-     "windDeg": 251,
+     "windDeg": 252,
      "windDir": "מערבית",
      "windSrc": "blend",
      "windSpread": 10,
@@ -1885,7 +1885,7 @@
      "gosurfWindDir": "מערבית",
      "windKn": 11,
      "gustKn": 17,
-     "windDeg": 199,
+     "windDeg": 200,
      "windDir": "דרומית",
      "windSrc": "blend",
      "windSpread": 6,
@@ -5100,55 +5100,55 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 895,
+  "obs": 896,
   "skill": {
    "morning": {
-    "n": 434,
+    "n": 435,
     "models": {
      "wg": {
-      "n": 320,
+      "n": 321,
       "bias": -1.4,
       "rawMae": 2.5,
       "mae": 2.2,
       "dirMae": 34
      },
      "gfs": {
-      "n": 320,
+      "n": 321,
       "bias": -0.3,
-      "rawMae": 2.8,
-      "mae": 2.8,
+      "rawMae": 2.7,
+      "mae": 2.7,
       "dirMae": 44
      },
      "ifs": {
-      "n": 320,
+      "n": 321,
       "bias": -0.5,
       "rawMae": 2.3,
       "mae": 2.3,
       "dirMae": 30
      },
      "iconEu": {
-      "n": 433,
+      "n": 434,
       "bias": 1.8,
       "rawMae": 3.2,
       "mae": 2.8,
       "dirMae": 45
      },
      "arpege": {
-      "n": 433,
+      "n": 434,
       "bias": 0.3,
       "rawMae": 2.8,
       "mae": 2.8,
       "dirMae": 25
      },
      "ukmo": {
-      "n": 433,
+      "n": 434,
       "bias": -0.5,
-      "rawMae": 2.4,
+      "rawMae": 2.3,
       "mae": 2.4,
       "dirMae": 31
      },
      "icon": {
-      "n": 256,
+      "n": 257,
       "bias": -1.2,
       "rawMae": 2.4,
       "mae": 2.1,
@@ -5214,12 +5214,12 @@
   "weights": {
    "morning": {
     "wg": 1.39,
-    "gfs": 1.1,
+    "gfs": 1.13,
     "ifs": 1.33,
-    "icon": 1.46,
-    "iconEu": 1.1,
-    "arpege": 1.1,
-    "ukmo": 1.28
+    "icon": 1.45,
+    "iconEu": 1.09,
+    "arpege": 1.09,
+    "ukmo": 1.27
    },
    "day": {
     "wg": 1.34,
