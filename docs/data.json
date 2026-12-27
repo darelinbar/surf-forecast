@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T00:01:12.955Z",
+ "generatedAt": "2026-12-27T00:31:12.389Z",
  "today": "2026-12-27",
  "waterC": 20,
  "sources": {
@@ -44,19 +44,13 @@
      "gosurfWindDir": "מזרחית",
      "windKn": 4,
      "gustKn": 5,
-     "windDeg": 93,
+     "windDeg": 90,
      "windDir": "מזרחית",
      "windSrc": "blend",
      "windSpread": 3,
      "windDirSpread": 0,
      "modelsAgree": true,
      "models": {
-      "wg": {
-       "kn": 5,
-       "gust": 7,
-       "deg": 102,
-       "rawKn": 4
-      },
       "gfs": {
        "kn": 3,
        "gust": 3,
@@ -2752,7 +2746,7 @@
       "wg": {
        "kn": 10,
        "gust": 14,
-       "deg": 225,
+       "deg": 226,
        "rawKn": 8
       },
       "gfs": {
@@ -3466,17 +3460,17 @@
      "gosurfWindDir": "צפונית",
      "windKn": 4,
      "gustKn": 8,
-     "windDeg": 329,
+     "windDeg": 328,
      "windDir": "צפון־מערבית",
      "windSrc": "blend",
      "windSpread": 5,
-     "windDirSpread": 75,
+     "windDirSpread": 74,
      "modelsAgree": false,
      "models": {
       "wg": {
        "kn": 7,
        "gust": 11,
-       "deg": 334,
+       "deg": 333,
        "rawKn": 5
       },
       "gfs": {
@@ -4921,7 +4915,7 @@
      "models": {
       "wg": {
        "kn": 11,
-       "gust": 13,
+       "gust": 14,
        "deg": 76,
        "rawKn": 9
       },
@@ -5072,10 +5066,10 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 887,
+  "obs": 888,
   "skill": {
    "morning": {
-    "n": 426,
+    "n": 427,
     "models": {
      "wg": {
       "n": 313,
@@ -5099,21 +5093,21 @@
       "dirMae": 30
      },
      "iconEu": {
-      "n": 425,
+      "n": 426,
       "bias": 1.8,
       "rawMae": 3.3,
       "mae": 2.9,
       "dirMae": 45
      },
      "arpege": {
-      "n": 425,
+      "n": 426,
       "bias": 0.4,
       "rawMae": 2.8,
       "mae": 2.8,
       "dirMae": 25
      },
      "ukmo": {
-      "n": 425,
+      "n": 426,
       "bias": -0.5,
       "rawMae": 2.4,
       "mae": 2.4,
