@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T12:01:16.090Z",
+ "generatedAt": "2027-01-01T12:31:07.511Z",
  "today": "2027-01-01",
  "waterC": 19.4,
  "sources": {
@@ -198,19 +198,13 @@
      "gosurfWindDir": "מזרחית",
      "windKn": 5,
      "gustKn": 7,
-     "windDeg": 123,
+     "windDeg": 124,
      "windDir": "דרום־מזרחית",
      "windSrc": "blend",
      "windSpread": 3,
-     "windDirSpread": 13,
+     "windDirSpread": 9,
      "modelsAgree": true,
      "models": {
-      "wg": {
-       "kn": 6,
-       "gust": 8,
-       "deg": 118,
-       "rawKn": 5
-      },
       "gfs": {
        "kn": 4,
        "gust": 3,
@@ -292,19 +286,13 @@
      "gosurfWindDir": "מזרחית",
      "windKn": 5,
      "gustKn": 7,
-     "windDeg": 120,
+     "windDeg": 119,
      "windDir": "דרום־מזרחית",
      "windSrc": "blend",
      "windSpread": 2,
      "windDirSpread": 0,
      "modelsAgree": true,
      "models": {
-      "wg": {
-       "kn": 5,
-       "gust": 7,
-       "deg": 122,
-       "rawKn": 4
-      },
       "gfs": {
        "kn": 4,
        "gust": 3,
@@ -385,19 +373,19 @@
      "gosurfWindKmh": 5,
      "gosurfWindDir": "צפון מערבית",
      "windKn": 4,
-     "gustKn": 6,
-     "windDeg": 270,
+     "gustKn": 7,
+     "windDeg": 272,
      "windDir": "מערבית",
      "windSrc": "blend",
      "windSpread": 5,
-     "windDirSpread": 0,
+     "windDirSpread": 19,
      "modelsAgree": false,
      "models": {
       "wg": {
-       "kn": 5,
-       "gust": 8,
-       "deg": 282,
-       "rawKn": 3
+       "kn": 6,
+       "gust": 9,
+       "deg": 288,
+       "rawKn": 4
       },
       "gfs": {
        "kn": 2,
@@ -576,7 +564,7 @@
      "gosurfWindDir": "צפון מזרחית",
      "windKn": 4,
      "gustKn": 6,
-     "windDeg": 27,
+     "windDeg": 28,
      "windDir": "צפון־מזרחית",
      "windSrc": "blend",
      "windSpread": 6,
@@ -585,7 +573,7 @@
      "models": {
       "wg": {
        "kn": 5,
-       "gust": 7,
+       "gust": 6,
        "deg": 12,
        "rawKn": 3
       },
@@ -2643,7 +2631,7 @@
      "models": {
       "wg": {
        "kn": 7,
-       "gust": 10,
+       "gust": 11,
        "deg": 163,
        "rawKn": 6
       },
@@ -3942,7 +3930,7 @@
       "wg": {
        "kn": 11,
        "gust": 15,
-       "deg": 149,
+       "deg": 150,
        "rawKn": 10
       },
       "gfs": {
@@ -4025,7 +4013,7 @@
       "wg": {
        "kn": 11,
        "gust": 15,
-       "deg": 151,
+       "deg": 152,
        "rawKn": 10
       },
       "gfs": {
@@ -5155,7 +5143,7 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 1096,
+  "obs": 1097,
   "skill": {
    "morning": {
     "n": 536,
@@ -5212,55 +5200,55 @@
     }
    },
    "day": {
-    "n": 553,
+    "n": 554,
     "models": {
      "wg": {
-      "n": 432,
+      "n": 433,
       "bias": -1.7,
       "rawMae": 2.6,
       "mae": 2.3,
       "dirMae": 33
      },
      "gfs": {
-      "n": 432,
+      "n": 433,
       "bias": -0.2,
       "rawMae": 2.7,
       "mae": 2.7,
       "dirMae": 39
      },
      "ifs": {
-      "n": 432,
+      "n": 433,
       "bias": -1.7,
       "rawMae": 2.7,
       "mae": 2.4,
       "dirMae": 33
      },
      "iconEu": {
-      "n": 540,
+      "n": 541,
       "bias": 1.1,
       "rawMae": 2.7,
       "mae": 2.6,
       "dirMae": 36
      },
      "arpege": {
-      "n": 540,
+      "n": 541,
       "bias": -1.3,
       "rawMae": 2.9,
       "mae": 2.7,
       "dirMae": 29
      },
      "ukmo": {
-      "n": 540,
+      "n": 541,
       "bias": -1.5,
       "rawMae": 2.6,
       "mae": 2.4,
       "dirMae": 30
      },
      "icon": {
-      "n": 379,
+      "n": 380,
       "bias": -1.7,
       "rawMae": 2.4,
-      "mae": 2.2,
+      "mae": 2.1,
       "dirMae": 25
      }
     }
@@ -5277,13 +5265,13 @@
     "ukmo": 1.31
    },
    "day": {
-    "wg": 1.34,
-    "gfs": 1.14,
-    "ifs": 1.28,
-    "icon": 1.4,
-    "iconEu": 1.18,
-    "arpege": 1.14,
-    "ukmo": 1.28
+    "wg": 1.33,
+    "gfs": 1.13,
+    "ifs": 1.27,
+    "icon": 1.45,
+    "iconEu": 1.17,
+    "arpege": 1.13,
+    "ukmo": 1.27
    }
   },
   "bias": {
