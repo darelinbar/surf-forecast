@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T16:01:09.102Z",
+ "generatedAt": "2027-01-01T16:30:57.916Z",
  "today": "2027-01-01",
  "waterC": 19.4,
  "sources": {
@@ -1840,7 +1840,7 @@
      "models": {
       "wg": {
        "kn": 10,
-       "gust": 15,
+       "gust": 14,
        "deg": 84,
        "rawKn": 9
       },
@@ -2029,8 +2029,8 @@
      "models": {
       "wg": {
        "kn": 10,
-       "gust": 14,
-       "deg": 57,
+       "gust": 13,
+       "deg": 58,
        "rawKn": 8
       },
       "gfs": {
@@ -2119,13 +2119,13 @@
      "windDir": "מזרחית",
      "windSrc": "blend",
      "windSpread": 8,
-     "windDirSpread": 45,
+     "windDirSpread": 47,
      "modelsAgree": false,
      "models": {
       "wg": {
        "kn": 9,
-       "gust": 13,
-       "deg": 57,
+       "gust": 14,
+       "deg": 55,
        "rawKn": 7
       },
       "gfs": {
@@ -5161,7 +5161,7 @@
  ],
  "verify": {
   "station": "Hadera Port (IMS)",
-  "obs": 1104,
+  "obs": 1105,
   "skill": {
    "morning": {
     "n": 536,
@@ -5218,52 +5218,52 @@
     }
    },
    "day": {
-    "n": 559,
+    "n": 560,
     "models": {
      "wg": {
-      "n": 438,
+      "n": 439,
       "bias": -1.6,
       "rawMae": 2.5,
       "mae": 2.3,
       "dirMae": 32
      },
      "gfs": {
-      "n": 438,
+      "n": 439,
       "bias": -0.2,
       "rawMae": 2.7,
       "mae": 2.7,
       "dirMae": 39
      },
      "ifs": {
-      "n": 438,
+      "n": 439,
       "bias": -1.7,
       "rawMae": 2.7,
       "mae": 2.3,
       "dirMae": 34
      },
      "iconEu": {
-      "n": 548,
+      "n": 549,
       "bias": 1.1,
       "rawMae": 2.7,
       "mae": 2.6,
       "dirMae": 36
      },
      "arpege": {
-      "n": 548,
+      "n": 549,
       "bias": -1.3,
       "rawMae": 2.9,
       "mae": 2.7,
       "dirMae": 28
      },
      "ukmo": {
-      "n": 548,
+      "n": 549,
       "bias": -1.6,
       "rawMae": 2.6,
       "mae": 2.4,
       "dirMae": 30
      },
      "icon": {
-      "n": 387,
+      "n": 388,
       "bias": -1.7,
       "rawMae": 2.4,
       "mae": 2.1,
